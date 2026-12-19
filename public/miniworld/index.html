@@ -32,6 +32,7 @@ canvas#cv{width:100%;display:block;image-rendering:pixelated;aspect-ratio:8/5;ba
 .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 #di{width:46px;height:46px;border-radius:50%;background:#0005;border:2px solid var(--gold);display:grid;place-items:center;font-size:24px;flex:none}
 .hd h2{margin:0;font:700 21px/1.25 Fredoka,sans-serif;color:var(--gold)}
+#db{margin-top:8px;line-height:1.6}
 .box p,.box li{max-width:62ch}.box ul{padding-left:20px}.box b{color:#ffe9a6}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;background:linear-gradient(#5b3f93,#47307a);box-shadow:0 3px 0 #2a1850}
 .ok{background:linear-gradient(#2ecc71,#1f9a52)!important}.bad{background:linear-gradient(#e74c3c,#a5281c)!important}
@@ -49,7 +50,15 @@ canvas#cv{width:100%;display:block;image-rendering:pixelated;aspect-ratio:8/5;ba
 <div id="stage">
 <canvas id="cv" width="800" height="500"></canvas>
 <div id="sel"><h2>Pilih karaktermu</h2><div class="cards"><button class="card" data-g="f"><canvas width="112" height="160"></canvas>Cewek</button><button class="card" data-g="m"><canvas width="112" height="160"></canvas>Cowok</button></div></div>
-<div id="dlg"><div class="box"><div class="hd"><span id="di"></span><h2 id="dt"></h2></div><div id="db"></div><button id="dx" style="margin-top:12px">Tutup</button></div></div>
+<div id="dlg"><div class="box"><div class="hd"><span id="di"></span><h2 id="dt"></h2></div><div id="db"></div>
+<div id="npcbox" style="display:none;margin-top:10px">
+  <div style="display:flex;gap:8px;align-items:stretch">
+    <input id="npcin" type="text" maxlength="300" placeholder="Tanya Uni tentang tempat ini..." style="flex:1;min-width:0;border:2px solid #5b3f93;border-radius:10px;padding:9px 10px;font:500 14px Fredoka,system-ui,sans-serif;background:#fff6e2;color:#2b1b47">
+    <button id="npcsend" style="padding:8px 12px;white-space:nowrap">Kirim</button>
+  </div>
+  <p id="npcstatus" style="margin:8px 0 0;font-size:12px;opacity:.85;display:none"></p>
+</div>
+<button id="dx" style="margin-top:12px">Tutup</button></div></div>
 </div>
 <div id="bt"><div id="pad"><span></span><button data-d="u" aria-label="Atas">▲</button><span></span><button data-d="l" aria-label="Kiri">◀</button><button data-d="d" aria-label="Bawah">▼</button><button data-d="r" aria-label="Kanan">▶</button></div>
 <div id="hint">Jalan dengan panah / WASD. Dekati rumah, tekan E.</div><button id="A">E</button></div>
@@ -174,20 +183,128 @@ let last=performance.now();
 (function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;frame(dt);requestAnimationFrame(loop)})(last);
 
 /* ===== Interaksi ===== */
-function enter(){if(open||!near||!g)return;open=true;const b=near;$('dt').textContent=b.t;$('di').textContent=b.ic;const bx=$('db');bx.innerHTML='';
-  if(b.run)b.run(bx);else bx.innerHTML=b.h;
-  $('dlg').style.display='block';$('dlg').scrollTop=0;setTimeout(()=>$('dx').focus(),60);
-  visited.add(b.id);$('cnt').textContent=visited.size;$('fill').style.width=visited.size/L.length*100+'%';
-  if(visited.size===L.length)bx.insertAdjacentHTML('beforeend','<p style="color:var(--gold)"><b>Semua lokasi sudah kamu kunjungi. Hebat!</b></p>')}
-function close(){$('dlg').style.display='none';open=false;for(const k in keys)keys[k]=0;for(const k in pad)pad[k]=0}
+function enter(){
+  if(open||!near||!g) return;
+  open=true;
+  const b=near;
+  $('dt').textContent = b.t || b.lab || 'Materi';
+  $('di').textContent = b.ic || '🏠';
+  const bx=$('db');
+  bx.innerHTML='';
+  $('npcbox').style.display='none';
+  $('npcin').value='';
+  npcLoading(false);
+  currentNpc=null;
+
+  if(typeof b.run==='function'){
+    b.run(bx);
+  } else {
+    // NPC mode: materi dijelaskan oleh Gemini sebagai interaksi NPC
+    currentNpc = b;
+    $('npcbox').style.display='block';
+    bx.innerHTML = `<p><b>Uni (Penjaga ${esc(b.lab || b.t || 'Rumah')}):</b> Halo, selamat datang di rumah ${esc(b.t || b.lab || 'ini')}! Sebentar ya...</p>`;
+    askNpc('');
+  }
+
+  $('dlg').style.display='block';
+  $('dlg').scrollTop=0;
+  setTimeout(()=>{ try{ (currentNpc ? $('npcin') : $('dx')).focus(); }catch(_e){} }, 60);
+  visited.add(b.id);
+  $('cnt').textContent=visited.size;
+  $('fill').style.width=(visited.size/L.length*100)+'%';
+  if(visited.size===L.length) bx.insertAdjacentHTML('beforeend','<p style="color:var(--gold)"><b>Semua lokasi sudah kamu kunjungi. Hebat!</b></p>');
+}
+let currentNpc=null;
+function npcLoading(on){
+  const st=$('npcstatus'); if(!st) return;
+  st.style.display = on ? 'block' : 'none';
+  st.textContent = on ? 'Uni sedang berpikir...' : '';
+  const btn=$('npcsend'); if(btn) btn.disabled = !!on;
+}
+async function askNpc(message){
+  if(!currentNpc) return;
+  const npc = currentNpc;
+  const bx=$('db');
+  const userMsg=(message||'').trim();
+  npcLoading(true);
+  if(userMsg){
+    bx.insertAdjacentHTML('beforeend', `<p style="margin-top:10px"><b>Kamu:</b> ${esc(userMsg)}</p>`);
+  }
+  try{
+    const r = await fetch('/miniworld/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        topic: npc.id,
+        title: npc.t || npc.lab || '',
+        message: userMsg,
+        gender: g || 'f',
+        context: npc.h || ''
+      })
+    });
+    const data = await r.json().catch(()=>({}));
+    if(!open || !currentNpc || currentNpc.id !== npc.id) return;
+    const reply = (data && typeof data.reply === 'string' && data.reply.trim()) ? data.reply : (npc.h || 'Maaf, Uni belum bisa menjawab.');
+    bx.innerHTML = `<p style="margin:0 0 8px"><b>Uni (Penjaga Rumah):</b></p>` + npcToHtml(reply);
+    if(userMsg){
+      bx.insertAdjacentHTML('beforeend', `<p style="margin-top:10px;font-size:12px;opacity:.85"><i>Kamu tadi bertanya:</i> ${esc(userMsg)}</p>`);
+    }
+  }catch(err){
+    if(!open || !currentNpc || currentNpc.id !== npc.id) return;
+    bx.innerHTML = `<p><b>Uni (Penjaga Rumah):</b> ${esc(npc.h ? 'Aku lagi susah tersambung, tapi ini ringkasannya ya.' : 'Maaf, koneksi lagi bermasalah.')}</p>` + (npc.h ? `<div style="margin-top:8px">${npc.h}</div>` : '');
+  }finally{
+    if(currentNpc && currentNpc.id === npc.id) npcLoading(false);
+    if(open) $('dlg').scrollTop = $('dlg').scrollHeight;
+  }
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function npcToHtml(text){
+  const safe = esc(text).replace(/\r\n/g,'\n');
+  const lines = safe.split('\n');
+  let html='', inList=false;
+  for(const raw of lines){
+    const line = raw.trim();
+    if(!line){ if(inList){html+='</ul>'; inList=false;} continue; }
+    const m = line.match(/^[-•]\s+(.*)$/);
+    if(m){
+      if(!inList){ html+='<ul>'; inList=true; }
+      html += `<li>${m[1]}</li>`;
+    } else {
+      if(inList){ html+='</ul>'; inList=false; }
+      html += `<p>${line}</p>`;
+    }
+  }
+  if(inList) html+='</ul>';
+  return html || `<p>${safe}</p>`;
+}
+
+function close(){
+  $('dlg').style.display='none';
+  open=false; currentNpc=null;
+  $('npcbox').style.display='none';
+  $('npcin').value='';
+  npcLoading(false);
+  for(const k in keys)keys[k]=0;for(const k in pad)pad[k]=0
+}
 $('dx').onclick=close;$('A').onclick=enter;
 document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{g=b.dataset.g;$('sel').style.display='none'});
 $('chg').onclick=()=>{close();$('sel').style.display='flex'};
 const km={ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
-addEventListener('keydown',e=>{if(km[e.key]){if(!open)e.preventDefault();keys[km[e.key]]=1}
-  else if(!open&&(e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();enter()}
-  else if(e.key==='Escape')close()});
-addEventListener('keyup',e=>{if(km[e.key])keys[km[e.key]]=0});
+addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  const typing = tag==='input' || tag==='textarea' || e.target.isContentEditable;
+  if(km[e.key]){ if(!open && !typing) e.preventDefault(); if(!typing) keys[km[e.key]]=1; }
+  else if(!open && !typing && (e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter') && !e.target.closest('button')){ e.preventDefault(); enter(); }
+  else if(e.key==='Escape') close();
+  else if(open && typing && e.key==='Enter' && e.target.id==='npcin'){ e.preventDefault(); $('npcsend').click(); }
+});
+addEventListener('keyup',e=>{ if(km[e.key]) keys[km[e.key]]=0; });
+$('npcsend').onclick=()=>{
+  const v=$('npcin').value.trim();
+  if(!v || !currentNpc) return;
+  $('npcin').value='';
+  askNpc(v);
+};
 document.querySelectorAll('#pad button').forEach(b=>{const d=b.dataset.d,on=e=>{e.preventDefault();pad[d]=1},off=()=>pad[d]=0;
   b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off))});
 

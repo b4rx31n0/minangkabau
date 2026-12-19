@@ -11,6 +11,7 @@ Route::get('/', [DesktopController::class, 'landing'])->name('landing');
 Route::get('/desktop', [DesktopController::class, 'index'])->name('desktop');
 Route::post('/contact', [DesktopController::class, 'storeContact'])->name('contact.store');
 Route::post('/chat', [ChatController::class, 'send'])->name('chat.send');
+Route::post('/miniworld/chat', [ChatController::class, 'npc'])->name('miniworld.chat');
 Route::get('/search', [SearchController::class, 'search'])->name('search');
 Route::get('/youtube/search', [SearchController::class, 'youtube'])->name('youtube.search');
 Route::get('/browse', [SearchController::class, 'browse'])->name('browse');

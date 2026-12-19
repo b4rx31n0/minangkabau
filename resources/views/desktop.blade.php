@@ -1148,7 +1148,7 @@
             <div x-ref="miniwrap" class="relative min-h-0 flex-1 overflow-hidden rounded-[12px] border-2 border-[var(--c-divider)]" style="background:#2A1810; min-height:520px;">
                 <iframe
                     x-ref="gameframe"
-                    src="{{ asset('miniworld/index.html') }}?v=4"
+                    src="{{ asset('miniworld/index.html') }}?v=8"
                     title="Miniworld"
                     loading="lazy"
                     allowfullscreen
