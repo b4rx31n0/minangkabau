@@ -76,6 +76,9 @@ document.addEventListener('alpine:init', () => {
         _analyser: null,
         _spectrumRAF: null,
 
+        // Avatar gender
+        aiGender: localStorage.getItem('protodev-ai-gender') || 'cewe',
+
         // Map
         mapQuery: '',
         mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=99.0%2C-1.5%2C101.5%2C0.6&layer=mapnik&marker=-0.94924%2C100.35427',
@@ -218,14 +221,12 @@ document.addEventListener('alpine:init', () => {
             return this.workspaces.find(w => w.id === n)?.name || `Workspace ${n}`;
         },
 
-        openWindow(id) {
+        openWindow(id, opts = {}) {
             const w = this.windows[id];
             if (!w) return;
             w.open = true;
             w.minimized = false;
-            if (window.innerWidth < 1024) {
-                w.maximized = true;
-            }
+            w.maximized = !!opts.maximized;
             this.activeWorkspace = w.workspace;
             this.focusWindow(id);
         },
@@ -694,6 +695,20 @@ document.addEventListener('alpine:init', () => {
                 }
             };
             draw();
+        },
+
+        toggleAiGender() {
+            this.aiGender = this.aiGender === 'cewe' ? 'cowo' : 'cewe';
+            localStorage.setItem('protodev-ai-gender', this.aiGender);
+        },
+        aiAvatar() {
+            return this.aiGender === 'cowo' ? '/images/cowo.png' : '/images/cewe.png';
+        },
+        userAvatar() {
+            return this.aiGender === 'cowo' ? '/images/cewe.png' : '/images/cowo.png';
+        },
+        aiGenderLabel() {
+            return this.aiGender === 'cowo' ? 'Cowok' : 'Cewek';
         },
 
         formatChat(text) {

@@ -264,18 +264,26 @@
 
     <x-window id="chat" title="Chat AI Budaya Minang" icon="smart_toy" :workspace="1" :x="1080" :y="24" :width="430" :height="640">
         <div class="flex h-full min-h-[320px] flex-col">
-            <div class="mb-3 flex items-center gap-3 rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
-                <img src="{{ asset('images/mascot-ai.svg') }}" alt="Maskot Asisten Budaya Minang" class="h-12 w-12 shrink-0 rounded-[12px] border-2 border-[#555473] bg-[#FBF1DF] shadow-[0_2px_0_0_#555473] object-cover">
-                <div class="min-w-0">
-                    <p class="text-sm font-extrabold" style="color:var(--c-ink)">Asisten Budaya Minang</p>
-                    <p class="text-[11px] font-semibold" style="color:var(--c-ink-sub)">Tanya tentang adat, pepatah, sejarah, kuliner Minangkabau.</p>
+            <div class="mb-3 rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
+                <div class="mb-3 flex items-center justify-between gap-2">
+                    <p class="text-[11px] font-extrabold uppercase tracking-[0.14em]" style="color:var(--c-ink-sub)">Pilih Gender AI</p>
+                    <button @click="toggleAiGender()" class="keycap-btn px-3 py-1.5 text-[11px] font-bold">
+                        AI: <span x-text="aiGenderLabel()"></span>
+                    </button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <img :src="aiAvatar()" alt="Avatar AI" class="h-12 w-12 shrink-0 rounded-[12px] border-2 border-[#555473] bg-[#FBF1DF] shadow-[0_2px_0_0_#555473] object-cover">
+                    <div class="min-w-0">
+                        <p class="text-sm font-extrabold" style="color:var(--c-ink)">Asisten Budaya Minang</p>
+                        <p class="text-[11px] font-semibold" style="color:var(--c-ink-sub)">Tanya tentang adat, pepatah, sejarah, kuliner Minangkabau.</p>
+                    </div>
                 </div>
             </div>
 
             <div x-ref="chatLog" class="min-h-0 flex-1 space-y-3 overflow-auto rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
                 <template x-for="(msg, idx) in chatMessages" :key="idx">
                     <div class="flex items-end gap-2" :class="msg.role === 'user' ? 'justify-end' : 'justify-start'">
-                        <img x-show="msg.role !== 'user'" src="{{ asset('images/mascot-ai.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
+                        <img x-show="msg.role !== 'user'" :src="aiAvatar()" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
                         <div class="max-w-[78%] rounded-[12px] border-2 px-3 py-2 text-sm font-semibold leading-relaxed shadow-[0_2px_0_0_var(--c-shadow)]"
                              :style="msg.role === 'user'
                                 ? 'background: linear-gradient(135deg, var(--c-accent-a), var(--c-accent-b)); color:#232235; border-color:#555473;'
@@ -283,11 +291,11 @@
                             <p class="mb-1 text-[10px] font-extrabold uppercase tracking-wide opacity-70" x-text="msg.role === 'user' ? 'Kamu' : 'AI Minang'"></p>
                             <p x-html="formatChat(msg.text)" class="whitespace-pre-line"></p>
                         </div>
-                        <img x-show="msg.role === 'user'" src="{{ asset('images/mascot-user.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#F3EFE8] object-cover">
+                        <img x-show="msg.role === 'user'" :src="userAvatar()" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#F3EFE8] object-cover">
                     </div>
                 </template>
                 <div x-show="chatLoading" class="flex items-end gap-2 justify-start">
-                    <img src="{{ asset('images/mascot-ai.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
+                    <img :src="aiAvatar()" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
                     <div class="rounded-[12px] border-2 border-[#555473] px-3 py-2 text-sm font-semibold shadow-[0_2px_0_0_var(--c-shadow)]" style="background:var(--c-surface);color:var(--c-ink-sub)">
                         AI sedang mengetik...
                     </div>
@@ -516,6 +524,21 @@
                     <button @click="cycleTheme()" class="keycap-btn px-4 py-2 text-sm font-bold">Mode: <span x-text="themeLabel()"></span></button>
                     <button @click="openWindow('wallpaper')" class="keycap-btn px-4 py-2 text-sm font-bold">Wallpaper & Palet</button>
                     <button @click="resetPalette()" class="keycap-btn px-4 py-2 text-sm font-bold">Reset Palet</button>
+                </div>
+            </div>
+
+            <div class="rounded-[12px] border-2 border-[var(--c-divider)] p-4" style="background:var(--c-surface-hover)">
+                <p class="text-sm font-extrabold" style="color:var(--c-ink)">Avatar Chat</p>
+                <p class="mt-1 text-xs font-semibold" style="color:var(--c-ink-sub)">Ganti gender avatar AI. Avatar user otomatis kebalikannya.</p>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                    <button @click="toggleAiGender()" class="keycap-btn px-4 py-2 text-sm font-bold">
+                        Gender AI: <span x-text="aiGenderLabel()"></span>
+                    </button>
+                    <div class="flex items-center gap-2 text-xs font-semibold" style="color:var(--c-ink-sub)">
+                        <span class="inline-flex items-center gap-1"><img :src="aiAvatar()" class="h-7 w-7 rounded-full border border-[#555473] object-cover">AI</span>
+                        <span>↔</span>
+                        <span class="inline-flex items-center gap-1"><img :src="userAvatar()" class="h-7 w-7 rounded-full border border-[#555473] object-cover">Kamu</span>
+                    </div>
                 </div>
             </div>
 

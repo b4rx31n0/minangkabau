@@ -46,7 +46,7 @@
                         <p class="mt-2 text-sm font-semibold text-white/80" x-text="date"></p>
                     </div>
 
-                    <button @click="openWindow('google'); launcherOpen=false" class="mb-4 flex w-full items-center gap-3 rounded-[20px] border border-white/20 bg-white/90 px-4 py-3 text-left shadow-[0_4px_14px_rgba(0,0,0,0.18)] backdrop-blur">
+                    <button @click="openWindow('google', {maximized:true}); launcherOpen=false" class="mb-4 flex w-full items-center gap-3 rounded-[20px] border border-white/20 bg-white/90 px-4 py-3 text-left shadow-[0_4px_14px_rgba(0,0,0,0.18)] backdrop-blur">
                         <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-[18px] font-black" style="color:#4285F4">G</span>
                         <span class="flex-1 text-sm font-semibold text-[#555]">Cari di Google...</span>
                         <span class="icon text-[20px] text-[#4285F4]">mic</span>
@@ -69,9 +69,9 @@
 
                         <template x-for="item in [
                             {label:'Materi', icon:'school', color:'var(--c-accent-a)', action:() => { openMateri(null); }},
-                            {label:'Motif', icon:'texture', color:'var(--c-accent-b)', action:() => { switchWorkspace(3); openWindow('motifs'); }},
-                            {label:'Peta', icon:'map', color:'#7FE8D8', action:() => { switchWorkspace(4); openWindow('map'); }},
-                            {label:'Budaya', icon:'menu_book', color:'#FFB74D', action:() => { switchWorkspace(3); openWindow('budaya'); }},
+                            {label:'Motif', icon:'texture', color:'var(--c-accent-b)', action:() => { switchWorkspace(3); openWindow('motifs', {maximized:true}); }},
+                            {label:'Peta', icon:'map', color:'#7FE8D8', action:() => { switchWorkspace(4); openWindow('map', {maximized:true}); }},
+                            {label:'Budaya', icon:'menu_book', color:'#FFB74D', action:() => { switchWorkspace(3); openWindow('budaya', {maximized:true}); }},
                             {label:'Game', icon:'stadia_controller', color:'#D8A86B', action:() => { window.location.href = '{{ route('game.hub') }}'; }},
                         ]" :key="item.label">
                             <button @click="item.action(); launcherOpen=false" class="flex flex-col items-center gap-1.5 rounded-[14px] p-1 transition hover:bg-white/10">
@@ -93,19 +93,19 @@
                         {{-- Dock --}}
                         <div class="rounded-[28px] border border-white/15 bg-white/15 px-3 py-3 backdrop-blur-md">
                             <div class="flex items-center justify-around">
-                                <button @click="openWindow('google'); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="Google">
+                                <button @click="openWindow('google', {maximized:true}); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="Google">
                                     <span class="text-2xl font-black" style="color:#4285F4">G</span>
                                 </button>
-                                <button @click="switchWorkspace(4); openWindow('map'); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-[#e8f6ef] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="Peta">
+                                <button @click="switchWorkspace(4); openWindow('map', {maximized:true}); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-[#e8f6ef] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="Peta">
                                     <span class="icon text-[28px] text-[#2f8f6b]">map</span>
                                 </button>
-                                <button @click="switchWorkspace(1); openWindow('chat'); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" style="background:linear-gradient(135deg,var(--c-accent-a),var(--c-accent-b))" title="Chat AI">
+                                <button @click="switchWorkspace(1); openWindow('chat', {maximized:true}); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" style="background:linear-gradient(135deg,var(--c-accent-a),var(--c-accent-b))" title="Chat AI">
                                     <span class="icon icon-fill text-[28px] text-[#232235]">smart_toy</span>
                                 </button>
-                                <button @click="openWindow('youtube'); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-[#FF0000] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="YouTube">
+                                <button @click="openWindow('youtube', {maximized:true}); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-[#FF0000] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="YouTube">
                                     <span class="icon icon-fill text-[28px] text-white">play_arrow</span>
                                 </button>
-                                <button @click="openWindow('settings-app'); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-[#5f6782] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="Pengaturan">
+                                <button @click="openWindow('settings-app', {maximized:true}); launcherOpen=false" class="grid h-14 w-14 place-items-center rounded-[18px] bg-[#5f6782] shadow-[0_4px_10px_rgba(0,0,0,0.2)]" title="Pengaturan">
                                     <span class="icon text-[28px] text-white">settings</span>
                                 </button>
                             </div>
@@ -140,20 +140,20 @@
                         <p class="mb-2 mt-2 px-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/55">Aplikasi</p>
                         <div class="grid grid-cols-4 gap-x-2 gap-y-4">
                             <template x-for="item in [
-                                {label:'Chat AI', icon:'smart_toy', color:'var(--c-accent-a)', action:() => { switchWorkspace(1); openWindow('chat'); }},
-                                {label:'Google', icon:'travel_explore', color:'#8AB4F8', action:() => { openWindow('google'); }},
-                                {label:'YouTube', icon:'smart_display', color:'#FF4D4D', action:() => { openWindow('youtube'); }},
-                                {label:'Peta', icon:'map', color:'#7FE8D8', action:() => { switchWorkspace(4); openWindow('map'); }},
-                                {label:'Motif', icon:'texture', color:'var(--c-accent-b)', action:() => { switchWorkspace(3); openWindow('motifs'); }},
-                                {label:'Budaya', icon:'menu_book', color:'#FFB74D', action:() => { switchWorkspace(3); openWindow('budaya'); }},
-                                {label:'Kuis', icon:'quiz', color:'#FF9ECB', action:() => { switchWorkspace(3); openWindow('kuis'); }},
-                                {label:'Miniworld', icon:'stadia_controller', color:'#7ED9A6', action:() => { switchWorkspace(3); openWindow('miniworld'); }},
+                                {label:'Chat AI', icon:'smart_toy', color:'var(--c-accent-a)', action:() => { switchWorkspace(1); openWindow('chat', {maximized:true}); }},
+                                {label:'Google', icon:'travel_explore', color:'#8AB4F8', action:() => { openWindow('google', {maximized:true}); }},
+                                {label:'YouTube', icon:'smart_display', color:'#FF4D4D', action:() => { openWindow('youtube', {maximized:true}); }},
+                                {label:'Peta', icon:'map', color:'#7FE8D8', action:() => { switchWorkspace(4); openWindow('map', {maximized:true}); }},
+                                {label:'Motif', icon:'texture', color:'var(--c-accent-b)', action:() => { switchWorkspace(3); openWindow('motifs', {maximized:true}); }},
+                                {label:'Budaya', icon:'menu_book', color:'#FFB74D', action:() => { switchWorkspace(3); openWindow('budaya', {maximized:true}); }},
+                                {label:'Kuis', icon:'quiz', color:'#FF9ECB', action:() => { switchWorkspace(3); openWindow('kuis', {maximized:true}); }},
+                                {label:'Miniworld', icon:'stadia_controller', color:'#7ED9A6', action:() => { switchWorkspace(3); openWindow('miniworld', {maximized:true}); }},
                                 {label:'Game', icon:'sports_esports', color:'#D8A86B', action:() => { window.location.href = '{{ route('game.hub') }}'; }},
-                                {label:'Wallpaper', icon:'wallpaper', color:'#fff', action:() => { openWindow('wallpaper'); }},
-                                {label:'Terminal', icon:'terminal', color:'#A5E6A5', action:() => { openWindow('terminal'); }},
-                                {label:'Proyek', icon:'folder_open', color:'#FFD36E', action:() => { switchWorkspace(5); openWindow('projects'); }},
-                                {label:'Kontak', icon:'mail', color:'#8EE3EF', action:() => { switchWorkspace(5); openWindow('contact'); }},
-                                {label:'Pengaturan', icon:'settings', color:'#D7D7E8', action:() => { openWindow('settings-app'); }},
+                                {label:'Wallpaper', icon:'wallpaper', color:'#fff', action:() => { openWindow('wallpaper', {maximized:true}); }},
+                                {label:'Terminal', icon:'terminal', color:'#A5E6A5', action:() => { openWindow('terminal', {maximized:true}); }},
+                                {label:'Proyek', icon:'folder_open', color:'#FFD36E', action:() => { switchWorkspace(5); openWindow('projects', {maximized:true}); }},
+                                {label:'Kontak', icon:'mail', color:'#8EE3EF', action:() => { switchWorkspace(5); openWindow('contact', {maximized:true}); }},
+                                {label:'Pengaturan', icon:'settings', color:'#D7D7E8', action:() => { openWindow('settings-app', {maximized:true}); }},
                             ].filter(i => !launcherQuery || i.label.toLowerCase().includes(launcherQuery.toLowerCase()))" :key="item.label">
                                 <button @click="item.action(); launcherOpen=false; drawerOpen=false; launcherQuery=''" class="flex flex-col items-center gap-1.5 rounded-[14px] p-1 transition hover:bg-white/10">
                                     <span class="grid h-[54px] w-[54px] place-items-center rounded-[16px] border border-white/10 bg-white/10">
