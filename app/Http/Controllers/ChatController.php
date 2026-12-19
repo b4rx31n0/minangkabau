@@ -2,12 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CulturalEntry;
-use App\Models\Motif;
-use App\Models\Proverb;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Http;
 
 class ChatController extends Controller
 {
@@ -15,206 +12,160 @@ class ChatController extends Controller
     {
         $data = $request->validate([
             'message' => ['required', 'string', 'max:1000'],
+            'history' => ['nullable', 'array', 'max:30'],
+            'history.*.role' => ['required_with:history', 'string', 'in:user,ai'],
+            'history.*.text' => ['required_with:history', 'string', 'max:2000'],
         ]);
 
         $message = trim($data['message']);
-        $reply = $this->generateReply($message);
+        $apiKey = (string) config('services.chatbot.api_key');
+        $model = (string) config('services.chatbot.model', 'gemini-3.1-flash-lite');
+
+        if ($apiKey === '') {
+            return response()->json([
+                'reply' => 'API key chatbot belum dikonfigurasi. Tambahkan CHATBOT_API_KEY di file .env.',
+            ], 500);
+        }
+
+        $systemPrompt = $this->systemPrompt();
+        $endpoint = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
+        $contents = $this->buildContents($data['history'] ?? [], $message);
+
+        try {
+            $response = Http::timeout(30)
+                ->acceptJson()
+                ->post($endpoint . '?key=' . $apiKey, [
+                    'system_instruction' => [
+                        'parts' => [
+                            ['text' => $systemPrompt],
+                        ],
+                    ],
+                    'contents' => $contents,
+                    'generationConfig' => [
+                        'temperature' => 0.7,
+                        'maxOutputTokens' => 1024,
+                    ],
+                ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'reply' => 'Gagal menghubungi layanan AI. Coba lagi beberapa saat lagi.',
+            ], 502);
+        }
+
+        if (!$response->successful()) {
+            $error = $response->json('error.message');
+            return response()->json([
+                'reply' => 'Layanan AI mengembalikan error: ' . ($error ?: 'permintaan gagal.'),
+            ], 502);
+        }
+
+        $reply = $response->json('candidates.0.content.parts.0.text');
+        $reply = is_string($reply) ? trim($reply) : '';
+
+        if ($reply === '') {
+            $reply = 'Maaf, saya belum bisa menghasilkan jawaban untuk pertanyaan itu. Coba ulangi dengan kalimat yang lebih spesifik.';
+        }
 
         return response()->json([
             'reply' => $reply,
         ]);
     }
 
-    private function generateReply(string $message): string
+    private function buildContents(array $history, string $message): array
     {
-        $m = Str::lower($message);
+        $contents = [];
 
-        $rules = [
-            ['keys' => ['halo', 'hai', 'assalam', 'hi'], 'reply' => "Halo! Saya Asisten Budaya Minang AI dari ProtoDev. Saya bisa membantu menjelaskan sejarah, adat, falsafah, bahasa, seni, arsitektur, kuliner, tokoh, dan materi budaya Minangkabau lainnya. Mau belajar apa hari ini?"],
-            ['keys' => ['siapa kamu', 'kamu siapa', 'apa itu protodev', 'protodev'], 'reply' => "ProtoDev adalah web pembelajaran interaktif untuk literasi budaya Minangkabau. Di sini kamu bisa belajar materi budaya, menjelajah motif, melihat peta budaya, mengerjakan kuis, dan bertanya ke AI."],
-            ['keys' => ['rumah gadang', 'gonjong'], 'reply' => "Rumah Gadang adalah rumah adat Minangkabau dengan atap gonjong. Rumah ini berfungsi sebagai tempat tinggal keluarga matrilineal, pusat musyawarah, dan simbol identitas nagari. Bagian pentingnya meliputi gonjong, ruang (lanjar), tonggak, dan ukiran bermakna filosofis."],
-            ['keys' => ['matrilineal', 'garis keturunan', 'bundo kanduang'], 'reply' => "Sistem matrilineal Minangkabau menurunkan garis keturunan dari pihak ibu. Bundo Kanduang berperan penting menjaga nilai dan keharmonisan keluarga, sementara harta pusako tinggi diwariskan menurut garis ibu."],
-            ['keys' => ['adat basandi syarak', 'syarak basandi kitabullah', 'abs-sbk'], 'reply' => "Falsafah \"Adat Basandi Syarak, Syarak Basandi Kitabullah\" (ABS-SBK) berarti adat Minangkabau berlandaskan syariat Islam, dan syariat Islam berlandaskan Al-Qur'an. Falsafah ini menjadi dasar nilai, aturan, dan kehidupan masyarakat Minang."],
-            ['keys' => ['rendang'], 'reply' => "Rendang adalah masakan khas Minangkabau berbahan daging yang dimasak lama dengan santan dan rempah. Proses memasaknya melambangkan kesabaran, kebijaksanaan, dan musyawarah. Rendang juga dikenal luas sebagai hidangan Indonesia yang mendunia."],
-            ['keys' => ['jam gadang'], 'reply' => "Jam Gadang adalah ikon Bukittinggi, Sumatera Barat. Menara jam ini menjadi landmark kota dan salah satu destinasi budaya yang dekat dengan kawasan wisata Ngarai Sianok dan benteng sejarah."],
-            ['keys' => ['merantau'], 'reply' => "Merantau adalah tradisi penting masyarakat Minangkabau untuk mencari ilmu, pengalaman, dan penghidupan di perantauan. Nilai merantau mengajarkan kemandirian, memperluas jaringan, dan tetap membawa identitas serta tanggung jawab terhadap kampung halaman."],
-            ['keys' => ['perang padri', 'imam bonjol'], 'reply' => "Perang Padri (1803–1837) adalah konflik besar di Minangkabau yang melibatkan kaum Padri, kaum adat, dan kemudian Belanda. Tokoh pentingnya antara lain Tuanku Imam Bonjol dan Tuanku Nan Renceh."],
-            ['keys' => ['pagaruyung', 'adityawarman'], 'reply' => "Kerajaan Pagaruyung merupakan kerajaan penting dalam sejarah Minangkabau. Nama Adityawarman sering dikaitkan dengan periode penting pada abad ke-14, dan warisannya dapat ditelusuri melalui prasasti serta situs sejarah."],
-        ];
+        $history = array_slice($history, -16);
+        foreach ($history as $item) {
+            $role = ($item['role'] ?? '') === 'ai' ? 'model' : 'user';
+            $text = trim((string) ($item['text'] ?? ''));
+            if ($text === '') continue;
+            $contents[] = [
+                'role' => $role,
+                'parts' => [['text' => $text]],
+            ];
+        }
 
-        foreach ($rules as $rule) {
-            foreach ($rule['keys'] as $key) {
-                if (str_contains($m, $key)) {
-                    $extra = $this->materiContext($message);
-                    return $rule['reply'] . ($extra ? "\n\nMateri terkait:\n" . $extra : '');
-                }
+        if (empty($contents)) {
+            return [[
+                'role' => 'user',
+                'parts' => [['text' => $message]],
+            ]];
+        }
+
+        while (!empty($contents) && $contents[0]['role'] !== 'user') {
+            array_shift($contents);
+        }
+
+        $merged = [];
+        foreach ($contents as $c) {
+            $last = count($merged) - 1;
+            if ($last >= 0 && $merged[$last]['role'] === $c['role']) {
+                $merged[$last]['parts'][0]['text'] .= "\n\n" . $c['parts'][0]['text'];
+            } else {
+                $merged[] = $c;
             }
         }
 
-        $materiAnswer = $this->answerFromMateri($message);
-        if ($materiAnswer) return $materiAnswer;
+        if (empty($merged) || $merged[count($merged) - 1]['role'] !== 'user') {
+            $merged[] = ['role' => 'user', 'parts' => [['text' => $message]]];
+        }
 
-        $dbAnswer = $this->answerFromDatabase($message);
-        if ($dbAnswer) return $dbAnswer;
-
-        return "Pertanyaan bagus! Saya bisa membantu topik budaya Minangkabau seperti sejarah, adat, falsafah, bahasa, seni, arsitektur, pakaian, kuliner, upacara, agama/pendidikan, tokoh, geografi, perantauan, permainan tradisional, dan referensi. Coba tanya lebih spesifik, misalnya: \"Jelaskan Silek Minang\", \"Apa itu Koto Piliang?\", atau \"Sebutkan kuliner Minang\".";
+        return $merged;
     }
 
-    private function answerFromMateri(string $message): ?string
+    private function systemPrompt(): string
     {
-        $materi = $this->loadMateri();
-        $q = Str::lower($message);
-        $tokens = collect(preg_split('/[^a-z0-9]+/i', $q))
-            ->filter(fn ($t) => mb_strlen($t) >= 3)
-            ->values();
+        $materi = $this->loadMateriContext();
 
-        $best = null;
-        $bestScore = 0;
+        return <<<PROMPT
+Kamu adalah "Asisten Budaya Minang AI" dari ProtoDev, web pembelajaran interaktif untuk literasi budaya Minangkabau.
 
-        foreach (($materi['kategori'] ?? []) as $kat) {
-            $katName = $kat['nama'] ?? '';
-            $katText = Str::lower($katName . ' ' . ($kat['id'] ?? ''));
-            $katScore = $this->scoreText($tokens, $katText);
+Tugasmu:
+- Jawab pertanyaan pengguna tentang budaya Minangkabau: sejarah, adat & sistem sosial, falsafah & kearifan lokal, bahasa & sastra, seni pertunjukan, arsitektur, pakaian & kerajinan, kuliner, upacara & tradisi, agama & pendidikan, tokoh, geografi & destinasi, perantauan & diaspora, permainan tradisional, serta referensi.
+- Gunakan bahasa Indonesia yang jelas, ramah, dan edukatif.
+- Jawab langsung ke inti pertanyaan. Jangan memperkenalkan diri berulang-ulang; perkenalan diri hanya jika pengguna memang bertanya siapa kamu.
+- Ingat konteks percakapan sebelumnya jika ada.
+- Jika pertanyaan di luar topik budaya Minangkabau, jawab singkat dengan sopan lalu arahkan kembali ke topik budaya Minangkabau.
+- Jangan mengarang fakta sejarah/tokoh/tanggal secara pasti jika tidak yakin; sampaikan secara hati-hati.
+- Jawaban ringkas tapi informatif. Gunakan teks polos; hindari markdown seperti **bold**, *, atau #. Untuk daftar, pakai "-" atau nomor biasa.
 
-            if ($katScore >= 2 || str_contains($q, Str::lower($katName))) {
-                $lines = [];
-                foreach (($kat['subkategori'] ?? []) as $sub) {
-                    $items = implode(', ', $sub['item'] ?? []);
-                    $lines[] = "- {$sub['nama']}: {$items}";
-                }
-                $summary = $this->summaryFor($kat['id'] ?? '');
-                return "Kategori {$katName}.\n{$summary}\n\nPoin penting:\n" . implode("\n", array_slice($lines, 0, 10));
-            }
-
-            foreach (($kat['subkategori'] ?? []) as $sub) {
-                $subName = $sub['nama'] ?? '';
-                $subText = Str::lower($subName . ' ' . implode(' ', $sub['item'] ?? []));
-                $score = $this->scoreText($tokens, $subText) + $katScore;
-                if (str_contains($q, Str::lower($subName))) $score += 4;
-
-                foreach (($sub['item'] ?? []) as $item) {
-                    $itemLower = Str::lower($item);
-                    $itemScore = $score;
-                    if (str_contains($q, $itemLower)) $itemScore += 8;
-                    foreach ($tokens as $t) {
-                        if (mb_strlen($t) >= 4 && str_contains($itemLower, $t)) $itemScore += 2;
-                    }
-                    if ($itemScore > $bestScore) {
-                        $bestScore = $itemScore;
-                        $best = ['kategori' => $katName, 'sub' => $subName, 'item' => $item, 'all_items' => $sub['item'] ?? [], 'kat_id' => $kat['id'] ?? '', 'sub_penjelasan' => $sub['penjelasan'] ?? ''];
-                    }
-                }
-
-                if ($score > $bestScore && $score >= 3) {
-                    $bestScore = $score;
-                    $best = ['kategori' => $katName, 'sub' => $subName, 'item' => null, 'all_items' => $sub['item'] ?? [], 'kat_id' => $kat['id'] ?? '', 'sub_penjelasan' => $sub['penjelasan'] ?? ''];
-                }
-            }
-        }
-
-        if ($best && $bestScore >= 3) {
-            $summary = $this->summaryFor($best['kat_id']);
-            $items = implode(', ', $best['all_items']);
-            $penjelasan = $best['sub_penjelasan'] ?? '';
-            $penjelasanLine = $penjelasan ? "\nPenjelasan: {$penjelasan}" : '';
-            if ($best['item']) {
-                return "Topik \"{$best['item']}\" termasuk dalam {$best['kategori']} (submateri: {$best['sub']}).\n{$summary}{$penjelasanLine}\n\nKaitan materi: {$items}.";
-            }
-            return "Submateri \"{$best['sub']}\" ada pada kategori {$best['kategori']}.\n{$summary}{$penjelasanLine}\n\nIsi materi: {$items}.";
-        }
-
-        return null;
+Materi referensi (JSON ringkas) yang bisa dipakai sebagai acuan:
+{$materi}
+PROMPT;
     }
 
-    private function scoreText($tokens, string $text): int
-    {
-        $score = 0;
-        foreach ($tokens as $t) {
-            if (mb_strlen($t) >= 4 && str_contains($text, $t)) $score++;
-        }
-        return $score;
-    }
-
-    private function materiContext(string $message): string
-    {
-        $materi = $this->loadMateri();
-        $q = Str::lower($message);
-        $hits = [];
-        foreach (($materi['kategori'] ?? []) as $kat) {
-            foreach (($kat['subkategori'] ?? []) as $sub) {
-                foreach (($sub['item'] ?? []) as $item) {
-                    if (str_contains($q, Str::lower($item))) $hits[] = "{$item} ({$kat['nama']})";
-                }
-            }
-        }
-        return implode(', ', array_slice(array_unique($hits), 0, 5));
-    }
-
-    private function answerFromDatabase(string $message): ?string
-    {
-        $q = Str::lower($message);
-
-        $motif = Motif::query()->get()->first(function ($motif) use ($q) {
-            return str_contains($q, Str::lower($motif->nama))
-                || collect(explode(' ', Str::lower($motif->nama)))->filter(fn ($w) => mb_strlen($w) > 3)->contains(fn ($w) => str_contains($q, $w));
-        });
-        if ($motif) {
-            return "Motif {$motif->nama} ({$motif->kategori_label}).\nFilosofi: {$motif->filosofi}\nRingkasan: {$motif->ringkasan}";
-        }
-
-        $entry = CulturalEntry::query()->get()->first(function ($entry) use ($q) {
-            $hay = Str::lower($entry->judul . ' ' . $entry->ringkasan . ' ' . implode(' ', $entry->kata_kunci ?? []));
-            return str_contains($q, Str::lower($entry->judul))
-                || collect($entry->kata_kunci ?? [])->contains(fn ($k) => str_contains($q, Str::lower($k)))
-                || collect(preg_split('/[^a-z0-9]+/i', $q))->filter(fn ($t) => mb_strlen($t) > 3)->contains(fn ($t) => str_contains($hay, $t));
-        });
-        if ($entry) {
-            return "{$entry->judul} ({$entry->kategori_label}).\n{$entry->ringkasan}";
-        }
-
-        $proverb = Proverb::query()->get()->first(function ($p) use ($q) {
-            $hay = Str::lower($p->teks_minang . ' ' . $p->arti . ' ' . $p->penjelasan . ' ' . ($p->konteks ?? ''));
-            return collect(preg_split('/[^a-z0-9]+/i', $q))->filter(fn ($t) => mb_strlen($t) > 3)->contains(fn ($t) => str_contains($hay, $t));
-        });
-        if ($proverb) {
-            return "Pepatah Minang: \"{$proverb->teks_minang}\"\nArti: {$proverb->arti}\nPenjelasan: {$proverb->penjelasan}";
-        }
-
-        if (str_contains($q, 'pepatah') || str_contains($q, 'petatah')) {
-            $p = Proverb::query()->inRandomOrder()->first();
-            if ($p) return "Pepatah Minang: \"{$p->teks_minang}\"\nArti: {$p->arti}\nPenjelasan: {$p->penjelasan}";
-        }
-
-        return null;
-    }
-
-    private function loadMateri(): array
+    private function loadMateriContext(): string
     {
         $path = resource_path('data/minangkabau.json');
-        if (!file_exists($path)) return ['kategori' => []];
-        $json = json_decode(file_get_contents($path), true);
-        return is_array($json) ? $json : ['kategori' => []];
-    }
+        if (!file_exists($path)) {
+            return '{}';
+        }
 
-    private function summaryFor(string $id): string
-    {
-        $map = [
-            'sejarah' => 'Ringkasan: sejarah Minangkabau mencakup kerajaan, tambo, perjuangan, dan peran dalam sejarah Indonesia.',
-            'adat-sistem-sosial' => 'Ringkasan: adat Minangkabau mengatur masyarakat melalui matrilineal, nagari, musyawarah, dan ABS-SBK.',
-            'falsafah-kearifan-lokal' => 'Ringkasan: falsafah Minang menuntun etika, tutur kata, musyawarah, dan cara hidup.',
-            'bahasa-sastra' => 'Ringkasan: bahasa dan sastra Minang menyimpan identitas, hikmah, dan ekspresi budaya.',
-            'seni-pertunjukan' => 'Ringkasan: seni Minang memadukan gerak, musik, dan cerita sebagai media pendidikan budaya.',
-            'arsitektur' => 'Ringkasan: arsitektur Minang mencerminkan filosofi sosial, alam, dan nilai adat.',
-            'pakaian-kerajinan' => 'Ringkasan: pakaian dan kerajinan Minang menampilkan identitas, status, dan keindahan filosofi.',
-            'kuliner' => 'Ringkasan: kuliner Minang mencerminkan rempah, adat merantau, dan tradisi kebersamaan.',
-            'upacara-tradisi' => 'Ringkasan: upacara adat menandai siklus hidup dan memperkuat struktur sosial nagari.',
-            'agama-pendidikan' => 'Ringkasan: Islam, surau, dan lembaga pendidikan membentuk tradisi intelektual Minangkabau.',
-            'tokoh' => 'Ringkasan: tokoh Minang memberi kontribusi besar dalam agama, budaya, dan perjuangan bangsa.',
-            'geografi-destinasi' => 'Ringkasan: Ranah Minang kaya lanskap alam dan situs budaya yang penting dipelajari.',
-            'perantauan-diaspora' => 'Ringkasan: merantau memperluas pengaruh budaya Minang sambil menjaga akar identitas.',
-            'permainan-tradisional' => 'Ringkasan: permainan tradisional menumbuhkan sosial, fisik, dan nilai kebersamaan.',
-            'referensi' => 'Ringkasan: referensi membantu memperdalam kajian budaya Minangkabau secara akademik.',
-        ];
-        return $map[$id] ?? 'Ringkasan: materi ini membahas bagian penting dari budaya Minangkabau.';
+        $content = file_get_contents($path);
+        $json = json_decode($content, true);
+        if (!is_array($json)) {
+            return '{}';
+        }
+
+        $compact = [];
+        foreach (($json['kategori'] ?? []) as $kat) {
+            $subs = [];
+            foreach (($kat['subkategori'] ?? []) as $sub) {
+                $subs[] = [
+                    'nama' => $sub['nama'] ?? '',
+                    'penjelasan' => $sub['penjelasan'] ?? '',
+                    'item' => $sub['item'] ?? [],
+                ];
+            }
+            $compact[] = [
+                'id' => $kat['id'] ?? '',
+                'nama' => $kat['nama'] ?? '',
+                'subkategori' => $subs,
+            ];
+        }
+
+        $encoded = json_encode($compact, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return is_string($encoded) ? $encoded : '{}';
     }
 }

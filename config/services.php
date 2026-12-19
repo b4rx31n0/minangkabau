@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'chatbot' => [
+        'api_key' => env('CHATBOT_API_KEY'),
+        'model' => env('CHATBOT_MODEL', 'gemini-3.1-flash-lite'),
+    ],
+
 ];
