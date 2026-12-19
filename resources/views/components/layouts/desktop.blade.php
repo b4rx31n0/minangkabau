@@ -54,11 +54,7 @@
                  :class="(infiniteDesktop && isDesktop) ? 'min-w-[2600px] max-w-none' : 'max-w-[1600px]'"
                  :style="(infiniteDesktop && isDesktop) ? `transform: scale(${desktopZoom}); width: ${(2600 / Math.max(desktopZoom,0.55))}px; min-height: ${100 / Math.max(desktopZoom,0.55)}%;` : ''">
                 {{ $slot }}
-                <template x-if="infiniteDesktop && isDesktop">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 w-[2600px]">
-                        <div class="absolute left-6 top-2 rounded-full border border-white/20 bg-black/20 px-3 py-1 text-[10px] font-bold text-white/80 backdrop-blur">Infinity Desktop • geser ke kanan/kiri • Ctrl+scroll untuk zoom</div>
-                    </div>
-                </template>
+
             </div>
         </main>
 

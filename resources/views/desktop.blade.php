@@ -265,9 +265,7 @@
     <x-window id="chat" title="Chat AI Budaya Minang" icon="smart_toy" :workspace="1" :x="1080" :y="24" :width="430" :height="640">
         <div class="flex h-full min-h-[320px] flex-col">
             <div class="mb-3 flex items-center gap-3 rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
-                <div class="accent-gradient grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border-2 border-[#555473] shadow-[0_2px_0_0_#555473]">
-                    <span class="icon icon-fill text-[20px] text-[#232235]">smart_toy</span>
-                </div>
+                <img src="{{ asset('images/mascot-ai.svg') }}" alt="Maskot Asisten Budaya Minang" class="h-12 w-12 shrink-0 rounded-[12px] border-2 border-[#555473] bg-[#FBF1DF] shadow-[0_2px_0_0_#555473] object-cover">
                 <div class="min-w-0">
                     <p class="text-sm font-extrabold" style="color:var(--c-ink)">Asisten Budaya Minang</p>
                     <p class="text-[11px] font-semibold" style="color:var(--c-ink-sub)">Tanya tentang adat, pepatah, sejarah, kuliner Minangkabau.</p>
@@ -276,17 +274,20 @@
 
             <div x-ref="chatLog" class="min-h-0 flex-1 space-y-3 overflow-auto rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
                 <template x-for="(msg, idx) in chatMessages" :key="idx">
-                    <div class="flex" :class="msg.role === 'user' ? 'justify-end' : 'justify-start'">
-                        <div class="max-w-[85%] rounded-[12px] border-2 px-3 py-2 text-sm font-semibold leading-relaxed shadow-[0_2px_0_0_var(--c-shadow)]"
+                    <div class="flex items-end gap-2" :class="msg.role === 'user' ? 'justify-end' : 'justify-start'">
+                        <img x-show="msg.role !== 'user'" src="{{ asset('images/mascot-ai.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
+                        <div class="max-w-[78%] rounded-[12px] border-2 px-3 py-2 text-sm font-semibold leading-relaxed shadow-[0_2px_0_0_var(--c-shadow)]"
                              :style="msg.role === 'user'
                                 ? 'background: linear-gradient(135deg, var(--c-accent-a), var(--c-accent-b)); color:#232235; border-color:#555473;'
                                 : 'background: var(--c-surface); color: var(--c-ink); border-color:#555473;'">
                             <p class="mb-1 text-[10px] font-extrabold uppercase tracking-wide opacity-70" x-text="msg.role === 'user' ? 'Kamu' : 'AI Minang'"></p>
-                            <p x-text="msg.text" class="whitespace-pre-line"></p>
+                            <p x-html="formatChat(msg.text)" class="whitespace-pre-line"></p>
                         </div>
+                        <img x-show="msg.role === 'user'" src="{{ asset('images/mascot-user.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#F3EFE8] object-cover">
                     </div>
                 </template>
-                <div x-show="chatLoading" class="flex justify-start">
+                <div x-show="chatLoading" class="flex items-end gap-2 justify-start">
+                    <img src="{{ asset('images/mascot-ai.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
                     <div class="rounded-[12px] border-2 border-[#555473] px-3 py-2 text-sm font-semibold shadow-[0_2px_0_0_var(--c-shadow)]" style="background:var(--c-surface);color:var(--c-ink-sub)">
                         AI sedang mengetik...
                     </div>
@@ -515,7 +516,20 @@
                     <button @click="cycleTheme()" class="keycap-btn px-4 py-2 text-sm font-bold">Mode: <span x-text="themeLabel()"></span></button>
                     <button @click="openWindow('wallpaper')" class="keycap-btn px-4 py-2 text-sm font-bold">Wallpaper & Palet</button>
                     <button @click="resetPalette()" class="keycap-btn px-4 py-2 text-sm font-bold">Reset Palet</button>
+                </div>
+            </div>
 
+            <div class="rounded-[12px] border-2 border-[var(--c-divider)] p-4" style="background:var(--c-surface-hover)">
+                <p class="text-sm font-extrabold" style="color:var(--c-ink)">Infinity Desktop</p>
+                <p class="mt-1 text-xs font-semibold" style="color:var(--c-ink-sub)">Kanvas desktop melebar ke samping (gaya niri). Aktif di layar desktop (≥ 1024px).</p>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button @click="toggleInfiniteDesktop()" class="keycap-btn px-4 py-2 text-sm font-bold">
+                        Status: <span x-text="infiniteDesktop ? 'Aktif' : 'Nonaktif'"></span>
+                    </button>
+                    <button @click="zoomOut()" class="keycap-btn px-3 py-2 text-sm font-bold" :disabled="!infiniteDesktop">Zoom -</button>
+                    <button @click="resetZoom()" class="keycap-btn px-3 py-2 text-sm font-bold" :disabled="!infiniteDesktop">100%</button>
+                    <button @click="zoomIn()" class="keycap-btn px-3 py-2 text-sm font-bold" :disabled="!infiniteDesktop">Zoom +</button>
+                    <span class="text-xs font-bold" style="color:var(--c-ink-sub)" x-text="Math.round(desktopZoom * 100) + '%'"></span>
                 </div>
             </div>
             <div class="rounded-[12px] border-2 border-[var(--c-divider)] p-4" style="background:var(--c-surface-hover)">

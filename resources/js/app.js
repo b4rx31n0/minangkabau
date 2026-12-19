@@ -87,7 +87,7 @@ document.addEventListener('alpine:init', () => {
             if (this.palette) this.applyPaletteVars(this.palette);
             this.tick();
             setInterval(() => this.tick(), 1000);
-            this.initSound();
+            try { this.initSound(); } catch (e) { console.warn('sound init failed', e); }
 
             const wins = config.windows || [];
             wins.forEach((w, i) => {
@@ -660,11 +660,12 @@ document.addEventListener('alpine:init', () => {
             if (!canvas) return;
             const dpr = window.devicePixelRatio || 1;
             const rect = canvas.getBoundingClientRect();
-            const w = rect.width || 220;
-            const h = rect.height || 56;
+            const w = Math.max(80, rect.width || 220);
+            const h = Math.max(24, rect.height || 56);
             canvas.width = Math.floor(w * dpr);
             canvas.height = Math.floor(h * dpr);
             const ctx = canvas.getContext('2d');
+            if (!ctx) return;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             if (this._spectrumRAF) cancelAnimationFrame(this._spectrumRAF);
             const draw = () => {
