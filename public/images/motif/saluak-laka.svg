@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ilustrasi motif Saluak Laka">
+  <defs><style>.o{fill:none;stroke:#5B3A29;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+  <rect width="240" height="240" rx="28" fill="#FFF6E5"/>
+  <g transform="translate(120 120)">
+    <!-- interlocking weave -->
+    <g>
+      <path d="M-80 -40 C-40 -40 -20 -20 0 0 C20 20 40 40 80 40" class="o" stroke-width="10" stroke="#FFD8C2"/>
+      <path d="M-80 -40 C-40 -40 -20 -20 0 0 C20 20 40 40 80 40" class="o"/>
+      <path d="M-80 40 C-40 40 -20 20 0 0 C20 -20 40 -40 80 -40" class="o" stroke-width="10" stroke="#BDE6D3"/>
+      <path d="M-80 40 C-40 40 -20 20 0 0 C20 -20 40 -40 80 -40" class="o"/>
+
+      <path d="M-80 0 C-40 0 -20 -20 0 -40 C20 -60 40 -60 60 -40" class="o" stroke-width="10" stroke="#FFE9A8"/>
+      <path d="M-80 0 C-40 0 -20 -20 0 -40 C20 -60 40 -60 60 -40" class="o"/>
+      <path d="M80 0 C40 0 20 -20 0 -40 C-20 -60 -40 -60 -60 -40" class="o" stroke-width="10" stroke="#FFE9A8"/>
+      <path d="M80 0 C40 0 20 -20 0 -40 C-20 -60 -40 -60 -60 -40" class="o"/>
+
+      <path d="M-80 0 C-40 0 -20 20 0 40 C20 60 40 60 60 40" class="o" stroke-width="10" stroke="#FFC8DD"/>
+      <path d="M-80 0 C-40 0 -20 20 0 40 C20 60 40 60 60 40" class="o"/>
+      <path d="M80 0 C40 0 20 20 0 40 C-20 60 -40 60 -60 40" class="o" stroke-width="10" stroke="#FFC8DD"/>
+      <path d="M80 0 C40 0 20 20 0 40 C-20 60 -40 60 -60 40" class="o"/>
+    </g>
+    <!-- frame -->
+    <rect x="-88" y="-70" width="176" height="140" rx="18" fill="none" stroke="#5B3A29" stroke-width="3"/>
+    <!-- corner ties -->
+    <g fill="#E8B64C" stroke="#5B3A29" stroke-width="2">
+      <circle cx="-88" cy="-70" r="6"/><circle cx="88" cy="-70" r="6"/>
+      <circle cx="-88" cy="70" r="6"/><circle cx="88" cy="70" r="6"/>
+    </g>
+  </g>
+</svg>

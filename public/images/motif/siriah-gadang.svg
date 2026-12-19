@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ilustrasi motif Siriah Gadang">
+  <defs><style>.o{fill:none;stroke:#5B3A29;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+  <rect width="240" height="240" rx="28" fill="#FFF6E5"/>
+  <g transform="translate(120 125)">
+    <!-- main betel leaf -->
+    <path d="M0 -85 C35 -75 70 -40 72 5 C74 50 40 82 0 92 C-40 82 -74 50 -72 5 C-70 -40 -35 -75 0 -85 Z" fill="#7CB587" class="o"/>
+    <path d="M0 -70 C28 -60 55 -30 56 5 C57 42 30 68 0 76 C-30 68 -57 42 -56 5 C-55 -30 -28 -60 0 -70 Z" fill="#BDE6D3" stroke="#5B3A29" stroke-width="2"/>
+    <!-- veins -->
+    <path d="M0 -70 L0 76" class="o" stroke-width="2.5"/>
+    <path d="M0 -40 C-20 -30 -38 -10 -48 10" class="o" stroke-width="2"/>
+    <path d="M0 -10 C-20 0 -35 18 -42 35" class="o" stroke-width="2"/>
+    <path d="M0 20 C-18 28 -28 42 -32 55" class="o" stroke-width="2"/>
+    <path d="M0 -40 C20 -30 38 -10 48 10" class="o" stroke-width="2"/>
+    <path d="M0 -10 C20 0 35 18 42 35" class="o" stroke-width="2"/>
+    <path d="M0 20 C18 28 28 42 32 55" class="o" stroke-width="2"/>
+    <!-- stem -->
+    <path d="M0 92 C-5 102 -10 108 -6 118" class="o" stroke-width="3.5"/>
+    <!-- small side leaves -->
+    <g transform="translate(-68 -30) rotate(-30) scale(0.45)">
+      <path d="M0 -85 C35 -75 70 -40 72 5 C74 50 40 82 0 92 C-40 82 -74 50 -72 5 C-70 -40 -35 -75 0 -85 Z" fill="#A9D8B8" class="o"/>
+      <path d="M0 -70 L0 76" class="o" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(68 -30) rotate(30) scale(0.45)">
+      <path d="M0 -85 C35 -75 70 -40 72 5 C74 50 40 82 0 92 C-40 82 -74 50 -72 5 C-70 -40 -35 -75 0 -85 Z" fill="#A9D8B8" class="o"/>
+      <path d="M0 -70 L0 76" class="o" stroke-width="2.5"/>
+    </g>
+    <!-- flower accent -->
+    <g transform="translate(0 -10)">
+      <circle cx="0" cy="0" r="5" fill="#E8B64C" stroke="#5B3A29" stroke-width="1.8"/>
+    </g>
+  </g>
+</svg>

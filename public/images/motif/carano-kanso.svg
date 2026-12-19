@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ilustrasi motif Carano Kanso">
+  <defs><style>.o{fill:none;stroke:#5B3A29;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+  <rect width="240" height="240" rx="28" fill="#FFF6E5"/>
+  <g transform="translate(120 130)">
+    <!-- lid/top ornament -->
+    <path d="M-20 -78 L0 -98 L20 -78" fill="#E8B64C" class="o"/>
+    <circle cx="0" cy="-100" r="5" fill="#C8553D" stroke="#5B3A29" stroke-width="2"/>
+    <!-- bowl body -->
+    <path d="M-62 -40 C-62 -65 -35 -78 0 -78 C35 -78 62 -65 62 -40 L52 20 C48 48 25 60 0 60 C-25 60 -48 48 -52 20 Z" fill="#FFD8C2" class="o"/>
+    <!-- rim -->
+    <ellipse cx="0" cy="-40" rx="62" ry="14" fill="#FFE9A8" stroke="#5B3A29" stroke-width="3"/>
+    <ellipse cx="0" cy="-40" rx="48" ry="8" fill="#FFF6E5" stroke="#5B3A29" stroke-width="2"/>
+    <!-- decorative bands -->
+    <path d="M-54 -10 C-30 0 30 0 54 -10" class="o"/>
+    <path d="M-48 18 C-25 28 25 28 48 18" class="o"/>
+    <!-- floral ornament on body -->
+    <g transform="translate(0 5)">
+      <circle cx="0" cy="0" r="10" fill="#E8B64C" stroke="#5B3A29" stroke-width="2"/>
+      <circle cx="0" cy="0" r="4" fill="#C8553D" stroke="#5B3A29" stroke-width="1.5"/>
+      <ellipse cx="-18" cy="0" rx="9" ry="5" fill="#BDE6D3" stroke="#5B3A29" stroke-width="2"/>
+      <ellipse cx="18" cy="0" rx="9" ry="5" fill="#BDE6D3" stroke="#5B3A29" stroke-width="2"/>
+      <ellipse cx="0" cy="-16" rx="5" ry="9" fill="#BDE6D3" stroke="#5B3A29" stroke-width="2"/>
+      <ellipse cx="0" cy="16" rx="5" ry="9" fill="#BDE6D3" stroke="#5B3A29" stroke-width="2"/>
+    </g>
+    <!-- feet -->
+    <path d="M-30 56 L-36 72 L-18 72 Z" fill="#E8B64C" class="o"/>
+    <path d="M30 56 L18 72 L36 72 Z" fill="#E8B64C" class="o"/>
+    <path d="M0 60 L-10 74 L10 74 Z" fill="#E8B64C" class="o"/>
+  </g>
+</svg>

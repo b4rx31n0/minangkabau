@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ilustrasi motif Saik Kalamai">
+  <defs><style>.o{stroke:#5B3A29;stroke-width:2.8;stroke-linejoin:round;}</style></defs>
+  <rect width="240" height="240" rx="28" fill="#FFF6E5"/>
+  <!-- diamond grid -->
+  <g transform="translate(120 120)">
+    <!-- outer diamonds -->
+    <g class="o">
+      <polygon points="0,-78 30,-48 0,-18 -30,-48" fill="#E8B64C"/>
+      <polygon points="48,-30 78,0 48,30 18,0" fill="#FFD8C2"/>
+      <polygon points="0,18 30,48 0,78 -30,48" fill="#E8B64C"/>
+      <polygon points="-48,-30 -18,0 -48,30 -78,0" fill="#FFD8C2"/>
+      <!-- center -->
+      <polygon points="0,-30 30,0 0,30 -30,0" fill="#C8553D"/>
+      <polygon points="0,-14 14,0 0,14 -14,0" fill="#FFE9A8"/>
+      <!-- connectors -->
+      <polygon points="30,-48 48,-30 30,-12 12,-30" fill="#BDE6D3"/>
+      <polygon points="-30,-48 -12,-30 -30,-12 -48,-30" fill="#BDE6D3"/>
+      <polygon points="30,12 48,30 30,48 12,30" fill="#BDE6D3"/>
+      <polygon points="-30,12 -12,30 -30,48 -48,30" fill="#BDE6D3"/>
+      <!-- small corner accents -->
+      <polygon points="0,-100 12,-78 0,-68 -12,-78" fill="#FFC8DD"/>
+      <polygon points="0,68 12,78 0,100 -12,78" fill="#FFC8DD"/>
+      <polygon points="78,-12 100,0 78,12 68,0" fill="#FFC8DD"/>
+      <polygon points="-78,-12 -68,0 -78,12 -100,0" fill="#FFC8DD"/>
+    </g>
+    <!-- dots -->
+    <g fill="#5B3A29">
+      <circle cx="0" cy="-48" r="2.5"/><circle cx="48" cy="0" r="2.5"/>
+      <circle cx="0" cy="48" r="2.5"/><circle cx="-48" cy="0" r="2.5"/>
+      <circle cx="0" cy="0" r="3"/>
+    </g>
+  </g>
+</svg>

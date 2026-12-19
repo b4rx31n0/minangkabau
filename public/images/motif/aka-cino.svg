@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ilustrasi motif Aka Cino">
+  <defs><style>.o{fill:none;stroke:#5B3A29;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+  <rect width="240" height="240" rx="28" fill="#FFF6E5"/>
+  <g transform="translate(120 120)">
+    <!-- flowing vines -->
+    <path d="M-90 40 C-70 10 -40 10 -20 -10 C0 -30 20 -30 40 -10 C60 10 80 10 95 -10" class="o" stroke-width="4"/>
+    <path d="M-90 -10 C-70 -40 -40 -40 -20 -20 C0 0 20 0 40 -20 C60 -40 80 -40 95 -60" class="o" stroke-width="4"/>
+    <path d="M-90 70 C-70 50 -40 50 -20 30 C0 10 20 10 40 30 C60 50 80 50 95 30" class="o" stroke-width="4"/>
+    <!-- curls -->
+    <g class="o">
+      <path d="M-20 -10 C-30 -25 -45 -25 -50 -15 C-55 -5 -45 5 -35 0" />
+      <path d="M40 -10 C50 -25 65 -25 70 -15 C75 -5 65 5 55 0" />
+      <path d="M-20 30 C-30 15 -45 15 -50 25 C-55 35 -45 45 -35 40" />
+      <path d="M40 30 C50 15 65 15 70 25 C75 35 65 45 55 40" />
+    </g>
+    <!-- leaves -->
+    <g fill="#BDE6D3" stroke="#5B3A29" stroke-width="2.2">
+      <ellipse cx="-60" cy="18" rx="14" ry="8" transform="rotate(-25 -60 18)"/>
+      <ellipse cx="0" cy="-22" rx="14" ry="8" transform="rotate(10 0 -22)"/>
+      <ellipse cx="60" cy="0" rx="14" ry="8" transform="rotate(-20 60 0)"/>
+      <ellipse cx="-55" cy="-30" rx="12" ry="7" transform="rotate(20 -55 -30)"/>
+      <ellipse cx="10" cy="18" rx="14" ry="8" transform="rotate(-15 10 18)"/>
+      <ellipse cx="65" cy="38" rx="12" ry="7" transform="rotate(15 65 38)"/>
+    </g>
+    <!-- flower buds -->
+    <g>
+      <circle cx="-20" cy="-10" r="7" fill="#FFC8DD" stroke="#5B3A29" stroke-width="2"/>
+      <circle cx="-20" cy="-10" r="3" fill="#E8B64C" stroke="#5B3A29" stroke-width="1.5"/>
+      <circle cx="40" cy="-10" r="7" fill="#FFE9A8" stroke="#5B3A29" stroke-width="2"/>
+      <circle cx="40" cy="-10" r="3" fill="#C8553D" stroke="#5B3A29" stroke-width="1.5"/>
+      <circle cx="40" cy="30" r="7" fill="#BFE3F5" stroke="#5B3A29" stroke-width="2"/>
+      <circle cx="40" cy="30" r="3" fill="#E8B64C" stroke="#5B3A29" stroke-width="1.5"/>
+      <circle cx="-20" cy="30" r="7" fill="#FFD8C2" stroke="#5B3A29" stroke-width="2"/>
+      <circle cx="-20" cy="30" r="3" fill="#C8553D" stroke="#5B3A29" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>
