@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Jelajah Nagari Minang</title>
+<meta name="claude:search" content="Game petualangan pixel art bergaya action-RPG chibi, terinspirasi Guardian Tales, bertema budaya Minangkabau. Pilih karakter cewek atau cowok berbusana adat merah-emas, jalan keliling nagari, masuk ke rumah gadang tiap topik: sejarah, seni, tokoh, adat, bahasa, arsitektur, upacara, pakaian, geografi, permainan, kuis, mini game, referensi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#1a1030;--panel:#2b1b47;--panel2:#3a2561;--ink:#fff6e2;--gold:#ffcf4a;--red:#e63946;--line:#5b3f93;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#140b26}}
+:root[data-theme="dark"]{--bg:#140b26}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#33205a,var(--bg) 70%) fixed;color:var(--ink);font:500 16px/1.55 Fredoka,system-ui,sans-serif}
+#wrap{max-width:960px;margin:0 auto;padding:10px}
+#top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+#top h1{margin:0;font:700 22px Fredoka,system-ui,sans-serif;color:var(--gold);flex:1;letter-spacing:.3px;text-shadow:0 2px 0 #7a0b14}
+#prog{display:flex;align-items:center;gap:8px;font-weight:600}
+#bar{width:120px;height:12px;border-radius:8px;background:#0006;border:2px solid var(--gold);overflow:hidden}
+#fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a3d,var(--gold));transition:width .4s}
+button{font:600 15px Fredoka,system-ui,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(#f0505c,#c92a38);border:2px solid #ffe08a;border-radius:12px;padding:8px 14px;box-shadow:0 3px 0 #7a0b14}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #7a0b14}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#chg{padding:5px 10px;font-size:13px}
+#stage{position:relative;border-radius:18px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 8px 30px #000a}
+canvas#cv{width:100%;display:block;image-rendering:pixelated;aspect-ratio:8/5;background:#5ab845}
+#sel,#dlg{position:absolute;inset:0;z-index:5;overflow:auto;padding:14px;background:rgba(20,11,38,.9);backdrop-filter:blur(3px)}
+#sel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#sel h2{margin:0;font:700 24px Fredoka,sans-serif;color:var(--gold)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.card{display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(var(--panel2),var(--panel));border-radius:18px;padding:10px 18px 12px;font-size:18px}
+.card canvas{width:112px;height:160px;image-rendering:pixelated}
+#dlg{display:none}
+.box{max-width:640px;margin:0 auto;background:linear-gradient(var(--panel2),var(--panel));border:3px solid var(--gold);border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px #000a}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#di{width:46px;height:46px;border-radius:50%;background:#0005;border:2px solid var(--gold);display:grid;place-items:center;font-size:24px;flex:none}
+.hd h2{margin:0;font:700 21px/1.25 Fredoka,sans-serif;color:var(--gold)}
+.box p,.box li{max-width:62ch}.box ul{padding-left:20px}.box b{color:#ffe9a6}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:linear-gradient(#5b3f93,#47307a);box-shadow:0 3px 0 #2a1850}
+.ok{background:linear-gradient(#2ecc71,#1f9a52)!important}.bad{background:linear-gradient(#e74c3c,#a5281c)!important}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.mem button{font-size:28px;padding:0;height:66px;background:linear-gradient(#5b3f93,#47307a)}
+.mem button.up{background:#fff6e2;box-shadow:none}
+#bt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+#hint{font-weight:500;opacity:.9}
+#pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:4px;touch-action:none}
+#pad button{padding:0;font-size:18px;border-radius:50%;user-select:none;-webkit-user-select:none;touch-action:none}
+#A{width:76px;height:76px;border-radius:50%;font-size:22px}
+</style></head><body>
+<div id="wrap">
+<div id="top"><h1>Jelajah Nagari Minang</h1><div id="prog"><span><b id="cnt">0</b>/13</span><div id="bar"><i id="fill"></i></div><button id="chg">Ganti karakter</button></div></div>
+<div id="stage">
+<canvas id="cv" width="800" height="500"></canvas>
+<div id="sel"><h2>Pilih karaktermu</h2><div class="cards"><button class="card" data-g="f"><canvas width="112" height="160"></canvas>Cewek</button><button class="card" data-g="m"><canvas width="112" height="160"></canvas>Cowok</button></div></div>
+<div id="dlg"><div class="box"><div class="hd"><span id="di"></span><h2 id="dt"></h2></div><div id="db"></div><button id="dx" style="margin-top:12px">Tutup</button></div></div>
+</div>
+<div id="bt"><div id="pad"><span></span><button data-d="u" aria-label="Atas">▲</button><span></span><button data-d="l" aria-label="Kiri">◀</button><button data-d="d" aria-label="Bawah">▼</button><button data-d="r" aria-label="Kanan">▶</button></div>
+<div id="hint">Jalan dengan panah / WASD. Dekati rumah, tekan E.</div><button id="A">E</button></div>
+</div>
+<script>
+const W=800,H=500,OL='#2a0d12',RED='#d62839',DK='#8f1522',GD='#ffcf4a',SK='#ffe6d3',HR='#3a2118',EY='#c1121f';
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+function spr(x,cx,cy,s,g,f,up,ov){
+  const R=(a,b,w,h,col)=>{x.fillStyle=ov||col;x.fillRect(Math.round(cx+a*s),Math.round(cy+(b+3)*s),Math.ceil(w*s),Math.ceil(h*s))};
+  const eyes=()=>{R(4,8,3,4,EY);R(9,8,3,4,EY);R(4,8,1,1,'#fff');R(9,8,1,1,'#fff');R(3,11,1,1,'#ffb3a7');R(12,11,1,1,'#ffb3a7');R(7,12,2,1,'#b5453a')};
+  if(g==='m'){
+    R(5,20,2,f?2:3,RED);R(9,20,2,f?3:2,RED);R(4,f?22:23,3,2,'#2d2d3a');R(9,f?23:22,3,2,'#2d2d3a');
+    R(4,14,8,6,RED);R(4,17,8,1,GD);R(7,14,2,6,GD);R(4,19,8,1,DK);R(2,14,2,5,RED);R(12,14,2,5,RED);R(2,19,2,1,SK);R(12,19,2,1,SK);
+    if(up){R(2,2,12,11,HR);R(7,0,3,2,HR)}
+    else{R(2,4,12,9,SK);R(3,3,10,1,SK);R(3,13,10,1,SK);R(2,2,12,3,HR);R(1,4,2,6,HR);R(13,4,2,6,HR);R(3,5,4,2,HR);R(9,5,4,2,HR);R(3,1,2,1,HR);R(7,0,3,2,HR);R(11,1,2,1,HR);eyes()}
+    R(1,-1,14,3,RED);R(1,1,14,1,GD);R(10,-3,4,3,RED);R(7,-1,2,2,'#fff2a8');
+  }else{
+    R(2,20,12,3,RED);R(2,22,12,1,GD);R(5,23,2,1,DK);R(9,23,2,1,DK);
+    R(3,14,10,7,RED);R(3,17,10,1,GD);R(7,14,2,8,GD);R(1,15,2,5,RED);R(13,15,2,5,RED);R(1,20,2,1,SK);R(13,20,2,1,SK);
+    R(1,2,14,12,RED);R(1,12,3,3,DK);R(12,12,3,3,DK);
+    if(!up){R(3,5,10,8,SK);R(4,4,8,1,SK);eyes()}
+    R(0,0,4,4,GD);R(12,0,4,4,GD);R(3,1,10,3,GD);R(7,-1,2,3,'#fff2a8');R(0,4,2,5,GD);R(14,4,2,5,GD);
+  }
+}
+function sprite(x,cx,cy,s,g,f,up){const o=Math.max(1,Math.round(s/3));[[-o,0],[o,0],[0,-o],[0,o]].forEach(d=>spr(x,cx+d[0],cy+d[1],s,g,f,up,OL));spr(x,cx,cy,s,g,f,up)}
+document.querySelectorAll('.card').forEach(b=>{const x=b.querySelector('canvas').getContext('2d');x.imageSmoothingEnabled=false;sprite(x,16,10,5,b.dataset.g,0,0)});
+
+/* ===== Lokasi ===== */
+const L=[
+{id:'sej',lab:'Sejarah',ic:'🏛️',col:'#b5651d',t:'Sejarah Minangkabau',h:`<p><b>Asal-usul:</b> Menurut tambo, leluhur Minangkabau berlayar ke hulu Batang Kampar dan menetap di <b>Luhak Nan Tigo</b> (Tanah Datar, Agam, Lima Puluh Kota) — jantung alam Minangkabau.</p><ul><li><b>Kerajaan Pagaruyung</b> (abad ke-14) dipimpin Adityawarman; menjadi pusat adat dan budaya Minang.</li><li><b>Perang Padri</b> (1803–1838): konflik Kaum Padri dan Kaum Adat, lalu meluas melawan Belanda.</li><li><b>Tuanku Imam Bonjol</b> memimpin perlawanan dan diangkat Pahlawan Nasional.</li></ul><p><i>Tahukah kamu?</i> Nama "Minangkabau" sering dikaitkan dengan kisah adu kerbau ("manang kabau").</p>`},
+{id:'sen',lab:'Seni',ic:'🎭',col:'#8e44ad',t:'Seni Pertunjukan',h:`<p>Seni Minangkabau memadukan gerak, musik, dan cerita sebagai media dakwah, pendidikan, dan hiburan.</p><ul><li><b>Tari Piring</b>: penari memutar piring di telapak tangan; melambangkan rasa syukur atas panen.</li><li><b>Randai</b>: teater rakyat yang memadukan silek, nyanyian, musik, dan cerita kaba.</li><li><b>Saluang</b> (suling bambu) & <b>talempong</b> (gong kecil): iringan musik khas Minang.</li><li><b>Silek</b> (silat Minang): diajarkan di surau/sasaran, menekankan akal dan budi.</li></ul><p><i>Tahukah kamu?</i> Randai biasanya dipentaskan di halaman nagari saat upacara adat.</p>`},
+{id:'tok',lab:'Tokoh',ic:'⭐',col:'#2471a3',t:'Tokoh dari Ranah Minang',h:`<p>Ranah Minang melahirkan banyak tokoh berpengaruh bagi Indonesia.</p><ul><li><b>Mohammad Hatta</b> (Bukittinggi): Proklamator, Wakil Presiden pertama RI.</li><li><b>Sutan Sjahrir</b> (Padang Panjang): Perdana Menteri pertama RI.</li><li><b>H. Agus Salim</b> (Koto Gadang): diplomat ulung, "The Grand Old Man".</li><li><b>Buya Hamka</b> (Maninjau): ulama, sastrawan, penulis <i>Tafsir al-Azhar</i>.</li><li><b>Rasuna Said</b> (Maninjau): pejuang kemerdekaan & pendidikan perempuan.</li><li><b>Tan Malaka</b> (Suliki): tokoh pergerakan nasional.</li></ul><p><i>Tahukah kamu?</i> Semangat merantau membuat perantau Minang berkiprah di banyak bidang.</p>`},
+{id:'ada',lab:'Adat',ic:'🤝',col:'#117a65',t:'Adat & Sistem Sosial',h:`<p>Adat Minangkabau mengatur hidup bersama berdasarkan musyawarah dan penghormatan.</p><ul><li><b>Matrilineal</b>: garis keturunan/suku mengikuti ibu; anak menjadi anggota kaum ibunya.</li><li><b>Harta pusako tinggi</b> (rumah gadang, tanah kaum) diwariskan lewat perempuan; harta pencarian bisa diwariskan ke anak.</li><li><b>Mamak</b> (saudara laki-laki ibu) membimbing kemenakan; <b>Penghulu</b> pemimpin kaum; <b>Bundo Kanduang</b> lambang kehormatan.</li><li><b>Tigo Tungku Sajarangan</b>: niniak mamak, alim ulama, cadiak pandai (pemimpin musyawarah nagari).</li><li>Falsafah: <i>Adat basandi syarak, syarak basandi Kitabullah</i> (ABS-SBK).</li></ul><p><i>Tahukah kamu?</i> Keputusan adat diambil dengan mufakat, bukan suara terbanyak.</p>`},
+{id:'bah',lab:'Bahasa',ic:'📜',col:'#a04000',t:'Bahasa & Sastra',h:`<p>Bahasa Minangkabau adalah identitas pergaulan sehari-hari dan sarana mewariskan nilai.</p><ul><li><b>Kato nan ampek</b>: kato mandaki, manurun, mandata, malereng — cara bicara menyesuaikan lawan bicara.</li><li><b>Pepatah-petitih</b>: nasihat hidup, mis. <i>Alam takambang jadi guru</i>.</li><li><b>Kaba</b>: cerita rakyat (Malin Kundang, Sabai nan Aluih, Cindua Mato).</li><li><b>Pantun</b> dipakai dalam pidato adat dan hiburan.</li></ul><p>Contoh pantun:<br><i>Pergi ke pasar membeli kain,<br>Kain songket warna merah,<br>Mari kita jaga budaya sendiri,<br>Agar tak hilang ditelan masa.</i></p>`},
+{id:'ars',lab:'Arsitektur',ic:'🏠',col:'#c0392b',t:'Rumah Gadang',h:`<p><b>Rumah Gadang</b> adalah rumah adat Minangkabau, pusat kehidupan kaum matrilineal.</p><ul><li>Atap <b>bagonjong</b> (gonjong) melengkung seperti tanduk kerbau; berkolong/panggung.</li><li>Ukiran bermotif <b>flora/geometri</b> (akal, alam) menghias dinding — menghindari gambaran makhluk hidup.</li><li><b>Anjuang</b>: ruang ujung yang ditinggikan; <b>rangkiang</b>: lumbung padi di halaman.</li><li>Gaya: <b>Koto Piliang</b> (anjung/lanjar bertingkat) & <b>Bodi Caniago</b> (lantai rata).</li></ul><p><i>Tahukah kamu?</i> Arah rumah gadang biasanya membujur barat–timur; Istano Basa Pagaruyung di Batusangkar adalah replika terkenalnya.</p>`},
+{id:'upa',lab:'Upacara',ic:'🎉',col:'#d68910',t:'Upacara & Tradisi',h:`<p>Upacara adat menandai peristiwa penting dalam siklus hidup dan nagari.</p><ul><li><b>Baralek</b> (pernikahan): maminang, batimbang tando, manjapuik marapulai — memuliakan hubungan antar kaum.</li><li><b>Batagak Penghulu</b>: pengangkatan pemimpin kaum dengan musyawarah.</li><li><b>Turun mandi / akikah</b>: menyambut kelahiran.</li><li><b>Tabuik</b> (Pariaman, Muharam) & <b>Pacu Jawi</b> (Tanah Datar): tradisi yang juga jadi daya tarik budaya.</li><li><b>Makan bajamba</b>: makan bersama dalam satu dulang sebagai lambang kebersamaan.</li></ul>`},
+{id:'pak',lab:'Pakaian',ic:'👘',col:'#cb4335',t:'Pakaian Adat & Kerajinan',h:`<p>Pakaian dan kerajinan Minang kaya warna, simbol, dan kehalusan tangan.</p><ul><li><b>Suntiang</b>: hiasan kepala pengantin perempuan (lempeng logam bertingkat, berat & megah).</li><li><b>Tikuluak tanduak/balapak</b>: penutup kepala perempuan; <b>baju kurung</b> & kain songket.</li><li><b>Deta/saluak</b>: penutup kepala laki-laki, dipadukan baju jas & sesamping.</li><li><b>Songket Pandai Sikek</b> (Tanah Datar): tenun benang emas/perak yang terkenal.</li><li><b>Sulaman kerawang</b> (Bukittinggi) & ukiran kayu motif Minang.</li></ul><p><i>Tahukah kamu?</i> Warna merah-emas-hitam sering melambangkan keberanian, kemuliaan, dan keteguhan.</p>`},
+{id:'geo',lab:'Geografi',ic:'⛰️',col:'#1e8449',t:'Geografi Sumatera Barat',h:`<p>Sumatera Barat adalah ranah alam Minangkabau, dipagari Bukit Barisan dan laut.</p><ul><li>Ibu kota: <b>Padang</b>. Wilayah: dataran tinggi (darek), pesisir, kepulauan.</li><li>Gunung: <b>Marapi</b>, Singgalang, Tandikek. Danau: <b>Singkarak</b>, <b>Maninjau</b> (kaldera vulkanik).</li><li>Lembah/ngarai: <b>Ngarai Sianok</b> (Bukittinggi), <b>Lembah Harau</b> (Payakumbuh).</li><li>Ikon: <b>Jam Gadang</b> (Bukittinggi). Kepulauan <b>Mentawai</b> di barat.</li></ul><p><i>Tahukah kamu?</i> Bentang alam inilah yang melahirkan falsafah "alam takambang jadi guru".</p>`},
+{id:'per',lab:'Permainan',ic:'🪀',col:'#148f77',t:'Permainan Tradisional',h:`<p>Permainan tradisional melatih ketangkasan, sportivitas, dan kebersamaan anak nagari.</p><ul><li><b>Galasin/gobak sodor</b>: kerja sama menjaga garis.</li><li><b>Congklak</b>: strategi menghitung biji.</li><li><b>Lompat tali</b>, <b>layang-layang</b>, <b>gasing</b>, <b>kelereng</b>, <b>bakiak</b>.</li></ul><p>Biasanya dimainkan di halaman rumah, lapangan, atau surau sore hari — tanpa gawai, penuh tawa.</p><p><i>Ayo coba:</i> kumpulkan teman dan mainkan lagi permainan tradisionalmu!</p>`},
+{id:'kuis',lab:'Kuis',ic:'❓',col:'#6c3483',t:'Kuis Budaya',run:quiz},
+{id:'mini',lab:'Mini Game',ic:'🎮',col:'#2e86c1',t:'Mini Game: Cocokkan Pasangan',run:memory},
+{id:'ref',lab:'Referensi',ic:'📚',col:'#566573',t:'Referensi / Sumber',h:`<ul><li>A.A. Navis, <i>Alam Terkembang Jadi Guru</i> (1984).</li><li>Tambo Alam Minangkabau.</li><li>Warisan Budaya Takbenda Indonesia, Kemendikbudristek.</li><li>Pemerintah Provinsi Sumatera Barat, bahan budaya dan pariwisata.</li></ul><p>Isi game ini ringkasan. Cek ulang ke sumber di atas sebelum dipakai untuk tugas.</p>`}
+];
+
+const BW=96,BH=80;
+function mkB(b){const o=document.createElement('canvas');o.width=BW+16;o.height=BH+22;const x=o.getContext('2d');x.translate(8,18);x.lineJoin='round';x.strokeStyle=OL;x.lineWidth=2;const w=BW,h=BH;
+  x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(w/2+4,h-1,w/2+6,8,0,0,7);x.fill();
+  x.fillStyle=b.col;x.fillRect(4,30,w-8,h-30);x.fillStyle='rgba(255,255,255,.16)';x.fillRect(4,30,w-8,5);
+  x.fillStyle='rgba(0,0,0,.18)';for(let i=16;i<w-8;i+=12)x.fillRect(i,36,1,h-48);
+  x.fillStyle='#7a7a8c';x.fillRect(4,h-10,w-8,10);x.fillStyle='#9a9aac';x.fillRect(4,h-10,w-8,3);
+  x.strokeRect(4,30,w-8,h-30);
+  x.fillStyle='#3b1d12';x.beginPath();x.moveTo(w/2-10,h);x.lineTo(w/2-10,h-24);x.quadraticCurveTo(w/2,h-38,w/2+10,h-24);x.lineTo(w/2+10,h);x.fill();x.stroke();
+  x.fillStyle='rgba(255,200,90,.6)';x.fillRect(w/2-5,h-20,10,20);
+  [12,w-28].forEach(wx=>{x.fillStyle='#ffe9a8';x.fillRect(wx,44,16,14);x.strokeRect(wx,44,16,14);x.beginPath();x.moveTo(wx+8,44);x.lineTo(wx+8,58);x.moveTo(wx,51);x.lineTo(wx+16,51);x.stroke()});
+  x.fillStyle=RED;x.beginPath();x.moveTo(-6,34);x.quadraticCurveTo(0,10,6,-12);x.quadraticCurveTo(14,10,34,14);x.lineTo(w-34,14);x.quadraticCurveTo(w-14,10,w-6,-12);x.quadraticCurveTo(w,10,w+6,34);x.closePath();x.fill();x.stroke();
+  x.fillStyle='rgba(255,255,255,.22)';x.fillRect(30,16,w-60,4);x.fillStyle=DK;x.fillRect(-4,26,w+8,4);
+  x.fillStyle=GD;x.fillRect(-6,31,w+12,5);x.strokeRect(-6,31,w+12,5);
+  [6,w-6].forEach(tx=>{x.beginPath();x.arc(tx,-11,3.5,0,7);x.fill();x.stroke()});
+  return o}
+L.forEach((l,i)=>{if(i<7){l.x=12+i*112;l.y=46}else{l.x=68+(i-7)*112;l.y=350}l.w=BW;l.h=BH;l.img=mkB(l)});
+const solid=L.map(b=>({x:b.x,y:b.y+28,w:b.w,h:b.h-28})).concat([{x:322,y:452,w:156,h:44}]);
+
+/* ===== Dunia ===== */
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+(function(){const x=bg.getContext('2d');
+  for(let ty=0;ty<H/16;ty++)for(let tx=0;tx<W/16;tx++){x.fillStyle=(tx+ty)%2?'#62c04c':'#5ab845';x.fillRect(tx*16,ty*16,16,16)}
+  for(let i=0;i<520;i++){const a=rnd()*W|0,b=rnd()*H|0;x.fillStyle=rnd()<.5?'#7ad863':'#459d38';x.fillRect(a,b,2,3);x.fillRect(a+3,b+1,2,2)}
+  x.fillStyle='#a88a5c';x.fillRect(0,134,W,206);
+  for(let r=0;r<15;r++)for(let tx=-18;tx<W;tx+=18){x.fillStyle=['#dcc79e','#cfb88c','#e6d3ad'][rnd()*3|0];x.fillRect(tx+(r%2)*9,136+r*13.6,16,11)}
+  for(let tx=0;tx<W;tx+=14){[128,338].forEach(y=>{x.fillStyle='#8b8b9e';x.fillRect(tx,y,12,9);x.fillStyle='#b9b9cc';x.fillRect(tx,y,12,3)})}
+  const blob=(l,col)=>{x.strokeStyle=OL;x.lineWidth=6;l.forEach(a=>{x.beginPath();x.arc(a[0],a[1],a[2],0,7);x.stroke()});x.fillStyle=col;l.forEach(a=>{x.beginPath();x.arc(a[0],a[1],a[2],0,7);x.fill()})};
+  for(let tx=20;tx<W;tx+=64){if(Math.abs(tx-400)<110)continue;
+    x.fillStyle='#6b3f22';x.fillRect(tx-5,466,10,18);x.strokeStyle=OL;x.lineWidth=2;x.strokeRect(tx-5,466,10,18);
+    blob([[tx,456,20],[tx-14,466,13],[tx+14,466,13]],'#2f9a45');blob([[tx-6,450,9]],'#58c25f')}
+  for(let tx=6;tx<W;tx+=42){blob([[tx,10,11]],'#2f9a45');blob([[tx-3,7,5]],'#58c25f')}
+  x.fillStyle=OL;x.beginPath();x.ellipse(400,474,82,26,0,0,7);x.fill();x.fillStyle='#3f9ee0';x.beginPath();x.ellipse(400,474,78,22,0,0,7);x.fill();x.fillStyle='#6cc3f5';x.beginPath();x.ellipse(400,470,64,14,0,0,7);x.fill();
+  const g2=x.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,W*.62);g2.addColorStop(0,'rgba(20,10,50,0)');g2.addColorStop(1,'rgba(20,10,50,.4)');x.fillStyle=g2;x.fillRect(0,0,W,H);
+})();
+const FL=[];for(let i=0;i<34;i++){let fx=rnd()*W;if(Math.abs(fx-400)<100)fx+=200;FL.push([fx%W,436+rnd()*8,['#ff6f91','#fff','#ffd23f','#b983ff'][i%4]])}
+const MT=[];for(let i=0;i<26;i++)MT.push([rnd()*W,rnd()*H,rnd()*6]);
+
+/* ===== Status ===== */
+const PW=32,PH=52;
+let g=null,p={x:20,y:196,f:0,face:1,up:0,t:0},visited=new Set(),open=false,near=null,T=0,dust=[];
+const keys={},pad={};
+function plaque(t,cx,y,hot){c.font='600 12px Fredoka,system-ui,sans-serif';c.textAlign='center';const w=c.measureText(t).width+20;c.fillStyle=hot?GD:'rgba(30,16,44,.9)';c.strokeStyle=hot?'#fff':GD;c.lineWidth=2;c.beginPath();c.roundRect(cx-w/2,y,w,19,9);c.fill();c.stroke();c.fillStyle=hot?'#3a1a0a':'#fff';c.textBaseline='middle';c.fillText(t,cx,y+10);c.textBaseline='alphabetic'}
+function drawB(b){const cx=b.x+b.w/2,v=visited.has(b.id),hot=near===b;
+  if(hot){c.fillStyle='rgba(255,225,130,'+(.3+.15*Math.sin(T*6))+')';c.beginPath();c.ellipse(cx,b.y+b.h+2,46,11,0,0,7);c.fill()}
+  c.drawImage(b.img,b.x-8,b.y-18);
+  const by=b.y-26+Math.sin(T*3+b.x)*3;c.fillStyle=v?'#2ecc71':GD;c.strokeStyle=OL;c.lineWidth=2;c.beginPath();c.arc(cx,by,hot?13:10,0,7);c.fill();c.stroke();
+  c.fillStyle=OL;c.textAlign='center';if(hot){c.font='16px serif';c.fillText(b.ic,cx,by+6)}else{c.font='700 13px Fredoka,sans-serif';c.fillText(v?'✓':'!',cx,by+5)}
+  plaque(b.lab,cx,b.y+b.h+6,hot)}
+function drawP(){const bob=p.f?-2:(Math.sin(T*3)>0?0:-1);
+  c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(p.x+16,p.y+PH-4,13,5,0,0,7);c.fill();
+  c.save();if(p.face<0){c.translate(p.x+PW/2,0);c.scale(-1,1);c.translate(-(p.x+PW/2),0)}
+  sprite(c,p.x,p.y+bob,2,g,p.f,p.up);c.restore();
+  c.font='600 11px Fredoka,sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle=OL;c.strokeText('Kamu',p.x+16,p.y-4);c.fillStyle=GD;c.fillText('Kamu',p.x+16,p.y-4)}
+function frame(dt){
+  T+=dt;
+  if(!open&&g){
+    const dx=(keys.r||pad.r?1:0)-(keys.l||pad.l?1:0),dy=(keys.d||pad.d?1:0)-(keys.u||pad.u?1:0);
+    if(dx||dy){const m=Math.hypot(dx,dy),v=120*dt/m;
+      const mv=(ax,ay)=>{const nx=Math.max(0,Math.min(W-PW,p.x+ax)),ny=Math.max(0,Math.min(H-PH-40,p.y+ay));const hb={x:nx+8,y:ny+44,w:16,h:8};
+        if(!solid.some(b=>hb.x<b.x+b.w&&hb.x+hb.w>b.x&&hb.y<b.y+b.h&&hb.y+hb.h>b.y)){p.x=nx;p.y=ny}};
+      mv(dx*v,0);mv(0,dy*v);if(dx)p.face=dx;p.up=dy<0&&!dx?1:0;p.t+=dt;p.f=(p.t*8|0)%2;
+      if(Math.random()<.35)dust.push({x:p.x+16,y:p.y+PH-2,l:.4,r:2+Math.random()*2})}
+    else p.f=0;
+    const hb={x:p.x+8,y:p.y+44,w:16,h:8};
+    near=L.find(b=>hb.x<b.x+b.w+14&&hb.x+hb.w>b.x-14&&hb.y<b.y+b.h+16&&hb.y+hb.h>b.y+28)||null;
+    $('hint').textContent=near?'Tekan E atau tombol E: masuk '+near.lab:'Jalan dengan panah / WASD. Dekati rumah, tekan E.';
+  }
+  c.drawImage(bg,0,0);
+  const sh=(T*18)%110;c.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<5;i++)c.fillRect(342+(sh+i*27)%110,462+i*7,14,2);
+  FL.forEach((f,i)=>{const sw=Math.sin(T*2+i)*1.5;c.fillStyle='#2f9a45';c.fillRect(f[0]+sw/2,f[1]+3,1,6);c.fillStyle=f[2];c.fillRect(f[0]-2+sw,f[1],2,2);c.fillRect(f[0]+2+sw,f[1],2,2);c.fillRect(f[0]+sw,f[1]-2,2,2);c.fillRect(f[0]+sw,f[1]+2,2,2);c.fillStyle='#ffe66d';c.fillRect(f[0]+sw,f[1],2,2)});
+  const it=L.map(b=>({y:b.y+b.h,d:()=>drawB(b)}));if(g)it.push({y:p.y+PH,d:drawP});
+  it.sort((a,b)=>a.y-b.y).forEach(i=>i.d());
+  dust=dust.filter(d=>(d.l-=dt)>0);dust.forEach(d=>{c.fillStyle='rgba(255,255,255,'+d.l*1.4+')';c.beginPath();c.arc(d.x,d.y-(.4-d.l)*14,d.r*(1.2-d.l),0,7);c.fill()});
+  MT.forEach(m=>{const a=.5+.5*Math.sin(T*2+m[2]);c.fillStyle='rgba(255,230,140,'+a*.7+')';c.fillRect(m[0]+Math.sin(T+m[2])*8,(m[1]-T*6+H*10)%H,2,2)});
+}
+let last=performance.now();
+(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;frame(dt);requestAnimationFrame(loop)})(last);
+
+/* ===== Interaksi ===== */
+function enter(){if(open||!near||!g)return;open=true;const b=near;$('dt').textContent=b.t;$('di').textContent=b.ic;const bx=$('db');bx.innerHTML='';
+  if(b.run)b.run(bx);else bx.innerHTML=b.h;
+  $('dlg').style.display='block';$('dlg').scrollTop=0;setTimeout(()=>$('dx').focus(),60);
+  visited.add(b.id);$('cnt').textContent=visited.size;$('fill').style.width=visited.size/L.length*100+'%';
+  if(visited.size===L.length)bx.insertAdjacentHTML('beforeend','<p style="color:var(--gold)"><b>Semua lokasi sudah kamu kunjungi. Hebat!</b></p>')}
+function close(){$('dlg').style.display='none';open=false;for(const k in keys)keys[k]=0;for(const k in pad)pad[k]=0}
+$('dx').onclick=close;$('A').onclick=enter;
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{g=b.dataset.g;$('sel').style.display='none'});
+$('chg').onclick=()=>{close();$('sel').style.display='flex'};
+const km={ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
+addEventListener('keydown',e=>{if(km[e.key]){if(!open)e.preventDefault();keys[km[e.key]]=1}
+  else if(!open&&(e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();enter()}
+  else if(e.key==='Escape')close()});
+addEventListener('keyup',e=>{if(km[e.key])keys[km[e.key]]=0});
+document.querySelectorAll('#pad button').forEach(b=>{const d=b.dataset.d,on=e=>{e.preventDefault();pad[d]=1},off=()=>pad[d]=0;
+  b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off))});
+
+/* ===== Kuis ===== */
+function quiz(box){
+  const Q=[['Rumah adat Minangkabau disebut…',['Joglo','Rumah Gadang','Tongkonan','Honai'],1],
+  ['Sistem kekerabatan masyarakat Minang adalah…',['Patrilineal','Parental','Matrilineal','Bilateral'],2],
+  ['Hiasan kepala pengantin perempuan Minang disebut…',['Suntiang','Blangkon','Siger','Udeng'],0],
+  ['Danau di Sumatera Barat yang berada di Tanah Datar dan Solok adalah…',['Toba','Poso','Tempe','Singkarak'],3],
+  ['Proklamator kelahiran Bukittinggi adalah…',['Soekarno','Mohammad Hatta','Tan Malaka','Ki Hajar Dewantara'],1],
+  ['Pepatah "Alam takambang jadi …"',['guru','rumah','jalan','kawan'],0]];
+  let i=0,sc=0;
+  (function show(){
+    if(i>=Q.length){box.innerHTML=`<p>Skor kamu: <b>${sc}/${Q.length}</b>. ${sc===Q.length?'Sempurna!':sc>=4?'Bagus, tinggal sedikit lagi.':'Kunjungi lokasi lain dulu, lalu coba lagi.'}</p>`;const r=document.createElement('button');r.textContent='Main lagi';r.onclick=()=>{i=0;sc=0;show()};box.appendChild(r);return}
+    const q=Q[i];box.innerHTML=`<p><b>${i+1}/${Q.length}</b> ${q[0]}</p>`;
+    q[1].forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{
+      box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok')});
+      if(k===q[2])sc++;else b.classList.add('bad');i++;
+      const n=document.createElement('button');n.textContent='Lanjut';n.onclick=show;box.appendChild(n);n.focus()};box.appendChild(b)})
+  })()
+}
+/* ===== Mini game ===== */
+function memory(box){
+  const E=['🏠','🧵','🍛','🎶','⛰️','👑'];let d=[...E,...E].sort(()=>Math.random()-.5),sel=[],mv=0,done=0,lock=false;
+  box.innerHTML='<p>Balik dua kartu dan cocokkan pasangan ikon budaya Minang.</p><div class="mem"></div><p>Langkah: <b id="mv">0</b></p>';
+  const gr=box.querySelector('.mem');
+  d.forEach(e=>{const b=document.createElement('button');b.textContent='?';b.setAttribute('aria-label','Kartu');b.onclick=()=>{
+    if(lock||b.classList.contains('up'))return;b.classList.add('up');b.textContent=e;sel.push([b,e]);
+    if(sel.length===2){mv++;box.querySelector('#mv').textContent=mv;const[a,z]=sel;sel=[];
+      if(a[1]===z[1]){done++;if(done===E.length)box.insertAdjacentHTML('beforeend',`<p style="color:var(--gold)"><b>Selesai dalam ${mv} langkah!</b></p>`)}
+      else{lock=true;setTimeout(()=>{[a[0],z[0]].forEach(x=>{x.classList.remove('up');x.textContent='?'});lock=false},700)}}};gr.appendChild(b)})
+}
+
+</script></body></html>

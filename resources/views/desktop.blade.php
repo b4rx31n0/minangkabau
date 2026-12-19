@@ -36,6 +36,7 @@
             ['id' => 'motifs',    'title' => 'Jelajah Motif',      'workspace' => 3, 'open' => true,  'x' => 30,  'y' => 20,  'w' => 760, 'h' => 640],
             ['id' => 'budaya',    'title' => 'Jelajah Budaya',     'workspace' => 3, 'open' => true,  'x' => 810, 'y' => 20,  'w' => 520, 'h' => 640],
             ['id' => 'kuis',      'title' => 'Kuis Budaya',        'workspace' => 3, 'open' => false, 'x' => 180, 'y' => 60,  'w' => 700, 'h' => 560],
+            ['id' => 'miniworld', 'title' => 'Miniworld',          'workspace' => 3, 'open' => false, 'x' => 100, 'y' => 30,  'w' => 980, 'h' => 700],
             ['id' => 'map',       'title' => 'Peta Budaya Minang', 'workspace' => 4, 'open' => true,  'x' => 40,  'y' => 20,  'w' => 860, 'h' => 620],
             ['id' => 'lokasi',    'title' => 'Destinasi Budaya',   'workspace' => 4, 'open' => true,  'x' => 930, 'y' => 40,  'w' => 380, 'h' => 560],
             ['id' => 'projects',  'title' => 'Proyek Inovasi',     'workspace' => 5, 'open' => true,  'x' => 40,  'y' => 20,  'w' => 860, 'h' => 560],
@@ -1059,6 +1060,65 @@
                     </button>
                 </div>
             </template>
+        </div>
+    </x-window>
+
+    {{-- MINIWORD: Game pixel budaya Minangkabau --}}
+    <x-window id="miniworld" title="Miniworld" icon="stadia_controller" :workspace="3" :x="100" :y="30" :width="980" :height="700">
+        <div class="flex h-full min-h-0 flex-col gap-3"
+             x-data="{
+                isFs: false,
+                focusGame() {
+                    try { this.$refs.gameframe?.focus(); this.$refs.gameframe?.contentWindow?.focus(); } catch(e) {}
+                },
+                toggleFs() {
+                    const el = this.$refs.miniwrap;
+                    if (!document.fullscreenElement) { el?.requestFullscreen?.(); }
+                    else { document.exitFullscreen?.(); }
+                }
+             }"
+             x-init="
+                const preventScroll = (e) => {
+                    if (!isWindowVisible('miniworld')) return;
+                    if (document.activeElement === $refs.gameframe && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) {
+                        e.preventDefault();
+                    }
+                };
+                window.addEventListener('keydown', preventScroll, { passive: false });
+                const onFs = () => { isFs = !!document.fullscreenElement; };
+                document.addEventListener('fullscreenchange', onFs);
+                $nextTick(() => setTimeout(() => focusGame(), 250));
+             "
+             @click="focusGame()">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <p class="text-[11px] font-extrabold uppercase tracking-[0.18em]" style="color:var(--c-ink-sub)">Game Budaya Minangkabau</p>
+                    <p class="text-sm font-semibold" style="color:var(--c-ink-sub)">Jelajahi nagari Minang dalam game pixel: sejarah, adat, seni, kuis, dan mini game.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button @click.stop="launcherOpen = true" class="keycap-btn inline-flex items-center gap-2 px-3 py-2 text-xs font-bold">
+                        <span class="icon text-[16px]">apps</span>Kembali ke menu aplikasi
+                    </button>
+                    <button @click.stop="toggleFs()" class="keycap-btn inline-flex items-center gap-2 px-3 py-2 text-xs font-bold">
+                        <span class="icon text-[16px]" x-text="isFs ? 'fullscreen_exit' : 'fullscreen'"></span>
+                        <span x-text="isFs ? 'Keluar layar penuh' : 'Layar penuh'"></span>
+                    </button>
+                </div>
+            </div>
+            <div x-ref="miniwrap" class="relative min-h-0 flex-1 overflow-hidden rounded-[12px] border-2 border-[var(--c-divider)]" style="background:#2A1810; min-height:520px;">
+                <iframe
+                    x-ref="gameframe"
+                    src="{{ asset('miniworld/index.html') }}?v=4"
+                    title="Miniworld"
+                    loading="lazy"
+                    allowfullscreen
+                    tabindex="0"
+                    @load="focusGame()"
+                    class="block h-full w-full"
+                    style="width:100%; height:100%; min-height:520px; border:0; background:#2A1810;"
+                ></iframe>
+            </div>
+            <p class="text-[11px] font-semibold" style="color:var(--c-ink-sub)">Tip: klik area game lalu pakai panah/WASD untuk bergerak, E/Spasi untuk interaksi.</p>
         </div>
     </x-window>
 

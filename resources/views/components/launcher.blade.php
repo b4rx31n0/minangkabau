@@ -146,6 +146,7 @@
                                 {label:'Motif', icon:'texture', color:'var(--c-accent-b)', action:() => { switchWorkspace(3); openWindow('motifs'); }},
                                 {label:'Budaya', icon:'menu_book', color:'#FFB74D', action:() => { switchWorkspace(3); openWindow('budaya'); }},
                                 {label:'Kuis', icon:'quiz', color:'#FF9ECB', action:() => { switchWorkspace(3); openWindow('kuis'); }},
+                                {label:'Miniworld', icon:'stadia_controller', color:'#7ED9A6', action:() => { switchWorkspace(3); openWindow('miniworld'); }},
                                 {label:'Wallpaper', icon:'wallpaper', color:'#fff', action:() => { openWindow('wallpaper'); }},
                                 {label:'Terminal', icon:'terminal', color:'#A5E6A5', action:() => { openWindow('terminal'); }},
                                 {label:'Proyek', icon:'folder_open', color:'#FFD36E', action:() => { switchWorkspace(5); openWindow('projects'); }},
