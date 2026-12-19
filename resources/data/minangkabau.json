@@ -1,0 +1,651 @@
+{
+  "judul": "Materi Budaya Minangkabau",
+  "bahasa": "id",
+  "kategori": [
+    {
+      "id": "sejarah",
+      "nama": "Sejarah",
+      "subkategori": [
+        {
+          "nama": "Kerajaan awal",
+          "item": [
+            "Dharmasraya (Malayu)",
+            "Kerajaan Pagaruyung (Adityawarman, abad ke-14)"
+          ],
+          "penjelasan": "Masa awal Minangkabau ditandai oleh kerajaan-kerajaan seperti Dharmasraya (Malayu) dan Pagaruyung yang menjadi fondasi sejarah dan politik."
+        },
+        {
+          "nama": "Peninggalan",
+          "item": [
+            "Prasasti Kubu Rajo",
+            "Arca Amoghapasa",
+            "Batu Basurek",
+            "Istano Basa Pagaruyung"
+          ],
+          "penjelasan": "Peninggalan sejarah seperti prasasti, arca, dan istana menjadi bukti perkembangan peradaban Minangkabau pada masa lampau."
+        },
+        {
+          "nama": "Tambo Alam Minangkabau",
+          "item": [
+            "Asal-usul Minangkabau",
+            "Legenda pendirian Minangkabau"
+          ],
+          "penjelasan": "Tambo adalah hikayat tradisional yang memuat asal-usul, legenda, dan ingatan kolektif masyarakat Minangkabau."
+        },
+        {
+          "nama": "Perang Padri (1803-1837)",
+          "item": [
+            "Tuanku Imam Bonjol",
+            "Tuanku Nan Renceh",
+            "Plakat Panjang (1833)"
+          ],
+          "penjelasan": "Perang Padri adalah konflik penting di Minangkabau yang melibatkan perubahan sosial-keagamaan dan perlawanan terhadap kolonial Belanda."
+        },
+        {
+          "nama": "Tanam paksa kopi dan perlawanan rakyat",
+          "item": [
+            "Perang Kamang 1908",
+            "Siti Manggopoh"
+          ],
+          "penjelasan": "Kebijakan kolonial seperti tanam paksa kopi memicu perlawanan rakyat Minangkabau di berbagai daerah."
+        },
+        {
+          "nama": "Pergerakan nasional dan kemerdekaan",
+          "item": [
+            "PDRI 1948 (Syafruddin Prawiranegara, Bukittinggi)",
+            "PRRI 1958"
+          ],
+          "penjelasan": "Tokoh dan wilayah Minangkabau berperan dalam perjuangan kemerdekaan, pemerintahan darurat, dan dinamika politik Indonesia."
+        }
+      ],
+      "penjelasan": "Sejarah Minangkabau menjelaskan asal-usul, kerajaan, perjuangan rakyat, dan peran Minang dalam perjalanan bangsa Indonesia."
+    },
+    {
+      "id": "adat-sistem-sosial",
+      "nama": "Adat dan Sistem Sosial",
+      "subkategori": [
+        {
+          "nama": "Matrilineal",
+          "item": [
+            "Garis keturunan ibu",
+            "Bundo Kanduang",
+            "Harta pusako tinggi",
+            "Harta pusako rendah"
+          ],
+          "penjelasan": "Sistem matrilineal menjadikan garis keturunan ditarik dari ibu; perempuan memegang peran penting dalam keluarga dan harta pusako."
+        },
+        {
+          "nama": "Dua kelarasan",
+          "item": [
+            "Koto Piliang (Datuak Katumanggungan)",
+            "Bodi Caniago (Datuak Perpatih nan Sabatang)"
+          ],
+          "penjelasan": "Minangkabau mengenal dua kelarasan adat, Koto Piliang dan Bodi Caniago, yang berbeda gaya kepemimpinan namun sama-sama berlandaskan musyawarah."
+        },
+        {
+          "nama": "Struktur sosial",
+          "item": [
+            "Nagari",
+            "Suku",
+            "Kampung",
+            "Kerapatan Adat Nagari (KAN)",
+            "Penghulu/Datuak",
+            "Mamak",
+            "Sumando"
+          ],
+          "penjelasan": "Struktur sosial Minangkabau tersusun dari nagari, suku, kaum, penghulu, mamak, dan peran keluarga besar."
+        },
+        {
+          "nama": "Tungku Tigo Sajarangan",
+          "item": [
+            "Ninik mamak",
+            "Alim ulama",
+            "Cadiak pandai",
+            "Tali Tigo Sapilin"
+          ],
+          "penjelasan": "Konsep kepemimpinan nagari yang menyeimbangkan ninik mamak, alim ulama, dan cadiak pandai dalam mengambil keputusan."
+        },
+        {
+          "nama": "Adat nan Ampek",
+          "item": [
+            "Adat nan sabana adat",
+            "Adat nan diadatkan",
+            "Adat nan teradat",
+            "Adat istiadat"
+          ],
+          "penjelasan": "Pembagian tingkatan adat yang menjelaskan sumber dan bentuk aturan adat, dari yang dasar sampai kebiasaan turun-temurun."
+        },
+        {
+          "nama": "Falsafah",
+          "item": [
+            "Adat Basandi Syarak, Syarak Basandi Kitabullah"
+          ],
+          "penjelasan": "Falsafah adat Minangkabau menegaskan bahwa adat selaras dengan syariat Islam dan nilai-nilai Al-Qur’an."
+        },
+        {
+          "nama": "Wilayah",
+          "item": [
+            "Luhak Nan Tigo: Tanah Datar, Agam, Lima Puluh Kota",
+            "Rantau"
+          ],
+          "penjelasan": "Wilayah adat Minangkabau dikenal dengan Luhak Nan Tigo sebagai daerah asal, dan rantau sebagai daerah perantauan."
+        }
+      ],
+      "penjelasan": "Adat dan sistem sosial Minangkabau mengatur hubungan keluarga, kepemimpinan nagari, dan cara bermusyawarah dalam masyarakat."
+    },
+    {
+      "id": "falsafah-kearifan-lokal",
+      "nama": "Falsafah dan Kearifan Lokal",
+      "subkategori": [
+        {
+          "nama": "Falsafah hidup",
+          "item": [
+            "Alam Takambang Jadi Guru"
+          ],
+          "penjelasan": "Alam Takambang Jadi Guru mengajarkan bahwa alam menjadi sumber belajar bagi manusia dalam bersikap dan mengambil keputusan."
+        },
+        {
+          "nama": "Kato Nan Ampek",
+          "item": [
+            "Kato mandaki",
+            "Kato mandata",
+            "Kato malereng",
+            "Kato manurun"
+          ],
+          "penjelasan": "Aturan bertutur dalam masyarakat Minang yang menyesuaikan cara bicara dengan lawan bicara dan situasi."
+        },
+        {
+          "nama": "Ungkapan tradisional",
+          "item": [
+            "Pepatah-petitih",
+            "Mamangan",
+            "Pituah",
+            "Pantun",
+            "Gurindam"
+          ],
+          "penjelasan": "Pepatah, mamangan, pituah, pantun, dan gurindam digunakan untuk menyampaikan nasihat dan nilai moral secara halus."
+        },
+        {
+          "nama": "Nilai",
+          "item": [
+            "Malu",
+            "Sopan",
+            "Raso jo pareso",
+            "Musyawarah mufakat"
+          ],
+          "penjelasan": "Nilai Minang menekankan malu, sopan, pertimbangan rasa dan akal (raso jo pareso), serta musyawarah mufakat."
+        },
+        {
+          "nama": "Merantau",
+          "item": [
+            "Tradisi merantau",
+            "Filosofi hidup merantau"
+          ],
+          "penjelasan": "Merantau adalah tradisi mencari ilmu dan pengalaman ke luar daerah sambil tetap menjaga tanggung jawab pada kampung halaman."
+        }
+      ],
+      "penjelasan": "Falsafah dan kearifan lokal Minangkabau berisi nilai hidup yang menuntun sikap, tutur kata, dan keputusan sehari-hari."
+    },
+    {
+      "id": "bahasa-sastra",
+      "nama": "Bahasa dan Sastra",
+      "subkategori": [
+        {
+          "nama": "Bahasa Minang",
+          "item": [
+            "Dialek Agam",
+            "Dialek Tanah Datar",
+            "Dialek Pariaman",
+            "Dialek Padang",
+            "Dialek Solok",
+            "Kato nan ampek"
+          ],
+          "penjelasan": "Bahasa Minang memiliki beragam dialek antar daerah, namun tetap saling dipahami sebagai identitas bersama."
+        },
+        {
+          "nama": "Sastra lisan",
+          "item": [
+            "Kaba: Cindua Mato, Malin Kundang, Sabai nan Aluih, Anggun Nan Tongga",
+            "Pasambahan",
+            "Dendang",
+            "Pantun"
+          ],
+          "penjelasan": "Sastra lisan diwariskan lewat cerita, kaba, pasambahan, dendang, dan pantun dalam berbagai acara adat."
+        },
+        {
+          "nama": "Sastra modern",
+          "item": [
+            "Siti Nurbaya (Marah Rusli)",
+            "Hamka",
+            "A.A. Navis (Robohnya Surau Kami)",
+            "Chairil Anwar (berdarah Minang)",
+            "Muhammad Yamin"
+          ],
+          "penjelasan": "Sastrawan Minangkabau memberi kontribusi besar pada sastra Indonesia melalui novel, puisi, dan karya pemikiran."
+        },
+        {
+          "nama": "Naskah dan manuskrip",
+          "item": [
+            "Tambo",
+            "Naskah surau",
+            "Surat-surat Pagaruyung"
+          ],
+          "penjelasan": "Tambo, naskah surau, dan surat-surat lama menyimpan catatan sejarah, adat, dan intelektual Minangkabau."
+        }
+      ],
+      "penjelasan": "Bahasa dan sastra Minangkabau menjadi sarana komunikasi, pendidikan nilai, dan pewarisan cerita budaya."
+    },
+    {
+      "id": "seni-pertunjukan",
+      "nama": "Seni Pertunjukan",
+      "subkategori": [
+        {
+          "nama": "Tari",
+          "item": [
+            "Piring",
+            "Pasambahan",
+            "Indang",
+            "Payung",
+            "Lilin",
+            "Galombang",
+            "Randai (teater rakyat)"
+          ],
+          "penjelasan": "Tarian Minang menampilkan gerak dinamis dan makna syukur, penghormatan, hingga kebersamaan."
+        },
+        {
+          "nama": "Musik",
+          "item": [
+            "Talempong",
+            "Saluang",
+            "Rabab",
+            "Bansi",
+            "Sarunai",
+            "Gandang Tabuik",
+            "Pupuik Gadang"
+          ],
+          "penjelasan": "Alat musik tradisional Minang digunakan dalam upacara adat, hiburan, dan pertunjukan seni."
+        },
+        {
+          "nama": "Silek (silat) Minang",
+          "item": [
+            "Silek Tuo",
+            "Silek Harimau",
+            "Sitaralak",
+            "Aliran lain"
+          ],
+          "penjelasan": "Silek adalah seni bela diri Minangkabau yang mengajarkan pertahanan diri, etika, dan kelincahan gerak."
+        },
+        {
+          "nama": "Tradisi",
+          "item": [
+            "Tabuik (Pariaman)",
+            "Pacu Jawi",
+            "Pacu Itiak",
+            "Alek Nagari"
+          ],
+          "penjelasan": "Tradisi pertunjukan dan perayaan nagari menjadi ruang ekspresi budaya serta penguat identitas masyarakat."
+        }
+      ],
+      "penjelasan": "Seni pertunjukan Minangkabau mengekspresikan keindahan, keberanian, dan nilai sosial melalui gerak, musik, dan teater."
+    },
+    {
+      "id": "arsitektur",
+      "nama": "Arsitektur",
+      "subkategori": [
+        {
+          "nama": "Rumah Gadang",
+          "item": [
+            "Gonjong",
+            "Ruang",
+            "Tonggak",
+            "Ukiran"
+          ],
+          "penjelasan": "Rumah Gadang adalah rumah adat dengan gonjong khas, berfungsi sebagai rumah keluarga, tempat musyawarah, dan simbol adat."
+        },
+        {
+          "nama": "Bangunan tradisional lain",
+          "item": [
+            "Rangkiang (lumbung padi)",
+            "Surau"
+          ],
+          "penjelasan": "Bangunan seperti rangkiang dan surau mendukung kehidupan ekonomi, sosial, dan pendidikan masyarakat Minang."
+        },
+        {
+          "nama": "Motif ukiran",
+          "item": [
+            "Aka Cino Sagagang",
+            "Itiak Pulang Patang",
+            "Kaluak Paku",
+            "Saik Galamai"
+          ],
+          "penjelasan": "Ukiran Minangkabau mengandung makna filosofis yang terinspirasi dari alam, tumbuhan, dan perilaku hidup."
+        },
+        {
+          "nama": "Contoh situs",
+          "item": [
+            "Istano Basa Pagaruyung",
+            "Kampung Seribu Rumah Gadang (Solok Selatan)"
+          ],
+          "penjelasan": "Situs arsitektur seperti Istano Basa Pagaruyung dan kawasan rumah gadang menjadi warisan budaya penting."
+        }
+      ],
+      "penjelasan": "Arsitektur Minangkabau mencerminkan filosofi hidup, struktur sosial, dan adaptasi terhadap alam."
+    },
+    {
+      "id": "pakaian-kerajinan",
+      "nama": "Pakaian Adat dan Kerajinan",
+      "subkategori": [
+        {
+          "nama": "Pakaian adat",
+          "item": [
+            "Baju Kuruang Basiba",
+            "Tingkuluak",
+            "Suntiang",
+            "Deta/Saluak",
+            "Sarawa Galembong",
+            "Cawek",
+            "Limpapeh"
+          ],
+          "penjelasan": "Pakaian adat Minang dipakai dalam upacara dan perayaan, melambangkan kehormatan, adat, dan keindahan budaya."
+        },
+        {
+          "nama": "Tenun",
+          "item": [
+            "Songket Pandai Sikek",
+            "Tenun Silungkang",
+            "Kain balapak"
+          ],
+          "penjelasan": "Tenun dan songket Minang dibuat dengan keterampilan tinggi dan sering dipakai pada acara adat penting."
+        },
+        {
+          "nama": "Koto Gadang",
+          "item": [
+            "Sulaman Koto Gadang",
+            "Kerajinan perak Koto Gadang"
+          ],
+          "penjelasan": "Koto Gadang dikenal dengan kerajinan sulaman dan perak yang halus serta bernilai seni tinggi."
+        },
+        {
+          "nama": "Kerajinan lain",
+          "item": [
+            "Ukiran kayu",
+            "Anyaman"
+          ],
+          "penjelasan": "Ukiran kayu dan anyaman menunjukkan keterampilan tangan masyarakat Minang dalam memanfaatkan bahan lokal."
+        }
+      ],
+      "penjelasan": "Pakaian adat dan kerajinan Minangkabau menunjukkan identitas, status sosial, dan keterampilan seni masyarakat."
+    },
+    {
+      "id": "kuliner",
+      "nama": "Kuliner",
+      "subkategori": [
+        {
+          "nama": "Hidangan utama",
+          "item": [
+            "Rendang",
+            "Kalio",
+            "Dendeng balado",
+            "Gulai (itiak lado mudo, cubadak, tunjang)"
+          ],
+          "penjelasan": "Hidangan utama Minang kaya rempah, dimasak dengan teknik lama, dan sering disajikan dalam acara adat."
+        },
+        {
+          "nama": "Masakan khas",
+          "item": [
+            "Sate Padang",
+            "Soto Padang",
+            "Ayam pop",
+            "Nasi kapau"
+          ],
+          "penjelasan": "Masakan khas Minang tersebar luas melalui rumah makan dan menjadi identitas kuliner daerah."
+        },
+        {
+          "nama": "Camilan",
+          "item": [
+            "Karupuak sanjai",
+            "Sala lauak",
+            "Lamang tapai",
+            "Galamai",
+            "Pinyaram",
+            "Bika"
+          ],
+          "penjelasan": "Camilan tradisional Minang biasa disajikan sebagai oleh-oleh, teman minum, atau hidangan acara."
+        },
+        {
+          "nama": "Minuman",
+          "item": [
+            "Teh talua",
+            "Es tebak",
+            "Kopi"
+          ],
+          "penjelasan": "Minuman khas Minang hadir dalam keseharian dan tradisi berkumpul masyarakat."
+        },
+        {
+          "nama": "Lainnya",
+          "item": [
+            "Dadiah (yoghurt kerbau)",
+            "Pangek ikan",
+            "Lapek bugih"
+          ],
+          "penjelasan": "Makanan khas lain menunjukkan keragaman bahan pangan lokal seperti ikan, ketan, dan hasil olahan susu kerbau."
+        }
+      ],
+      "penjelasan": "Kuliner Minangkabau menggambarkan kekayaan rempah, kreativitas memasak, dan budaya berbagi dalam masyarakat."
+    },
+    {
+      "id": "upacara-tradisi",
+      "nama": "Upacara dan Tradisi",
+      "subkategori": [
+        {
+          "nama": "Pernikahan",
+          "item": [
+            "Maminang",
+            "Manjapuik marapulai",
+            "Malam bainai",
+            "Baralek",
+            "Mangaruak (manjalang)"
+          ],
+          "penjelasan": "Prosesi pernikahan Minang melibatkan adat kedua keluarga besar dan sarat simbol penghormatan."
+        },
+        {
+          "nama": "Pengangkatan penghulu",
+          "item": [
+            "Batagak Penghulu",
+            "Malewakan gala"
+          ],
+          "penjelasan": "Batagak penghulu adalah upacara penting untuk mengangkat pemimpin kaum/suku sesuai adat."
+        },
+        {
+          "nama": "Tradisi lain",
+          "item": [
+            "Turun Mandi",
+            "Mandoa",
+            "Tabuik",
+            "Pasambahan"
+          ],
+          "penjelasan": "Tradisi lain menandai siklus kehidupan, doa, dan perayaan budaya di nagari."
+        }
+      ],
+      "penjelasan": "Upacara dan tradisi Minangkabau menandai peristiwa penting kehidupan serta memperkuat ikatan adat dan keluarga."
+    },
+    {
+      "id": "agama-pendidikan",
+      "nama": "Agama dan Pendidikan",
+      "subkategori": [
+        {
+          "nama": "Islam di Minangkabau",
+          "item": [
+            "Syekh Burhanuddin Ulakan",
+            "Tarekat Syattariyah",
+            "Tarekat Naqsyabandiyah",
+            "Surau sebagai pusat pendidikan"
+          ],
+          "penjelasan": "Islam berkembang kuat di Minangkabau dan berpengaruh pada adat, pendidikan, serta kehidupan sosial."
+        },
+        {
+          "nama": "Pembaruan",
+          "item": [
+            "Kaum Muda vs Kaum Tua",
+            "Al-Munir"
+          ],
+          "penjelasan": "Pembaruan pemikiran Islam di Minangkabau melahirkan dialog antara tradisi dan gagasan modern."
+        },
+        {
+          "nama": "Lembaga pendidikan",
+          "item": [
+            "Sumatera Thawalib",
+            "Diniyah Puteri (Rahmah El Yunusiyyah)",
+            "Adabiah"
+          ],
+          "penjelasan": "Lembaga pendidikan seperti surau, Thawalib, dan Diniyah berperan mencetak ulama dan intelektual."
+        },
+        {
+          "nama": "Ulama dunia",
+          "item": [
+            "Syekh Ahmad Khatib al-Minangkabawi (Mekah)"
+          ],
+          "penjelasan": "Ulama Minangkabau juga berkiprah di luar negeri dan memberi pengaruh pada jaringan keilmuan Islam."
+        }
+      ],
+      "penjelasan": "Agama dan pendidikan di Minangkabau menunjukkan perpaduan Islam, adat, dan tradisi keilmuan di surau serta lembaga pendidikan."
+    },
+    {
+      "id": "tokoh",
+      "nama": "Tokoh Penting",
+      "subkategori": [
+        {
+          "nama": "Pahlawan dan negarawan",
+          "item": [
+            "Tuanku Imam Bonjol",
+            "Mohammad Hatta",
+            "Sutan Sjahrir",
+            "Tan Malaka",
+            "Haji Agus Salim",
+            "Mohammad Natsir",
+            "Muhammad Yamin",
+            "Syafruddin Prawiranegara",
+            "Rasuna Said",
+            "Rohana Kudus"
+          ],
+          "penjelasan": "Banyak tokoh Minang berperan sebagai pahlawan, pemimpin, dan penggerak kemerdekaan Indonesia."
+        },
+        {
+          "nama": "Ulama dan sastrawan",
+          "item": [
+            "Buya Hamka",
+            "A.A. Navis",
+            "Marah Rusli",
+            "Syekh Sulaiman Ar-Rasuli"
+          ],
+          "penjelasan": "Ulama dan sastrawan Minang menyumbangkan karya pemikiran, sastra, dan dakwah yang berpengaruh."
+        }
+      ],
+      "penjelasan": "Tokoh Minangkabau berperan besar dalam perjuangan, pemikiran, sastra, agama, dan pembangunan bangsa."
+    },
+    {
+      "id": "geografi-destinasi",
+      "nama": "Geografi dan Destinasi Budaya",
+      "subkategori": [
+        {
+          "nama": "Kota dan kawasan",
+          "item": [
+            "Bukittinggi (Jam Gadang, Benteng Fort de Kock, Ngarai Sianok, Lubang Jepang)",
+            "Padang",
+            "Pariaman",
+            "Payakumbuh",
+            "Batusangkar",
+            "Solok",
+            "Sawahlunto (Tambang Batubara, Warisan Dunia UNESCO 2019)"
+          ],
+          "penjelasan": "Kota-kota di Ranah Minang menyimpan sejarah, ikon budaya, dan pusat aktivitas masyarakat."
+        },
+        {
+          "nama": "Alam dan situs",
+          "item": [
+            "Danau Singkarak",
+            "Danau Maninjau",
+            "Danau Kembar",
+            "Lembah Harau",
+            "Lembah Anai",
+            "Pantai Air Manis (legenda Malin Kundang)"
+          ],
+          "penjelasan": "Danau, lembah, dan situs alam Minangkabau menjadi bagian dari identitas dan daya tarik budaya."
+        }
+      ],
+      "penjelasan": "Geografi dan destinasi budaya Minangkabau memperkenalkan lanskap Ranah Minang serta situs sejarah dan alamnya."
+    },
+    {
+      "id": "perantauan-diaspora",
+      "nama": "Perantauan dan Diaspora",
+      "subkategori": [
+        {
+          "nama": "Perantauan",
+          "item": [
+            "Rumah makan Padang",
+            "Pedagang di berbagai kota",
+            "Peran perantau dalam ekonomi dan pendidikan nasional"
+          ],
+          "penjelasan": "Perantauan Minang melahirkan jaringan dagang, terutama rumah makan Padang, serta kontribusi di berbagai bidang."
+        },
+        {
+          "nama": "Diaspora",
+          "item": [
+            "Negeri Sembilan (Malaysia) dengan Adat Perpatih yang berakar dari Minangkabau"
+          ],
+          "penjelasan": "Diaspora Minangkabau menunjukkan keterhubungan budaya Minang dengan wilayah lain, termasuk Negeri Sembilan di Malaysia."
+        }
+      ],
+      "penjelasan": "Perantauan dan diaspora Minangkabau menjelaskan tradisi pergi merantau dan pengaruh Minang di luar daerah asal."
+    },
+    {
+      "id": "permainan-tradisional",
+      "nama": "Permainan Tradisional",
+      "subkategori": [
+        {
+          "nama": "Permainan",
+          "item": [
+            "Sepak rago",
+            "Main gasiang (gasing)",
+            "Lompek tali",
+            "Galah",
+            "Layang-layang",
+            "Main kalereng"
+          ],
+          "penjelasan": "Permainan tradisional melatih fisik, strategi, dan kebersamaan dalam kehidupan sosial anak-anak."
+        }
+      ],
+      "penjelasan": "Permainan tradisional Minangkabau melatih ketangkasan, kebersamaan, dan sportivitas anak-anak hingga remaja."
+    },
+    {
+      "id": "referensi",
+      "nama": "Referensi dan Sumber",
+      "subkategori": [
+        {
+          "nama": "Buku",
+          "item": [
+            "Alam Terkembang Jadi Guru (A.A. Navis)",
+            "Tambo Alam Minangkabau (Dt. Sangguno Dirajo)",
+            "Karya Mochtar Naim",
+            "Karya Taufik Abdullah",
+            "Karya Christine Dobbin",
+            "Women at the Center (Peggy Reeves Sanday)"
+          ],
+          "penjelasan": "Buku-buku rujukan penting untuk memahami sejarah, adat, dan masyarakat Minangkabau secara lebih mendalam."
+        },
+        {
+          "nama": "Lembaga",
+          "item": [
+            "LKAAM Sumbar",
+            "PDIKM Padang Panjang",
+            "Museum Adityawarman",
+            "ISI Padang Panjang",
+            "Museum Rumah Adat Baanjuang"
+          ],
+          "penjelasan": "Lembaga budaya dan pendidikan berperan melestarikan serta mengkaji warisan Minangkabau."
+        }
+      ],
+      "penjelasan": "Referensi dan sumber membantu pembaca menelusuri lebih dalam kajian budaya Minangkabau dari buku dan lembaga."
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+[
+  {
+    "kategori": "Adat",
+    "judul": "Rumah Gadang",
+    "slug": "rumah-gadang",
+    "ringkasan": "Rumah adat Minangkabau dengan atap gonjong yang menjadi pusat kehidupan keluarga matrilineal.",
+    "deskripsi": "Rumah Gadang adalah rumah adat masyarakat Minangkabau yang mudah dikenali dari atap bergonjong menyerupai tanduk kerbau. Rumah ini biasanya dimiliki oleh kaum perempuan dalam garis keturunan ibu (matrilineal) dan berfungsi sebagai tempat tinggal bersama, musyawarah keluarga, serta penyelenggaraan upacara adat. Tata ruangnya mencerminkan nilai kebersamaan: ruang depan untuk menerima tamu dan acara, bilik-bilik untuk anggota keluarga, dan dapur di bagian belakang. Ukiran pada dinding dan tiang umumnya bermotif alam, tumbuhan, atau geometri, selaras dengan filosofi bahwa alam menjadi sumber ajaran.",
+    "kata_kunci": [
+      "rumah gadang",
+      "gonjong",
+      "matrilineal",
+      "ukiran",
+      "adat"
+    ],
+    "sumber": "Pengetahuan umum budaya Minangkabau; beberapa detail arsitektur lokal dapat bervariasi (perlu verifikasi untuk detail spesifik nagari)."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Sistem Matrilineal Minangkabau",
+    "slug": "sistem-matrilineal-minangkabau",
+    "ringkasan": "Sistem kekerabatan Minangkabau yang menurunkan garis suku dan harta pusaka melalui garis ibu.",
+    "deskripsi": "Masyarakat Minangkabau dikenal dengan sistem matrilineal, yaitu garis keturunan, suku, dan harta pusaka tinggi diwariskan melalui pihak ibu. Anak tergabung dalam suku ibunya, sementara ayah tetap berperan penting sebagai pendidik dan penanggung jawab dalam keluarga. Dalam sistem ini, mamak (saudara laki-laki ibu) memiliki peran besar dalam membimbing kemenakan. Sistem matrilineal tidak berarti perempuan berkuasa sendirian, tetapi menekankan keseimbangan peran antara Bundo Kanduang, Niniak Mamak, alim ulama, dan cadiak pandai dalam musyawarah.",
+    "kata_kunci": [
+      "matrilineal",
+      "suku",
+      "harta pusaka",
+      "mamak",
+      "bundo kanduang"
+    ],
+    "sumber": "Pengetahuan umum antropologi Minangkabau; istilah dan praktik dapat berbeda antar nagari (perlu verifikasi)."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Adat Basandi Syarak, Syarak Basandi Kitabullah",
+    "slug": "adat-basandi-syarak-syarak-basandi-kitabullah",
+    "ringkasan": "Falsafah utama Minangkabau yang menempatkan adat selaras dengan syariat Islam.",
+    "deskripsi": "\"Adat basandi syarak, syarak basandi Kitabullah\" (ABS-SBK) adalah falsafah yang menyatakan bahwa adat Minangkabau berlandaskan syariat Islam, dan syariat Islam berlandaskan Al-Qur'an. Falsafah ini menjadi dasar nilai, norma, dan penyelesaian persoalan dalam kehidupan masyarakat. Dalam praktiknya, musyawarah adat mempertimbangkan nilai-nilai agama, kepatutan, dan kemaslahatan bersama. ABS-SBK juga menjelaskan mengapa identitas Minangkabau sering dipahami berdampingan dengan tradisi dan ajaran Islam.",
+    "kata_kunci": [
+      "ABS-SBK",
+      "falsafah",
+      "adat",
+      "syarak",
+      "Islam"
+    ],
+    "sumber": "Falsafah Minangkabau yang umum dikenal; rumusan historis dapat dirujuk dari literatur adat (perlu verifikasi kutipan naskah)."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Merantau",
+    "slug": "merantau",
+    "ringkasan": "Tradisi pergi meninggalkan kampung untuk belajar, berdagang, atau mencari pengalaman hidup.",
+    "deskripsi": "Merantau adalah tradisi penting dalam budaya Minangkabau, terutama bagi laki-laki dewasa. Merantau bukan sekadar pindah tempat, tetapi perjalanan mencari ilmu, pengalaman, jaringan, dan penghidupan yang lebih baik. Nilai yang dijunjung dalam merantau antara lain kerja keras, hemat, menjaga nama baik keluarga, dan tetap ingat kampung halaman. Banyak perantau Minangkabau yang sukses di bidang perdagangan, pendidikan, dan pemerintahan, lalu berkontribusi kembali ke nagari asal.",
+    "kata_kunci": [
+      "merantau",
+      "perantau",
+      "tradisi",
+      "pendidikan",
+      "nagari"
+    ],
+    "sumber": "Pengetahuan umum budaya Minangkabau."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Musyawarah Mufakat",
+    "slug": "musyawarah-mufakat",
+    "ringkasan": "Cara pengambilan keputusan bersama yang mengutamakan kesepakatan dan keharmonisan.",
+    "deskripsi": "Dalam masyarakat Minangkabau, keputusan penting biasanya diambil melalui musyawarah untuk mencapai mufakat. Prinsip ini dipakai dalam keluarga, kaum, suku, hingga nagari. Musyawarah melibatkan unsur penghulu (niniak mamak), alim ulama, cadiak pandai, dan bundo kanduang. Tujuannya bukan menang-kalah, tetapi mencari jalan yang adil dan diterima bersama. Pepatah \"bulek aia dek pambuluah, bulek kato dek mufakat\" menggambarkan nilai ini: kata dibulatkan melalui mufakat.",
+    "kata_kunci": [
+      "musyawarah",
+      "mufakat",
+      "niniak mamak",
+      "nagari",
+      "keputusan"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Bundo Kanduang",
+    "slug": "bundo-kanduang",
+    "ringkasan": "Sosok perempuan dewasa Minangkabau yang dihormati sebagai penjaga nilai dan rumah tangga kaum.",
+    "deskripsi": "Bundo Kanduang adalah sebutan bagi perempuan Minangkabau yang berperan penting dalam keluarga dan kaum. Ia dipandang sebagai pemelihara rumah gadang, penjaga harta pusaka tinggi, pendidik nilai-nilai adat, serta penenun harmoni keluarga. Dalam pepatah adat, Bundo Kanduang digambarkan sebagai \"limpapeh rumah nan gadang\" (tiang tengah rumah gadang), lambang keteguhan dan kebijaksanaan. Peran ini menegaskan penghormatan Minangkabau terhadap perempuan dalam struktur sosialnya.",
+    "kata_kunci": [
+      "bundo kanduang",
+      "perempuan",
+      "rumah gadang",
+      "harta pusaka",
+      "adat"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Niniak Mamak",
+    "slug": "niniak-mamak",
+    "ringkasan": "Pemimpin kaum/suku laki-laki yang bertanggung jawab membimbing kemenakan dalam adat Minangkabau.",
+    "deskripsi": "Niniak mamak adalah para penghulu atau pemimpin kaum dalam masyarakat Minangkabau. Mereka berasal dari garis laki-laki dalam kaum ibu, dan bertugas mengurus kepentingan adat, menjaga harta pusaka tinggi, serta membimbing kemenakan. Niniak mamak mengambil keputusan melalui musyawarah bersama unsur lain di nagari. Kepemimpinan niniak mamak bukan untuk kepentingan pribadi, tetapi untuk kemaslahatan kaum dan menjaga kehormatan keluarga.",
+    "kata_kunci": [
+      "niniak mamak",
+      "penghulu",
+      "kemenakan",
+      "kaum",
+      "adat"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Perkawinan Adat Minangkabau",
+    "slug": "perkawinan-adat-minangkabau",
+    "ringkasan": "Rangkaian upacara perkawinan yang melibatkan keluarga besar dan menonjolkan peran pihak perempuan.",
+    "deskripsi": "Perkawinan adat Minangkabau biasanya melibatkan proses panjang seperti manapiak bandua (pendekatan), maminang, mahanta siriah, babako, dan baralek. Tradisi ini menonjolkan peran keluarga perempuan sebagai tuan rumah dalam banyak tahapan. Setiap nagari dapat memiliki variasi prosesi dan sebutan. Nilai yang ditekankan adalah penghormatan antar keluarga, musyawarah, serta tanggung jawab sosial, bukan hanya perayaan semata.",
+    "kata_kunci": [
+      "perkawinan",
+      "baralek",
+      "maminang",
+      "adat",
+      "nagari"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau; urutan prosesi dapat berbeda antar daerah (perlu verifikasi)."
+  },
+  {
+    "kategori": "Arsitektur",
+    "judul": "Atap Gonjong",
+    "slug": "atap-gonjong",
+    "ringkasan": "Bentuk atap lancip khas Rumah Gadang yang menjadi simbol visual Minangkabau.",
+    "deskripsi": "Gonjong adalah bagian atap Rumah Gadang yang menjulang dan melengkung runcing. Jumlah gonjong dapat berbeda-beda tergantung jenis bangunan dan aturan setempat, misalnya pada rumah gadang atau balai adat. Bentuk gonjong sering dikaitkan dengan legenda tanduk kerbau dalam kisah asal nama Minangkabau, meskipun penafsiran simboliknya bisa beragam. Selain indah, struktur atap ini juga dirancang untuk iklim tropis, membantu aliran air hujan dan sirkulasi udara.",
+    "kata_kunci": [
+      "gonjong",
+      "atap",
+      "rumah gadang",
+      "arsitektur",
+      "simbol"
+    ],
+    "sumber": "Pengetahuan umum arsitektur Minangkabau; makna simbolik memiliki beberapa interpretasi (perlu verifikasi)."
+  },
+  {
+    "kategori": "Arsitektur",
+    "judul": "Rangkiang",
+    "slug": "rangkiang",
+    "ringkasan": "Lumbung padi tradisional di halaman Rumah Gadang yang melambangkan kesejahteraan kaum.",
+    "deskripsi": "Rangkiang adalah lumbung padi khas Minangkabau yang biasanya berdiri di depan atau samping Rumah Gadang. Bangunannya kecil, bertiang tinggi, dan beratap gonjong. Rangkiang berfungsi menyimpan padi sebagai cadangan pangan keluarga besar. Dalam tradisi, ada jenis rangkiang dengan fungsi sosial berbeda, seperti untuk kebutuhan sehari-hari, cadangan musibah, atau kepentingan adat. Keberadaan rangkiang mencerminkan nilai gotong royong dan ketahanan pangan.",
+    "kata_kunci": [
+      "rangkiang",
+      "lumbung padi",
+      "pangan",
+      "rumah gadang",
+      "gotong royong"
+    ],
+    "sumber": "Pengetahuan umum arsitektur Minangkabau; nama/jenis rangkiang dapat berbeda antar nagari (perlu verifikasi)."
+  },
+  {
+    "kategori": "Arsitektur",
+    "judul": "Ukiran Minangkabau",
+    "slug": "ukiran-minangkabau",
+    "ringkasan": "Seni ukir bermotif alam dan geometri yang menghiasi Rumah Gadang dan benda adat.",
+    "deskripsi": "Ukiran Minangkabau banyak ditemukan pada dinding, pintu, dan tiang Rumah Gadang. Motifnya sering terinspirasi dari alam, seperti tumbuhan merambat, akar, bunga, dan hewan, serta bentuk geometri. Ukiran tidak hanya dekoratif, tetapi juga membawa pesan moral dan filosofi hidup. Misalnya, motif tumbuhan dapat melambangkan pertumbuhan dan manfaat. Warna ukiran tradisional sering memakai merah, kuning/emas, dan hitam.",
+    "kata_kunci": [
+      "ukiran",
+      "motif",
+      "rumah gadang",
+      "filosofi",
+      "seni"
+    ],
+    "sumber": "Pengetahuan umum seni ukir Minangkabau."
+  },
+  {
+    "kategori": "Arsitektur",
+    "judul": "Surau di Minangkabau",
+    "slug": "surau-di-minangkabau",
+    "ringkasan": "Tempat ibadah dan pusat pendidikan tradisional bagi masyarakat Minangkabau, terutama remaja laki-laki.",
+    "deskripsi": "Surau memiliki peran penting dalam kehidupan Minangkabau sebagai tempat ibadah, belajar agama, silat, dan pendidikan karakter. Secara tradisional, surau juga menjadi tempat tinggal sementara bagi remaja laki-laki untuk belajar mandiri sebelum merantau. Fungsi surau menunjukkan bahwa pendidikan agama dan sosial berjalan berdampingan dengan adat. Bentuk dan peran surau dapat berbeda di tiap daerah seiring perkembangan zaman.",
+    "kata_kunci": [
+      "surau",
+      "pendidikan",
+      "agama",
+      "pemuda",
+      "adat"
+    ],
+    "sumber": "Pengetahuan umum budaya Minangkabau; fungsi historis dapat bervariasi (perlu verifikasi)."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Rendang",
+    "slug": "rendang",
+    "ringkasan": "Masakan daging berbumbu rempah yang dimasak lama hingga kering dan kaya rasa.",
+    "deskripsi": "Rendang adalah hidangan khas Minangkabau yang dikenal luas, biasanya berbahan daging sapi dimasak dengan santan dan rempah seperti cabai, serai, lengkuas, jahe, bawang, dan daun jeruk. Proses memasak yang lama membuat bumbu meresap dan rendang tahan disimpan. Dalam budaya Minangkabau, rendang sering disajikan pada acara adat dan perayaan sebagai simbol kesabaran, kebijaksanaan, dan kebersamaan. Ada juga variasi rendang berbahan lain seperti ayam, telur, atau jengkol.",
+    "kata_kunci": [
+      "rendang",
+      "kuliner",
+      "rempah",
+      "daging",
+      "tradisi"
+    ],
+    "sumber": "Pengetahuan umum kuliner Minangkabau."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Sate Padang",
+    "slug": "sate-padang",
+    "ringkasan": "Sate khas Minangkabau dengan kuah kental berbumbu rempah yang gurih dan pedas.",
+    "deskripsi": "Sate Padang adalah sebutan umum untuk sate khas ranah Minang yang disajikan dengan kuah kental berbumbu. Daging biasanya direbus dengan rempah, dipotong, ditusuk, lalu dibakar sebentar sebelum disiram kuah. Ada variasi terkenal seperti Padang Panjang, Pariaman, dan Padang Kota, yang berbeda pada warna dan karakter kuah. Sate Padang mencerminkan kekayaan rempah dan kreativitas kuliner masyarakat Minangkabau.",
+    "kata_kunci": [
+      "sate padang",
+      "kuah",
+      "kuliner",
+      "rempah",
+      "pariaman"
+    ],
+    "sumber": "Pengetahuan umum kuliner Minangkabau; perbedaan varian bersifat umum (perlu verifikasi detail)."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Dendeng Balado",
+    "slug": "dendeng-balado",
+    "ringkasan": "Irisan daging tipis yang digoreng lalu disajikan dengan sambal cabai merah khas Minang.",
+    "deskripsi": "Dendeng balado adalah hidangan dari daging sapi yang diiris tipis, dimasak atau digoreng, kemudian disajikan dengan balado (sambal cabai merah). Ciri khasnya adalah rasa pedas, gurih, dan segar dari cabai serta bawang. Tekstur dendeng bisa kering renyah atau lebih basah, tergantung cara memasak. Hidangan ini populer di rumah makan Minang dan sering menjadi lauk pendamping nasi.",
+    "kata_kunci": [
+      "dendeng",
+      "balado",
+      "cabai",
+      "kuliner",
+      "lauk"
+    ],
+    "sumber": "Pengetahuan umum kuliner Minangkabau."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Gulai Paku",
+    "slug": "gulai-paku",
+    "ringkasan": "Gulai khas Minang berbahan pucuk pakis dengan santan dan rempah.",
+    "deskripsi": "Gulai paku adalah masakan Minangkabau yang menggunakan pucuk pakis (paku) sebagai bahan utama. Paku dimasak dengan santan, cabai, dan rempah-rempah sehingga menghasilkan rasa gurih pedas yang khas. Hidangan ini sering ditemukan di rumah makan Padang dan dapur rumah tangga. Gulai paku menunjukkan pemanfaatan bahan pangan lokal dari alam sekitar, sejalan dengan kearifan kuliner Minang.",
+    "kata_kunci": [
+      "gulai paku",
+      "pakis",
+      "santan",
+      "kuliner",
+      "lokal"
+    ],
+    "sumber": "Pengetahuan umum kuliner Minangkabau."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Ayam Pop",
+    "slug": "ayam-pop",
+    "ringkasan": "Ayam khas Minang berwarna pucat yang dimasak lembut dan disajikan dengan sambal.",
+    "deskripsi": "Ayam Pop adalah hidangan ayam khas Sumatera Barat, populer di Bukittinggi dan daerah lain. Ayam biasanya diungkep dengan bumbu lalu digoreng sebentar sehingga warnanya tetap pucat. Penyajiannya sering ditemani sambal merah yang tidak terlalu pedas dan daun singkong rebus. Ayam Pop menjadi contoh bahwa masakan Minang tidak selalu identik dengan warna merah cabai yang kuat, tetapi tetap kaya rasa.",
+    "kata_kunci": [
+      "ayam pop",
+      "bukittinggi",
+      "kuliner",
+      "sambal",
+      "ayam"
+    ],
+    "sumber": "Pengetahuan umum kuliner Minangkabau; asal-usul populer perlu verifikasi detail."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Lamang",
+    "slug": "lamang",
+    "ringkasan": "Ketan yang dimasak dengan santan di dalam bambu, sering hadir pada perayaan adat.",
+    "deskripsi": "Lamang adalah makanan tradisional dari ketan yang dimasak dengan santan di dalam ruas bambu yang dilapisi daun pisang. Proses memasaknya dilakukan di dekat bara api sehingga menghasilkan aroma khas. Lamang sering disajikan pada hari raya, acara adat, atau perayaan keluarga, biasanya bersama tapai ketan hitam atau durian. Makanan ini melambangkan kebersamaan karena pembuatannya sering dilakukan gotong royong.",
+    "kata_kunci": [
+      "lamang",
+      "ketan",
+      "bambu",
+      "tradisi",
+      "acara adat"
+    ],
+    "sumber": "Pengetahuan umum kuliner Minangkabau."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Dadiah",
+    "slug": "dadiah",
+    "ringkasan": "Olahan susu kerbau fermentasi tradisional Minangkabau yang kaya nilai lokal.",
+    "deskripsi": "Dadiah adalah makanan tradisional Minangkabau dari susu kerbau yang difermentasi secara alami, biasanya dalam tabung bambu. Teksturnya mirip yogurt dan rasanya asam segar. Dadiah sering disantap dengan ampiang (beras ketan tumbuk), gula aren, atau campuran lain. Selain bernilai kuliner, dadiah juga mencerminkan pengetahuan lokal tentang fermentasi pangan.",
+    "kata_kunci": [
+      "dadiah",
+      "susu kerbau",
+      "fermentasi",
+      "kuliner",
+      "tradisional"
+    ],
+    "sumber": "Pengetahuan umum kuliner Minangkabau; klaim kesehatan spesifik perlu verifikasi."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Tari Piring",
+    "slug": "tari-piring",
+    "ringkasan": "Tarian Minangkabau menggunakan piring di tangan dengan gerak cepat dan dinamis.",
+    "deskripsi": "Tari Piring adalah tarian tradisional Minangkabau yang menampilkan penari membawa piring di kedua tangan. Gerakannya cepat, lincah, dan ritmis, diiringi musik tradisional seperti talempong dan saluang. Pada bagian tertentu, piring dapat diayunkan hingga pecah dan penari menari di atas pecahan piring sebagai atraksi. Tari ini sering ditampilkan dalam penyambutan tamu dan perayaan adat, melambangkan rasa syukur dan kegembiraan.",
+    "kata_kunci": [
+      "tari piring",
+      "tarian",
+      "talempong",
+      "saluang",
+      "kesenian"
+    ],
+    "sumber": "Pengetahuan umum kesenian Minangkabau; variasi pertunjukan berbeda antar sanggar (perlu verifikasi)."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Tari Payung",
+    "slug": "tari-payung",
+    "ringkasan": "Tarian Minangkabau yang melambangkan kasih sayang dan perlindungan, biasanya ditarikan berpasangan.",
+    "deskripsi": "Tari Payung adalah tarian tradisional yang umumnya dibawakan oleh penari laki-laki dan perempuan secara berpasangan. Payung dan selendang digunakan sebagai properti yang melambangkan perlindungan, cinta, dan kesetiaan. Gerakannya lemah lembut dan ekspresif. Tari Payung sering ditampilkan dalam acara penyambutan, hiburan, maupun pertunjukan budaya.",
+    "kata_kunci": [
+      "tari payung",
+      "tarian",
+      "berpasangan",
+      "payung",
+      "kesenian"
+    ],
+    "sumber": "Pengetahuan umum kesenian Minangkabau."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Randai",
+    "slug": "randai",
+    "ringkasan": "Seni pertunjukan Minangkabau yang memadukan musik, lagu, dialog, dan gerak silat melingkar.",
+    "deskripsi": "Randai adalah seni pertunjukan tradisional Minangkabau yang menggabungkan cerita (biasanya kaba), musik, dendang, akting, dan gerakan silat. Para pemain bergerak membentuk lingkaran sambil memerankan tokoh cerita. Randai biasanya dipentaskan dalam acara adat atau hiburan masyarakat. Seni ini menunjukkan kekayaan ekspresi Minangkabau karena menyatukan banyak unsur seni dalam satu pertunjukan.",
+    "kata_kunci": [
+      "randai",
+      "kaba",
+      "silek",
+      "pertunjukan",
+      "seni"
+    ],
+    "sumber": "Pengetahuan umum kesenian Minangkabau."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Saluang",
+    "slug": "saluang",
+    "ringkasan": "Alat musik tiup bambu khas Minangkabau yang menghasilkan melodi lembut dan melankolis.",
+    "deskripsi": "Saluang adalah alat musik tiup tradisional Minangkabau yang terbuat dari bambu tipis. Suaranya khas, lembut, dan sering dianggap mendayu. Saluang biasa dimainkan dalam pertunjukan musik tradisional, kadang dipadukan dengan dendang atau alat musik lain. Teknik meniup saluang memerlukan pernapasan yang terlatih. Musik saluang sering hadir dalam acara budaya dan hiburan rakyat.",
+    "kata_kunci": [
+      "saluang",
+      "musik",
+      "bambu",
+      "alat musik",
+      "tradisional"
+    ],
+    "sumber": "Pengetahuan umum kesenian Minangkabau."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Talempong",
+    "slug": "talempong",
+    "ringkasan": "Ansambel gong kecil khas Minangkabau yang dimainkan dengan pola ritmis.",
+    "deskripsi": "Talempong adalah alat musik pukul khas Minangkabau berupa gong-gong kecil dari logam. Talempong dapat dimainkan dalam ansambel untuk mengiringi tarian, upacara adat, atau pertunjukan musik. Irama yang dihasilkan hidup dan ritmis, sering berpadu dengan instrumen lain seperti gandang. Dalam berbagai nagari, susunan dan cara memainkan talempong bisa berbeda, menunjukkan keragaman tradisi Minangkabau.",
+    "kata_kunci": [
+      "talempong",
+      "gong",
+      "musik",
+      "ansambel",
+      "minangkabau"
+    ],
+    "sumber": "Pengetahuan umum kesenian Minangkabau; variasi bentuk/cara main berbeda antar daerah (perlu verifikasi)."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Silek (Silat Minangkabau)",
+    "slug": "silek-minangkabau",
+    "ringkasan": "Seni bela diri tradisional Minangkabau yang menekankan kelincahan, strategi, dan nilai hormat.",
+    "deskripsi": "Silek atau silat Minangkabau adalah seni bela diri tradisional yang berkembang di berbagai nagari. Gerakannya luwes, rendah, dan mengutamakan kecerdikan membaca langkah lawan. Selain teknik fisik, silek juga mengajarkan etika, pengendalian diri, dan penghormatan kepada guru. Silek sering ditampilkan dalam acara adat, termasuk pada penyambutan pengantin dalam beberapa tradisi. Setiap aliran silek memiliki ciri gerak dan ajaran yang berbeda.",
+    "kata_kunci": [
+      "silek",
+      "silat",
+      "bela diri",
+      "nagari",
+      "tradisi"
+    ],
+    "sumber": "Pengetahuan umum kesenian/budaya Minangkabau; aliran silek sangat beragam (perlu verifikasi)."
+  },
+  {
+    "kategori": "Sejarah",
+    "judul": "Asal Usul Nama Minangkabau",
+    "slug": "asal-usul-nama-minangkabau",
+    "ringkasan": "Nama Minangkabau populer dikaitkan dengan kisah adu kerbau, meski ada juga penafsiran lain.",
+    "deskripsi": "Asal usul nama Minangkabau sering dikaitkan dengan cerita rakyat tentang adu kerbau antara kerbau Jawa dan kerbau kecil dari ranah Minang. Kerbau kecil menang sehingga melahirkan istilah \"manang kabau\" (menang kerbau). Cerita ini sangat populer dalam budaya lisan. Namun, ada pula penafsiran sejarah dan linguistik lain mengenai asal nama Minangkabau. Karena itu, kisah adu kerbau sebaiknya dipahami sebagai legenda populer yang hidup di masyarakat, bukan satu-satunya penjelasan sejarah yang pasti.",
+    "kata_kunci": [
+      "minangkabau",
+      "asal usul",
+      "legenda",
+      "kerbau",
+      "sejarah"
+    ],
+    "sumber": "Cerita rakyat populer; kebenaran historis/etimologis memiliki beberapa versi (perlu verifikasi)."
+  },
+  {
+    "kategori": "Sejarah",
+    "judul": "Nagari",
+    "slug": "nagari",
+    "ringkasan": "Satuan wilayah adat dan pemerintahan tradisional terpenting dalam masyarakat Minangkabau.",
+    "deskripsi": "Nagari adalah kesatuan masyarakat adat Minangkabau yang memiliki wilayah, adat, dan tata kelola sendiri. Sebuah nagari biasanya terdiri dari beberapa suku dan jorong/korong. Dalam nagari, persoalan adat dimusyawarahkan oleh pemimpin adat bersama unsur masyarakat. Konsep nagari penting karena menjadi basis identitas sosial, budaya, dan sejarah Minangkabau. Di era modern, nagari juga berhubungan dengan struktur pemerintahan lokal.",
+    "kata_kunci": [
+      "nagari",
+      "wilayah adat",
+      "pemerintahan",
+      "suku",
+      "minangkabau"
+    ],
+    "sumber": "Pengetahuan umum adat/pemerintahan Minangkabau; struktur administratif modern dapat berbeda (perlu verifikasi)."
+  },
+  {
+    "kategori": "Sejarah",
+    "judul": "Kerajaan Pagaruyung",
+    "slug": "kerajaan-pagaruyung",
+    "ringkasan": "Kerajaan bersejarah yang sering dikaitkan dengan identitas dan adat Minangkabau.",
+    "deskripsi": "Pagaruyung dikenal sebagai kerajaan yang berpengaruh dalam sejarah Minangkabau. Namanya sering muncul dalam tradisi, tambo (hikayat), dan identitas adat. Pusat kerajaan dikaitkan dengan wilayah Tanah Datar, Sumatera Barat. Sejarah Pagaruyung memiliki lapisan legenda dan catatan sejarah yang perlu dibedakan secara hati-hati. Warisan Pagaruyung tetap kuat dalam simbol adat Minangkabau hingga kini.",
+    "kata_kunci": [
+      "pagaruyung",
+      "kerajaan",
+      "tanah datar",
+      "sejarah",
+      "tambo"
+    ],
+    "sumber": "Pengetahuan umum sejarah Minangkabau; detail kronologi/tokoh perlu verifikasi dari sumber sejarah."
+  },
+  {
+    "kategori": "Sejarah",
+    "judul": "Jam Gadang",
+    "slug": "jam-gadang",
+    "ringkasan": "Menara jam ikonik di Bukittinggi yang menjadi salah satu landmark Sumatera Barat.",
+    "deskripsi": "Jam Gadang adalah menara jam yang menjadi ikon Kota Bukittinggi, Sumatera Barat. Bangunan ini sering dikunjungi wisatawan dan menjadi latar penting dalam promosi budaya Minangkabau. Jam Gadang juga berada di kawasan yang dekat dengan berbagai destinasi budaya dan kuliner. Selain nilai wisatanya, Jam Gadang memiliki nilai sejarah lokal bagi masyarakat Bukittinggi dan Sumatera Barat.",
+    "kata_kunci": [
+      "jam gadang",
+      "bukittinggi",
+      "landmark",
+      "sejarah",
+      "sumatera barat"
+    ],
+    "sumber": "Pengetahuan umum; tahun pembangunan/detail sejarah spesifik perlu verifikasi."
+  },
+  {
+    "kategori": "Sejarah",
+    "judul": "Ngarai Sianok",
+    "slug": "ngarai-sianok",
+    "ringkasan": "Lembah alam indah di Bukittinggi yang menjadi bagian lanskap terkenal ranah Minang.",
+    "deskripsi": "Ngarai Sianok adalah lembah curam yang terletak di sekitar Bukittinggi, Sumatera Barat. Keindahan alamnya menjadikannya salah satu tujuan wisata terkenal. Lanskap Ngarai Sianok juga merepresentasikan hubungan masyarakat Minangkabau dengan alam, yang sering dijadikan sumber belajar dan inspirasi nilai hidup. Kawasan ini kerap dipadukan dengan kunjungan ke situs budaya di Bukittinggi.",
+    "kata_kunci": [
+      "ngarai sianok",
+      "bukittinggi",
+      "alam",
+      "wisata",
+      "minangkabau"
+    ],
+    "sumber": "Pengetahuan umum geografi/wisata Sumatera Barat."
+  },
+  {
+    "kategori": "Pepatah",
+    "judul": "Alam Takambang Jadi Guru",
+    "slug": "alam-takambang-jadi-guru",
+    "ringkasan": "Filosofi Minangkabau bahwa alam adalah sumber belajar sepanjang hayat.",
+    "deskripsi": "\"Alam takambang jadi guru\" berarti alam yang terkembang menjadi guru. Filosofi ini mengajarkan bahwa manusia dapat belajar dari segala sesuatu di alam: perilaku hewan, pertumbuhan tanaman, siklus air, hingga keseimbangan ekosistem. Dalam budaya Minangkabau, alam tidak hanya dipandang sebagai sumber daya, tetapi juga sumber nilai, etika, dan kebijaksanaan. Prinsip ini tercermin pada motif ukiran, pepatah, dan cara masyarakat merumuskan adat.",
+    "kata_kunci": [
+      "alam takambang jadi guru",
+      "filosofi",
+      "pepatah",
+      "alam",
+      "kearifan lokal"
+    ],
+    "sumber": "Filosofi Minangkabau yang umum dikenal."
+  },
+  {
+    "kategori": "Pepatah",
+    "judul": "Bareh Solok",
+    "slug": "bareh-solok",
+    "ringkasan": "Istilah yang dikenal luas untuk beras dari Solok, daerah yang terkenal dengan hasil pertaniannya.",
+    "deskripsi": "Bareh Solok merujuk pada beras yang berasal dari kawasan Solok, Sumatera Barat. Solok dikenal memiliki lahan pertanian yang subur, sehingga berasnya dikenal di berbagai daerah. Dalam percakapan sehari-hari, sebutan ini menjadi identitas produk lokal yang membanggakan. Bareh Solok juga menunjukkan hubungan erat budaya Minangkabau dengan pertanian dan pangan lokal.",
+    "kata_kunci": [
+      "bareh solok",
+      "solok",
+      "beras",
+      "pangan",
+      "lokal"
+    ],
+    "sumber": "Pengetahuan umum daerah Sumatera Barat."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Harta Pusaka Tinggi dan Rendah",
+    "slug": "harta-pusaka-tinggi-dan-rendah",
+    "ringkasan": "Pembagian harta dalam adat Minangkabau: pusaka tinggi diwariskan turun-temurun, pusaka rendah hasil usaha.",
+    "deskripsi": "Dalam adat Minangkabau, harta dibedakan menjadi harta pusaka tinggi dan harta pusaka rendah. Harta pusaka tinggi adalah harta turun-temurun yang diwariskan menurut garis ibu, seperti rumah gadang dan tanah ulayat kaum, dan pengelolaannya dimusyawarahkan. Harta pusaka rendah adalah harta hasil usaha sendiri, seperti hasil bekerja atau berdagang, yang pengaturannya lebih fleksibel. Pemahaman ini membantu menjaga keberlanjutan kaum sekaligus menghargai usaha pribadi.",
+    "kata_kunci": [
+      "harta pusaka",
+      "pusaka tinggi",
+      "pusaka rendah",
+      "warisan",
+      "adat"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau; istilah teknis dapat bervariasi (perlu verifikasi)."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Malin Kundang (Cerita Rakyat)",
+    "slug": "malin-kundang-cerita-rakyat",
+    "ringkasan": "Cerita rakyat Minangkabau tentang anak durhaka yang menjadi pengingat pentingnya bakti kepada ibu.",
+    "deskripsi": "Malin Kundang adalah cerita rakyat populer dari pesisir Sumatera Barat. Kisahnya bercerita tentang seorang anak miskin yang merantau, menjadi kaya, lalu malu mengakui ibunya. Dalam legenda, ia kemudian dikutuk menjadi batu. Cerita ini berfungsi sebagai pengajaran moral tentang bakti kepada orang tua, rendah hati, dan tidak melupakan asal-usul. Sebagai cerita rakyat, detail versi cerita dapat berbeda-beda di masyarakat.",
+    "kata_kunci": [
+      "malin kundang",
+      "cerita rakyat",
+      "legenda",
+      "ibu",
+      "moral"
+    ],
+    "sumber": "Cerita rakyat Minangkabau; bersifat legenda (perlu verifikasi untuk klaim lokasi spesifik)."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Songket Minangkabau",
+    "slug": "songket-minangkabau",
+    "ringkasan": "Kain tenun mewah bersulam benang emas/perak yang dipakai pada acara adat.",
+    "deskripsi": "Songket Minangkabau adalah kain tenun tradisional yang dibuat dengan teknik menyisipkan benang berwarna emas atau perak pada tenunan. Motifnya beragam, sering terinspirasi dari alam dan simbol adat. Songket dipakai dalam upacara adat, pernikahan, dan acara penting sebagai lambang kehormatan dan keindahan. Proses menenun songket membutuhkan ketelitian dan waktu lama, sehingga mencerminkan kesabaran dan keterampilan pengrajin.",
+    "kata_kunci": [
+      "songket",
+      "tenun",
+      "kain",
+      "emas",
+      "adat"
+    ],
+    "sumber": "Pengetahuan umum kerajinan Minangkabau; motif/nama motif dapat berbeda antar daerah (perlu verifikasi)."
+  },
+  {
+    "kategori": "Kuliner",
+    "judul": "Sanjai",
+    "slug": "sanjai",
+    "ringkasan": "Keripik singkong khas Bukittinggi yang populer sebagai oleh-oleh.",
+    "deskripsi": "Sanjai adalah keripik singkong khas dari kawasan Bukittinggi, Sumatera Barat. Varian yang terkenal adalah karupuak sanjai balado dengan bumbu cabai manis pedas. Sanjai mudah ditemukan sebagai oleh-oleh dan menjadi bagian dari identitas kuliner lokal. Produk ini menunjukkan kreativitas masyarakat Minangkabau dalam mengolah bahan sederhana menjadi camilan bernilai jual.",
+    "kata_kunci": [
+      "sanjai",
+      "keripik singkong",
+      "bukittinggi",
+      "balado",
+      "oleh-oleh"
+    ],
+    "sumber": "Pengetahuan umum kuliner/oleh-oleh Sumatera Barat."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Tari Adat dalam Alek",
+    "slug": "tari-adat-dalam-alek",
+    "ringkasan": "Pertunjukan seni dan upacara adat yang hadir dalam alek nagari atau pesta perkawinan.",
+    "deskripsi": "Alek adalah hajatan atau perayaan adat di Minangkabau, seperti alek nagari atau baralek perkawinan. Dalam alek, berbagai unsur budaya tampil bersama: musik, tari, makanan, pakaian adat, dan musyawarah keluarga. Alek menjadi ruang sosial untuk mempererat hubungan kaum dan merayakan momen penting. Bentuk alek berbeda-beda di tiap nagari, mengikuti adat salingka nagari.",
+    "kata_kunci": [
+      "alek",
+      "baralek",
+      "nagari",
+      "perayaan",
+      "adat"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau; istilah/praktik lokal bervariasi (perlu verifikasi)."
+  },
+  {
+    "kategori": "Sejarah",
+    "judul": "Danau Maninjau",
+    "slug": "danau-maninjau",
+    "ringkasan": "Danau kaldera di Agam, Sumatera Barat, yang terkenal dengan pemandangan dan legenda lokal.",
+    "deskripsi": "Danau Maninjau terletak di Kabupaten Agam, Sumatera Barat. Danau ini dikenal karena pemandangan alamnya yang indah dan jalan berkelok menuju kawasan danau. Masyarakat setempat memiliki cerita rakyat yang berkaitan dengan asal-usul danau, yang perlu dipahami sebagai bagian dari tradisi lisan. Maninjau juga menjadi contoh pentingnya menjaga keseimbangan alam dan budaya di ranah Minang.",
+    "kata_kunci": [
+      "danau maninjau",
+      "agam",
+      "wisata",
+      "alam",
+      "legenda"
+    ],
+    "sumber": "Pengetahuan umum geografi Sumatera Barat; legenda lokal memiliki beberapa versi (perlu verifikasi)."
+  },
+  {
+    "kategori": "Arsitektur",
+    "judul": "Pakaian Penghulu",
+    "slug": "pakaian-penghulu",
+    "ringkasan": "Busana adat pemimpin kaum Minangkabau yang sarat simbol kepemimpinan.",
+    "deskripsi": "Pakaian penghulu dikenakan oleh pemimpin kaum (datuak) dalam upacara adat. Busananya biasanya mencakup destar (penutup kepala), baju hitam longgar, sesamping, celana galembong, dan keris. Warna hitam sering dimaknai sebagai keteguhan dan kebijaksanaan. Setiap unsur pakaian memiliki makna simbolik yang mengingatkan penghulu akan tanggung jawab memimpin dengan adil. Detail bentuk dan makna dapat berbeda antar daerah.",
+    "kata_kunci": [
+      "penghulu",
+      "datuak",
+      "pakaian adat",
+      "simbol",
+      "kepemimpinan"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau; makna simbolik detail perlu verifikasi."
+  },
+  {
+    "kategori": "Sejarah",
+    "judul": "Kota Padang",
+    "slug": "kota-padang",
+    "ringkasan": "Ibu kota Sumatera Barat dan pusat penting kegiatan budaya, pendidikan, dan ekonomi Minangkabau.",
+    "deskripsi": "Padang adalah ibu kota Provinsi Sumatera Barat dan salah satu pintu masuk utama ke ranah Minang. Kota ini dikenal dengan pantai, kuliner, serta perannya sebagai pusat pendidikan dan perdagangan. Dari Padang, banyak orang Minangkabau merantau ke berbagai daerah. Padang juga menjadi ruang bertemunya tradisi Minangkabau dengan perkembangan kota modern.",
+    "kata_kunci": [
+      "padang",
+      "sumatera barat",
+      "kota",
+      "budaya",
+      "rantau"
+    ],
+    "sumber": "Pengetahuan umum geografi Sumatera Barat."
+  },
+  {
+    "kategori": "Adat",
+    "judul": "Salingka Nagari",
+    "slug": "salingka-nagari",
+    "ringkasan": "Prinsip bahwa adat dapat berbeda-beda di tiap nagari, selama tetap dalam nilai utama Minangkabau.",
+    "deskripsi": "Dalam Minangkabau dikenal ungkapan \"lain lubuak lain ikannyo, lain padang lain belalangnyo\" yang menggambarkan keragaman antar daerah. Prinsip salingka nagari berarti aturan adat dapat berbeda dari satu nagari ke nagari lain. Keragaman ini dihormati selama tidak bertentangan dengan nilai pokok ABS-SBK. Karena itu, memahami budaya Minangkabau perlu memperhatikan konteks nagari asal suatu tradisi.",
+    "kata_kunci": [
+      "salingka nagari",
+      "adat",
+      "keragaman",
+      "nagari",
+      "pepatah"
+    ],
+    "sumber": "Pengetahuan umum adat Minangkabau."
+  },
+  {
+    "kategori": "Kesenian",
+    "judul": "Pacu Jawi",
+    "slug": "pacu-jawi",
+    "ringkasan": "Tradisi balapan sapi di Tanah Datar yang juga menjadi perayaan budaya dan agraris.",
+    "deskripsi": "Pacu Jawi adalah tradisi balapan sapi di Kabupaten Tanah Datar, Sumatera Barat. Acara ini biasanya berlangsung di sawah berlumpur setelah panen. Seorang joki mengendalikan sepasang sapi sambil memegang ekornya. Selain sebagai hiburan rakyat, Pacu Jawi berkaitan dengan budaya agraris dan kebersamaan masyarakat. Tradisi ini juga menarik perhatian wisatawan dan fotografer.",
+    "kata_kunci": [
+      "pacu jawi",
+      "tanah datar",
+      "sapi",
+      "tradisi",
+      "agraris"
+    ],
+    "sumber": "Pengetahuan umum budaya Tanah Datar; jadwal/detail pelaksanaan lokal perlu verifikasi."
+  }
+]
