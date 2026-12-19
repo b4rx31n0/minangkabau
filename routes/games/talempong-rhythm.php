@@ -1,8 +1,7 @@
 <?php
 
-use App\Http\Controllers\GameController;
+use App\Http\Controllers\Games\TalempongRhythmController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/game/talempong-rhythm', [GameController::class, 'show'])
-    ->name('game.talempong-rhythm')
-    ->defaults('slug', 'talempong-rhythm');
+Route::get('/game/talempong-rhythm', [TalempongRhythmController::class, 'index'])
+    ->name('game.talempong-rhythm');

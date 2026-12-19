@@ -132,6 +132,7 @@ window.GameScore.showResult({
 - **Tebak Kato (game_tebak_kato)**: daftar kata 5 huruf, arti, dan contoh kalimat perlu verifikasi manual (ejaan/arti/konteks Minang). Lihat komentar di GameTebakKatoSeeder.
 - **Urutkan (game_urutkan*)**: data timeline/step perlu verifikasi manual (tahun, urutan, dan variasi adat per nagari). Konten sejarah dirujuk dari esources/data/minangkabau.json.
 - **Pasang Peta (game_pasang_peta)**: koordinat adalah perkiraan untuk game edukasi dan **wajib diverifikasi**. Beberapa titik reuse dari data peta desktop (esources/js/app.js / destinasi peta). Peta game memakai **Leaflet + OpenStreetMap tiles** (sumber peta sama dengan fitur peta website yang memakai OSM embed) karena iframe embed tidak mendukung interaksi drag-drop.
+- **Talempong Rhythm (game_talempong_levels)**: audio **sintetis via Web Audio API** (tanpa file audio eksternal). Pola ritme adalah pola sederhana/original untuk gameplay, **bukan transkripsi** lagu talempong tradisional; perlu kurasi ahli musik Minang untuk versi produksi.
 
 ## Status game
 
@@ -140,5 +141,5 @@ window.GameScore.showResult({
 - 	ebak-kato: **ready** (harian + latihan)
 - urutkan: **ready** (timeline + langkah, drag-drop + tombol naik/turun)
 - pasang-peta: **ready** (drag/tap ke peta, mode Mudah/Sulit)
-- 	alempong-rhythm: soon
+- 	alempong-rhythm: **ready** (4 lane, A/S/D/F + tap, 3 level)
 - cerita-interaktif: soon

@@ -61,7 +61,7 @@ return [
             'icon' => 'music_note',
             'accent' => '#D98B7A',
             'difficulty' => 'Sulit',
-            'status' => 'soon',
+            'status' => 'ready',
         ],
         [
             'slug' => 'cerita-interaktif',
