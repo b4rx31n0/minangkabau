@@ -43,7 +43,7 @@ return [
             'icon' => 'format_list_numbered',
             'accent' => '#C9A27C',
             'difficulty' => 'Sedang',
-            'status' => 'soon',
+            'status' => 'ready',
         ],
         [
             'slug' => 'pasang-peta',
