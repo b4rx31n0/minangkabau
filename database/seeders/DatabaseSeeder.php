@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             GameUrutkanSeeder::class,
             GamePasangPetaSeeder::class,
             GameTalempongLevelSeeder::class,
+            GameCeritaSeeder::class,
         ]);
     }
 }

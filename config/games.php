@@ -70,7 +70,7 @@ return [
             'icon' => 'auto_stories',
             'accent' => '#B89BC9',
             'difficulty' => 'Sedang',
-            'status' => 'soon',
+            'status' => 'ready',
         ],
     ],
 ];

@@ -133,6 +133,7 @@ window.GameScore.showResult({
 - **Urutkan (game_urutkan*)**: data timeline/step perlu verifikasi manual (tahun, urutan, dan variasi adat per nagari). Konten sejarah dirujuk dari esources/data/minangkabau.json.
 - **Pasang Peta (game_pasang_peta)**: koordinat adalah perkiraan untuk game edukasi dan **wajib diverifikasi**. Beberapa titik reuse dari data peta desktop (esources/js/app.js / destinasi peta). Peta game memakai **Leaflet + OpenStreetMap tiles** (sumber peta sama dengan fitur peta website yang memakai OSM embed) karena iframe embed tidak mendukung interaksi drag-drop.
 - **Talempong Rhythm (game_talempong_levels)**: audio **sintetis via Web Audio API** (tanpa file audio eksternal). Pola ritme adalah pola sederhana/original untuk gameplay, **bukan transkripsi** lagu talempong tradisional; perlu kurasi ahli musik Minang untuk versi produksi.
+- **Cerita Interaktif (game_cerita*)**: teks adalah **ringkasan/adaptasi edukatif** (bukan kutipan kaba asli). Alur, nama, dan nilai budaya perlu verifikasi manual agar sesuai versi kaba yang dirujuk dan tetap menghormati nilai budaya Minangkabau. Progres/ending ditemukan disimpan di session.
 
 ## Status game
 
@@ -142,4 +143,4 @@ window.GameScore.showResult({
 - urutkan: **ready** (timeline + langkah, drag-drop + tombol naik/turun)
 - pasang-peta: **ready** (drag/tap ke peta, mode Mudah/Sulit)
 - 	alempong-rhythm: **ready** (4 lane, A/S/D/F + tap, 3 level)
-- cerita-interaktif: soon
+- cerita-interaktif: **ready** (3 kaba: Malin Kundang, Cindua Mato, Sabai Nan Aluih)
