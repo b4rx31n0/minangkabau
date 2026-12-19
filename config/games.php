@@ -52,7 +52,7 @@ return [
             'icon' => 'pin_drop',
             'accent' => '#86A97A',
             'difficulty' => 'Sedang',
-            'status' => 'soon',
+            'status' => 'ready',
         ],
         [
             'slug' => 'talempong-rhythm',

@@ -1,8 +1,7 @@
 <?php
 
-use App\Http\Controllers\GameController;
+use App\Http\Controllers\Games\PasangPetaController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/game/pasang-peta', [GameController::class, 'show'])
-    ->name('game.pasang-peta')
-    ->defaults('slug', 'pasang-peta');
+Route::get('/game/pasang-peta', [PasangPetaController::class, 'index'])
+    ->name('game.pasang-peta');

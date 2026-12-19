@@ -131,6 +131,7 @@ window.GameScore.showResult({
 - **Lengkapi Pepatah**: konten pepatah/arti perlu verifikasi manual oleh penutur/ahli budaya Minangkabau (lihat komentar di seeder).
 - **Tebak Kato (game_tebak_kato)**: daftar kata 5 huruf, arti, dan contoh kalimat perlu verifikasi manual (ejaan/arti/konteks Minang). Lihat komentar di GameTebakKatoSeeder.
 - **Urutkan (game_urutkan*)**: data timeline/step perlu verifikasi manual (tahun, urutan, dan variasi adat per nagari). Konten sejarah dirujuk dari esources/data/minangkabau.json.
+- **Pasang Peta (game_pasang_peta)**: koordinat adalah perkiraan untuk game edukasi dan **wajib diverifikasi**. Beberapa titik reuse dari data peta desktop (esources/js/app.js / destinasi peta). Peta game memakai **Leaflet + OpenStreetMap tiles** (sumber peta sama dengan fitur peta website yang memakai OSM embed) karena iframe embed tidak mendukung interaksi drag-drop.
 
 ## Status game
 
@@ -138,6 +139,6 @@ window.GameScore.showResult({
 - memory-card: **ready**
 - 	ebak-kato: **ready** (harian + latihan)
 - urutkan: **ready** (timeline + langkah, drag-drop + tombol naik/turun)
-- pasang-peta: soon
+- pasang-peta: **ready** (drag/tap ke peta, mode Mudah/Sulit)
 - 	alempong-rhythm: soon
 - cerita-interaktif: soon
