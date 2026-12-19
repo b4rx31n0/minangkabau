@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             MotifSeeder::class,
             CulturalEntrySeeder::class,
             ProverbSeeder::class,
+            GameLengkapiPepatahSeeder::class,
         ]);
     }
 }

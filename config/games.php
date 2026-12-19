@@ -16,7 +16,7 @@ return [
             'icon' => 'edit_note',
             'accent' => '#D8A86B',
             'difficulty' => 'Mudah',
-            'status' => 'soon',
+            'status' => 'ready',
         ],
         [
             'slug' => 'memory-card',
