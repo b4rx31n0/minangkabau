@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# local source assets
+/*.zip
+/*.avif
+/fauzan291-house-4318739_1920.png
