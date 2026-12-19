@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             ProverbSeeder::class,
             GameLengkapiPepatahSeeder::class,
             GameMemoryCardSeeder::class,
+            GameTebakKatoSeeder::class,
         ]);
     }
 }

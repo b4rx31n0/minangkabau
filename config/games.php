@@ -34,7 +34,7 @@ return [
             'icon' => 'spellcheck',
             'accent' => '#8FAED9',
             'difficulty' => 'Mudah–Sedang',
-            'status' => 'soon',
+            'status' => 'ready',
         ],
         [
             'slug' => 'urutkan',
