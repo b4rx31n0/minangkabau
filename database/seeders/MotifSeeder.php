@@ -22,7 +22,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Emas, Merah marun, Hitam',
                 'letak_penggunaan' => 'Kain songket untuk pakaian adat, selendang, dan hiasan pinggir kain',
                 'fakta_unik' => 'Nama "pucuak rabuang" berarti pucuk rebung dalam bahasa Minangkabau. Bentuknya yang runcing ke atas juga dipakai dalam banyak ragam hias Minang lainnya.',
-                'ilustrasi' => 'motif/pucuak-rabuang.svg',
+                'ilustrasi' => 'motif-real/pucuak-rabuang.jpg',
             ],
             [
                 'nama' => 'Itiak Pulang Patang',
@@ -34,7 +34,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Emas, Merah, Krem',
                 'letak_penggunaan' => 'Bidang kain songket, sering sebagai pengisi di antara motif utama',
                 'fakta_unik' => 'Dalam bahasa Minangkabau, "itiak" berarti itik dan "patang" berarti petang. Motif ini menunjukkan bagaimana keseharian alam diangkat menjadi hiasan kain.',
-                'ilustrasi' => 'motif/itiak-pulang-patang.svg',
+                'ilustrasi' => 'motif-real/itiak-pulang-patang.jpg',
             ],
             [
                 'nama' => 'Saik Kalamai',
@@ -46,7 +46,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Emas, Cokelat, Merah marun',
                 'letak_penggunaan' => 'Songket dan tenunan untuk sarung, selendang, atau hiasan baju adat',
                 'fakta_unik' => 'Kalamai adalah dodol khas Minangkabau. Dari makanan sehari-hari, bentuknya diangkat menjadi motif yang indah pada kain.',
-                'ilustrasi' => 'motif/saik-kalamai.svg',
+                'ilustrasi' => 'motif-real/saik-kalamai.jpg',
             ],
             [
                 'nama' => 'Kaluak Paku',
@@ -58,7 +58,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Hijau, Emas, Krem',
                 'letak_penggunaan' => 'Kain songket dan ragam hias kain adat Minangkabau',
                 'fakta_unik' => 'Paku adalah tumbuhan yang mudah ditemui di alam Sumatera Barat. Bentuk pucuknya yang melingkar menjadi inspirasi yang populer di berbagai kerajinan.',
-                'ilustrasi' => 'motif/kaluak-paku.svg',
+                'ilustrasi' => 'motif-real/kaluak-paku.jpg',
             ],
             [
                 'nama' => 'Barantai',
@@ -70,7 +70,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Emas, Merah, Putih',
                 'letak_penggunaan' => 'Hiasan bidang atau pinggir kain songket',
                 'fakta_unik' => 'Kata "barantai" berarti berantai. Motif ini sederhana, tetapi pesannya jelas: hal yang saling terhubung akan lebih kuat.',
-                'ilustrasi' => 'motif/barantai.svg',
+                'ilustrasi' => 'motif-real/barantai.jpg',
             ],
 
             // UKIRAN
@@ -84,7 +84,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Cokelat kayu, Emas, Merah',
                 'letak_penggunaan' => 'Dinding dan bagian hias Rumah Gadang',
                 'fakta_unik' => 'Carano adalah benda nyata dalam budaya Minang. Motif ini menunjukkan bahwa benda sehari-hari bisa menjadi simbol nilai luhur.',
-                'ilustrasi' => 'motif/carano-kanso.svg',
+                'ilustrasi' => 'motif-real/carano-kanso.jpg',
             ],
             [
                 'nama' => 'Jalo Takambang',
@@ -96,7 +96,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Cokelat kayu, Krem, Emas',
                 'letak_penggunaan' => 'Dinding atau papan ukir Rumah Gadang',
                 'fakta_unik' => 'Kata "jalo" berarti jala dan "takambang" berarti terkembang. Nama motifnya langsung menggambarkan bentuknya.',
-                'ilustrasi' => 'motif/jalo-takambang.svg',
+                'ilustrasi' => 'motif-real/jalo-takambang.jpg',
             ],
             [
                 'nama' => 'Saluak Laka',
@@ -108,7 +108,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Cokelat kayu, Krem',
                 'letak_penggunaan' => 'Papan ukir dinding Rumah Gadang',
                 'fakta_unik' => 'Motif ini terinspirasi dari kerajinan anyaman, menunjukkan kedekatan seni ukir dengan keterampilan tangan masyarakat.',
-                'ilustrasi' => 'motif/saluak-laka.svg',
+                'ilustrasi' => 'motif-real/saluak-laka.jpg',
             ],
             [
                 'nama' => 'Siriah Gadang',
@@ -120,7 +120,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Hijau, Cokelat kayu, Emas',
                 'letak_penggunaan' => 'Ukiran dinding Rumah Gadang dan hiasan pelaminan',
                 'fakta_unik' => 'Sirih dipakai dalam tradisi makan sirih (manyiriah) yang dikenal di banyak daerah Sumatera, termasuk Minangkabau.',
-                'ilustrasi' => 'motif/siriah-gadang.svg',
+                'ilustrasi' => 'motif-real/siriah-gadang.jpg',
             ],
             [
                 'nama' => 'Tupai Managun',
@@ -132,7 +132,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Cokelat kayu, Emas',
                 'letak_penggunaan' => 'Papan ukir di bagian Rumah Gadang',
                 'fakta_unik' => 'Kata "managun" menggambarkan sikap berjaga. Motif hewan seperti ini dipakai untuk menyampaikan pesan lewat cerita visual.',
-                'ilustrasi' => 'motif/tupai-managun.svg',
+                'ilustrasi' => 'motif-real/tupai-managun.jpg',
             ],
             [
                 'nama' => 'Aka Cino',
@@ -144,7 +144,7 @@ class MotifSeeder extends Seeder
                 'warna_dominan' => 'Cokelat kayu, Krem, Hijau',
                 'letak_penggunaan' => 'Papan ukir dinding dan lis hias Rumah Gadang',
                 'fakta_unik' => 'Nama "Aka Cino" secara harfiah berarti "akar Cina". Nama ini menunjukkan adanya jejak pertemuan budaya dalam ragam hias Minangkabau.',
-                'ilustrasi' => 'motif/aka-cino.svg',
+                'ilustrasi' => 'motif-real/aka-cino.jpg',
             ],
         ];
 
