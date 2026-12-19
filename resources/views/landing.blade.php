@@ -68,9 +68,14 @@
                     <p class="text-[11px] text-white/60">Minangkabau Learning Web</p>
                 </div>
             </div>
-            <a href="{{ route('desktop') }}" class="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-bold backdrop-blur transition hover:bg-white/20">
-                Masuk Desktop →
-            </a>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('game.hub') }}" class="rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-white/85 backdrop-blur transition hover:bg-white/15">
+                    Game
+                </a>
+                <a href="{{ route('desktop') }}" class="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-bold backdrop-blur transition hover:bg-white/20">
+                    Masuk Desktop →
+                </a>
+            </div>
         </nav>
 
         <section class="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 pb-10 pt-6 md:px-8 lg:grid-cols-2 lg:items-center lg:pt-10">

@@ -49,6 +49,11 @@
                     <span class="hidden text-[11px] font-semibold opacity-80 xl:inline" x-text="date"></span>
                 </div>
 
+                <a href="{{ route('game.hub') }}" class="keycap-btn flex items-center gap-2 px-3 py-1.5" title="Game Budaya Minang">
+                    <span class="icon text-[18px]">stadia_controller</span>
+                    <span class="hidden text-xs font-bold xl:inline">Game</span>
+                </a>
+
                 <button @click="openWindow('wallpaper'); switchWorkspace(1);" class="keycap-btn flex items-center gap-2 px-3 py-1.5" title="Wallpaper & Palet">
                     <span class="icon text-[18px]">wallpaper</span>
                     <span class="hidden text-xs font-bold xl:inline">Wallpaper</span>
@@ -96,6 +101,10 @@
              @click.outside="mobileMenuOpen = false"
              class="border-t-2 border-[var(--c-divider)] py-3 md:hidden">
             <div class="grid gap-2">
+                <a href="{{ route('game.hub') }}" @click="mobileMenuOpen=false" class="keycap-btn flex w-full items-center gap-3 px-3 py-2.5 text-left">
+                    <span class="icon text-[18px]">stadia_controller</span>
+                    <span class="text-sm font-bold">Game Budaya</span>
+                </a>
                 <button @click="toggleMusic(); mobileMenuOpen=false" class="keycap-btn flex w-full items-center gap-3 px-3 py-2.5 text-left">
                     <span class="icon text-[18px]" x-text="musicEnabled ? 'music_note' : 'music_off'"></span>
                     <span class="text-sm font-bold" x-text="musicEnabled ? 'Musik: Aktif' : 'Musik: Mati'"></span>

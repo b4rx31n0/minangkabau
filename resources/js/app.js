@@ -815,6 +815,7 @@ document.addEventListener('alpine:init', () => {
             items.push({ type: 'action', id: 'wallpaper', label: 'Ganti wallpaper', sub: 'Aksi', icon: 'wallpaper', action: () => this.openWindow('wallpaper') });
             items.push({ type: 'action', id: 'palette', label: 'Buat palet dari wallpaper', sub: 'Aksi', icon: 'colorize', action: () => { this.openWindow('wallpaper'); this.extractPalette(); } });
             items.push({ type: 'action', id: 'map', label: 'Buka Peta Budaya', sub: 'Workspace', icon: 'map', action: () => { this.switchWorkspace(4); this.openWindow('map'); } });
+            items.push({ type: 'action', id: 'game', label: 'Buka Game Budaya', sub: 'Halaman Game', icon: 'stadia_controller', action: () => { window.location.href = '/game'; } });
             items.push({ type: 'action', id: 'chat', label: 'Buka Chat AI Budaya', sub: 'Aksi', icon: 'smart_toy', action: () => { this.switchWorkspace(1); this.openWindow('chat'); } });
             if (!q) return items;
             return items.filter(i => (i.label + ' ' + i.sub).toLowerCase().includes(q));

@@ -22,6 +22,10 @@
                 <span class="icon text-[22px]" style="color:var(--c-ink)">apps</span>
             </button>
 
+            <a href="{{ route('game.hub') }}" class="keycap-btn grid h-11 w-11 place-items-center !rounded-[12px]" title="Game Budaya Minang">
+                <span class="icon text-[22px]" style="color:var(--c-ink)">stadia_controller</span>
+            </a>
+
             <button @click="openWindow('wallpaper'); switchWorkspace(1);" class="keycap-btn grid h-11 w-11 place-items-center !rounded-[12px]" title="Wallpaper & Palet">
                 <span class="icon text-[22px]" style="color:var(--c-ink)">wallpaper</span>
             </button>

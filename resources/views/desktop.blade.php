@@ -112,6 +112,9 @@
                     <button @click="openMateri(null)" class="keycap-btn inline-flex items-center gap-2 px-4 py-2 text-sm font-bold">
                         <span class="icon text-[18px]">school</span>Materi
                     </button>
+                    <a href="{{ route('game.hub') }}" class="keycap-btn inline-flex items-center gap-2 px-4 py-2 text-sm font-bold">
+                        <span class="icon text-[18px]">stadia_controller</span>Game
+                    </a>
                 </div>
             </div>
 

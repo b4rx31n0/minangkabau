@@ -72,6 +72,7 @@
                             {label:'Motif', icon:'texture', color:'var(--c-accent-b)', action:() => { switchWorkspace(3); openWindow('motifs'); }},
                             {label:'Peta', icon:'map', color:'#7FE8D8', action:() => { switchWorkspace(4); openWindow('map'); }},
                             {label:'Budaya', icon:'menu_book', color:'#FFB74D', action:() => { switchWorkspace(3); openWindow('budaya'); }},
+                            {label:'Game', icon:'stadia_controller', color:'#D8A86B', action:() => { window.location.href = '{{ route('game.hub') }}'; }},
                         ]" :key="item.label">
                             <button @click="item.action(); launcherOpen=false" class="flex flex-col items-center gap-1.5 rounded-[14px] p-1 transition hover:bg-white/10">
                                 <span class="grid h-[58px] w-[58px] place-items-center rounded-[18px] border border-white/15 bg-white/18 shadow-[0_4px_10px_rgba(0,0,0,0.18)] backdrop-blur">
@@ -147,6 +148,7 @@
                                 {label:'Budaya', icon:'menu_book', color:'#FFB74D', action:() => { switchWorkspace(3); openWindow('budaya'); }},
                                 {label:'Kuis', icon:'quiz', color:'#FF9ECB', action:() => { switchWorkspace(3); openWindow('kuis'); }},
                                 {label:'Miniworld', icon:'stadia_controller', color:'#7ED9A6', action:() => { switchWorkspace(3); openWindow('miniworld'); }},
+                                {label:'Game', icon:'sports_esports', color:'#D8A86B', action:() => { window.location.href = '{{ route('game.hub') }}'; }},
                                 {label:'Wallpaper', icon:'wallpaper', color:'#fff', action:() => { openWindow('wallpaper'); }},
                                 {label:'Terminal', icon:'terminal', color:'#A5E6A5', action:() => { openWindow('terminal'); }},
                                 {label:'Proyek', icon:'folder_open', color:'#FFD36E', action:() => { switchWorkspace(5); openWindow('projects'); }},
