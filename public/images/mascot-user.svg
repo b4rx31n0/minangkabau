@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Maskot pengguna laki-laki">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEBD8"/>
+      <stop offset="100%" stop-color="#F0CDB2"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#3E2F2A"/>
+      <stop offset="100%" stop-color="#1F1816"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6D98A"/>
+      <stop offset="100%" stop-color="#D4A44A"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#356A86"/>
+      <stop offset="100%" stop-color="#244C62"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#F3EFE8"/>
+  <circle cx="64" cy="64" r="60" fill="none" stroke="#555473" stroke-width="4"/>
+  <path d="M34 74 C32 56 38 42 64 38 C90 42 96 56 94 74 L92 96 L36 96 Z" fill="url(#hair)"/>
+  <path d="M18 128 L18 100 C22 90 40 84 64 84 C88 84 106 90 110 100 L110 128 Z" fill="url(#shirt)" stroke="#1F4256" stroke-width="1.5"/>
+  <path d="M30 104 L98 104 L96 118 L32 118 Z" fill="url(#gold)" opacity="0.95"/>
+  <path d="M52 104 L64 114 L76 104 L64 120 Z" fill="#B85C5A" opacity="0.75"/>
+  <path d="M48 92 L64 102 L80 92" fill="none" stroke="#E6C56A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M54 76 L54 90 C54 96 74 96 74 90 L74 76" fill="url(#skin)"/>
+  <path d="M38 58 C38 38 48 28 64 28 C80 28 90 38 90 58 C90 78 82 90 64 92 C46 90 38 78 38 58 Z" fill="url(#skin)"/>
+  <path d="M36 62 C34 46 42 26 64 24 C86 26 94 46 92 62 C88 52 82 50 76 54 C72 44 64 42 58 50 C52 46 44 50 40 56 Z" fill="url(#hair)"/>
+  <path d="M38 40 C40 28 50 20 64 20 C78 20 88 28 90 40 L88 48 C84 38 76 34 64 34 C52 34 44 38 40 48 Z" fill="#7A3E3E" stroke="#5A2C2C" stroke-width="1.5"/>
+  <path d="M82 26 L92 18 L96 30" fill="url(#gold)" stroke="#B07A2A" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="96" cy="30" r="3" fill="url(#gold)" stroke="#B07A2A" stroke-width="0.8"/>
+  <path d="M46 56 C50 52 58 51 62 54" fill="none" stroke="#4A3E3A" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M66 54 C70 51 78 52 82 56" fill="none" stroke="#4A3E3A" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M45 68 C45 62 50 59 56 59 C62 59 66 63 66 69 C66 75 61 78 55 78 C49 78 45 74 45 68 Z" fill="#FFFFFF"/>
+  <ellipse cx="56.5" cy="69.5" rx="5.5" ry="6.5" fill="#5A6B78"/>
+  <ellipse cx="56.5" cy="70.2" rx="3.4" ry="4.2" fill="#24303A"/>
+  <circle cx="58.8" cy="66.8" r="2.2" fill="#FFFFFF"/>
+  <path d="M62 69 C62 63 66 59 72 59 C78 59 83 63 83 69 C83 75 79 78 73 78 C67 78 62 74 62 69 Z" fill="#FFFFFF"/>
+  <ellipse cx="71.5" cy="69.5" rx="5.5" ry="6.5" fill="#5A6B78"/>
+  <ellipse cx="71.5" cy="70.2" rx="3.4" ry="4.2" fill="#24303A"/>
+  <circle cx="73.8" cy="66.8" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="48" cy="77" rx="4.8" ry="2.8" fill="#F2A6A0" opacity="0.45"/>
+  <ellipse cx="80" cy="77" rx="4.8" ry="2.8" fill="#F2A6A0" opacity="0.45"/>
+  <path d="M62 76 C63.5 79.5 65 79.5 66.5 76" fill="none" stroke="#D49A92" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M58 84 C61 87 67 87 70 84" fill="none" stroke="#B86A6A" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

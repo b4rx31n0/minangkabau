@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Maskot AI perempuan berhijab">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0E3"/>
+      <stop offset="100%" stop-color="#F3D2B8"/>
+    </linearGradient>
+    <linearGradient id="hijab" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#F2A7B8"/>
+      <stop offset="100%" stop-color="#D97C93"/>
+    </linearGradient>
+    <linearGradient id="hijab2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7C1CC"/>
+      <stop offset="100%" stop-color="#E58FA3"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8DFA0"/>
+      <stop offset="100%" stop-color="#D4A44A"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B85A63"/>
+      <stop offset="100%" stop-color="#8E3F4A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#FBF3EE"/>
+  <circle cx="64" cy="64" r="60" fill="none" stroke="#555473" stroke-width="4"/>
+  <path d="M24 92 C18 74 22 42 46 30 C54 24 74 24 82 30 C106 42 110 74 104 92 L100 112 L28 112 Z" fill="url(#hijab)"/>
+  <path d="M18 128 L18 102 C22 92 40 86 64 86 C88 84 106 92 110 102 L110 128 Z" fill="url(#dress)" stroke="#7E3A42" stroke-width="1.5"/>
+  <path d="M30 106 L98 106 L96 120 L32 120 Z" fill="url(#gold)" opacity="0.95"/>
+  <path d="M52 106 L64 118 L76 106 L64 122 Z" fill="#A44A52" opacity="0.45"/>
+  <path d="M46 94 L64 106 L82 94" fill="none" stroke="#F2D98A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="107" r="3.2" fill="url(#gold)" stroke="#B07A2A" stroke-width="0.8"/>
+  <path d="M55 78 L55 92 C55 97 73 97 73 92 L73 78" fill="url(#skin)"/>
+  <path d="M40 60 C40 42 49 32 64 32 C79 32 88 42 88 60 C88 78 80 90 64 92 C48 90 40 78 40 60 Z" fill="url(#skin)"/>
+  <path d="M38 62 C36 42 46 28 64 26 C82 28 92 42 90 62 C86 54 80 48 72 50 C68 44 60 44 56 50 C48 48 42 54 38 62 Z" fill="url(#hijab2)"/>
+  <path d="M38 62 C34 74 36 90 42 104" fill="none" stroke="#D8899A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 62 C94 74 92 90 86 104" fill="none" stroke="#D8899A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="36" r="4.5" fill="url(#gold)" stroke="#B07A2A" stroke-width="1"/>
+  <circle cx="64" cy="36" r="2" fill="#FBECC2"/>
+  <path d="M46 56 C50 52 58 52 62 55" fill="none" stroke="#7A5A5A" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M66 55 C70 52 78 52 82 56" fill="none" stroke="#7A5A5A" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M47 69 C47 64 51 60 56 60 C61 60 65 64 65 69 C65 74 61 78 56 78 C51 78 47 74 47 69 Z" fill="#FFFFFF"/>
+  <ellipse cx="56.8" cy="70" rx="5.5" ry="6.5" fill="#7A5A66"/>
+  <ellipse cx="56.8" cy="71" rx="3.4" ry="4.3" fill="#3A2A32"/>
+  <circle cx="59" cy="67.2" r="2.2" fill="#FFFFFF"/>
+  <path d="M63 69 C63 64 67 60 72 60 C77 60 81 64 81 69 C81 74 77 78 72 78 C67 78 63 74 63 69 Z" fill="#FFFFFF"/>
+  <ellipse cx="71.2" cy="70" rx="5.5" ry="6.5" fill="#7A5A66"/>
+  <ellipse cx="71.2" cy="71" rx="3.4" ry="4.3" fill="#3A2A32"/>
+  <circle cx="73.4" cy="67.2" r="2.2" fill="#FFFFFF"/>
+  <path d="M47 67 L44 64 M51 62 L49 58" stroke="#6A5560" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M81 67 L84 64 M77 62 L79 58" stroke="#6A5560" stroke-width="1.2" stroke-linecap="round"/>
+  <ellipse cx="50" cy="78" rx="5.2" ry="3.1" fill="#F2A6A0" opacity="0.55"/>
+  <ellipse cx="78" cy="78" rx="5.2" ry="3.1" fill="#F2A6A0" opacity="0.55"/>
+  <path d="M62.5 77 C63.8 80 65 80 66.2 77" fill="none" stroke="#D8AEA4" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M57 84 C60 89 68 89 71 84" fill="none" stroke="#D06E7A" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M59.5 85.5 C62 87.5 66 87.5 68.5 85.5" fill="#F4AEB8" opacity="0.7"/>
+</svg>
