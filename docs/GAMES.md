@@ -124,3 +124,14 @@ window.GameScore.showResult({
 - Tampilan harus konsisten dengan gaya ProtoDev (keycap, border tegas, radius, Material Symbols).
 - Jangan merusak fitur yang sudah ada (desktop, kuis, peta, materi, chat).
 - Commit kecil per fase dengan prefix `feat:`, `fix:`, atau `style:`.
+
+## Catatan aset & konten
+
+- **Memory Card (game_memory_cards.gambar)**: saat ini memakai **emoji Unicode** sebagai ilustrasi sementara (bukan file gambar eksternal). Emoji dipakai agar bebas lisensi dan mudah diganti. Untuk produksi, ganti nilai gambar dengan path aset lokal (mis. /images/games/memory/rumah-gadang.svg) atau URL gambar berlisensi bebas, lalu catat sumber lisensinya di bagian ini.
+- **Lengkapi Pepatah**: konten pepatah/arti perlu verifikasi manual oleh penutur/ahli budaya Minangkabau (lihat komentar di seeder).
+
+## Status game
+
+- lengkapi-pepatah: **ready**
+- memory-card: **ready** (Fase 3)
+- game lain: **soon** (stub)

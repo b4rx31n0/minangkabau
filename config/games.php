@@ -25,7 +25,7 @@ return [
             'icon' => 'style',
             'accent' => '#7FB7A6',
             'difficulty' => 'Mudah',
-            'status' => 'soon',
+            'status' => 'ready',
         ],
         [
             'slug' => 'tebak-kato',
