@@ -29,6 +29,20 @@
 
             {{-- Right: desktop actions --}}
             <div class="hidden items-center gap-2 md:flex">
+                <div class="chip hidden items-center gap-2 px-2 py-1.5 lg:flex" title="Spektrum musik">
+                    <canvas id="desktop-spectrum" class="h-8 w-28" width="220" height="56"></canvas>
+                </div>
+
+                <button @click="toggleMusic()" class="keycap-btn flex items-center gap-2 px-3 py-1.5" :title="musicEnabled ? 'Matikan musik' : 'Nyalakan musik'">
+                    <span class="icon text-[18px]" x-text="musicEnabled ? 'music_note' : 'music_off'"></span>
+                    <span class="hidden text-xs font-bold xl:inline" x-text="musicEnabled ? 'Musik' : 'Musik Mati'"></span>
+                </button>
+
+                <button @click="toggleSound()" class="keycap-btn flex items-center gap-2 px-3 py-1.5" :title="soundEnabled ? 'Matikan efek suara' : 'Nyalakan efek suara'">
+                    <span class="icon text-[18px]" x-text="soundEnabled ? 'volume_up' : 'volume_off'"></span>
+                    <span class="hidden text-xs font-bold xl:inline" x-text="soundEnabled ? 'SFX' : 'SFX Mati'"></span>
+                </button>
+
                 <div class="chip hidden items-center gap-2 px-3 py-1.5 sm:flex">
                     <span class="icon text-[16px]">schedule</span>
                     <span class="text-xs font-extrabold tabular-nums tracking-wide" x-text="clock"></span>
@@ -82,6 +96,14 @@
              @click.outside="mobileMenuOpen = false"
              class="border-t-2 border-[var(--c-divider)] py-3 md:hidden">
             <div class="grid gap-2">
+                <button @click="toggleMusic(); mobileMenuOpen=false" class="keycap-btn flex w-full items-center gap-3 px-3 py-2.5 text-left">
+                    <span class="icon text-[18px]" x-text="musicEnabled ? 'music_note' : 'music_off'"></span>
+                    <span class="text-sm font-bold" x-text="musicEnabled ? 'Musik: Aktif' : 'Musik: Mati'"></span>
+                </button>
+                <button @click="toggleSound(); mobileMenuOpen=false" class="keycap-btn flex w-full items-center gap-3 px-3 py-2.5 text-left">
+                    <span class="icon text-[18px]" x-text="soundEnabled ? 'volume_up' : 'volume_off'"></span>
+                    <span class="text-sm font-bold" x-text="soundEnabled ? 'Efek Suara: Aktif' : 'Efek Suara: Mati'"></span>
+                </button>
                 <button @click="openWindow('wallpaper'); switchWorkspace(1); mobileMenuOpen=false" class="keycap-btn flex w-full items-center gap-3 px-3 py-2.5 text-left">
                     <span class="icon text-[18px]">wallpaper</span>
                     <span class="text-sm font-bold">Wallpaper & Palet</span>

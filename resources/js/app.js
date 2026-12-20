@@ -66,6 +66,16 @@ document.addEventListener('alpine:init', () => {
         // Weather widget
         weather: { temp: null, code: null, label: 'Memuat cuaca...', city: 'Padang', loading: true },
 
+        // Sound & music
+        soundEnabled: localStorage.getItem('protodev-sound') !== '0',
+        musicEnabled: localStorage.getItem('protodev-music') !== '0',
+        _bgm: null,
+        _sfxClick: null,
+        _sfxHover: null,
+        _audioCtx: null,
+        _analyser: null,
+        _spectrumRAF: null,
+
         // Map
         mapQuery: '',
         mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=99.0%2C-1.5%2C101.5%2C0.6&layer=mapnik&marker=-0.94924%2C100.35427',
@@ -77,6 +87,7 @@ document.addEventListener('alpine:init', () => {
             if (this.palette) this.applyPaletteVars(this.palette);
             this.tick();
             setInterval(() => this.tick(), 1000);
+            this.initSound();
 
             const wins = config.windows || [];
             wins.forEach((w, i) => {
@@ -560,6 +571,144 @@ document.addEventListener('alpine:init', () => {
             return 'partly_cloudy_day';
         },
 
+        initSound() {
+            this._sfxClick = new Audio('/sounds/click.wav');
+            this._sfxHover = new Audio('/sounds/hover.wav');
+            this._sfxClick.preload = 'auto';
+            this._sfxHover.preload = 'auto';
+            this._sfxClick.volume = 0.45;
+            this._sfxHover.volume = 0.25;
+            this._bgm = new Audio('/sounds/bgm.ogg');
+            this._bgm.loop = true;
+            this._bgm.preload = 'auto';
+            this._bgm.volume = 0.28;
+
+            const unlock = () => {
+                this.ensureAudioContext();
+                if (this.musicEnabled) this.startMusic();
+                document.removeEventListener('pointerdown', unlock);
+                document.removeEventListener('keydown', unlock);
+            };
+            document.addEventListener('pointerdown', unlock);
+            document.addEventListener('keydown', unlock);
+
+            document.addEventListener('click', (e) => {
+                if (!this.soundEnabled) return;
+                const el = e.target.closest('button, a, [role="button"], .keycap-btn, input[type="submit"]');
+                if (el) this.playClick();
+            });
+            document.addEventListener('pointerover', (e) => {
+                if (!this.soundEnabled) return;
+                const el = e.target.closest('button, a, [role="button"], .keycap-btn');
+                if (!el) return;
+                if (el === this._lastHoverEl) return;
+                this._lastHoverEl = el;
+                this.playHover();
+            });
+
+            this.$nextTick(() => this.setupSpectrum());
+            window.addEventListener('resize', () => this.setupSpectrum());
+        },
+
+        ensureAudioContext() {
+            if (this._audioCtx) {
+                if (this._audioCtx.state === 'suspended') this._audioCtx.resume().catch(() => {});
+                return;
+            }
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            this._audioCtx = new Ctx();
+            this._analyser = this._audioCtx.createAnalyser();
+            this._analyser.fftSize = 128;
+            this._analyser.smoothingTimeConstant = 0.82;
+            const source = this._audioCtx.createMediaElementSource(this._bgm);
+            source.connect(this._analyser);
+            this._analyser.connect(this._audioCtx.destination);
+        },
+
+        playClick() {
+            if (!this._sfxClick) return;
+            const a = this._sfxClick.cloneNode();
+            a.volume = 0.45;
+            a.play().catch(() => {});
+        },
+        playHover() {
+            if (!this._sfxHover) return;
+            const a = this._sfxHover.cloneNode();
+            a.volume = 0.2;
+            a.play().catch(() => {});
+        },
+        toggleMusic() {
+            this.musicEnabled = !this.musicEnabled;
+            localStorage.setItem('protodev-music', this.musicEnabled ? '1' : '0');
+            if (this.musicEnabled) { this.ensureAudioContext(); this.startMusic(); }
+            else { this.stopMusic(); }
+        },
+        toggleSound() {
+            this.soundEnabled = !this.soundEnabled;
+            localStorage.setItem('protodev-sound', this.soundEnabled ? '1' : '0');
+        },
+        startMusic() {
+            if (!this._bgm) return;
+            this.ensureAudioContext();
+            this._bgm.play().catch(() => {});
+        },
+        stopMusic() { if (this._bgm) this._bgm.pause(); },
+
+        setupSpectrum() {
+            const canvas = document.getElementById('desktop-spectrum');
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            const w = rect.width || 220;
+            const h = rect.height || 56;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (this._spectrumRAF) cancelAnimationFrame(this._spectrumRAF);
+            const draw = () => {
+                this._spectrumRAF = requestAnimationFrame(draw);
+                const width = canvas.clientWidth || rect.width || 220;
+                const height = canvas.clientHeight || rect.height || 56;
+                ctx.clearRect(0, 0, width, height);
+                const bars = 28;
+                const gap = 3;
+                const barW = (width - gap * (bars - 1)) / bars;
+                let data = null;
+                if (this._analyser && this.musicEnabled && this._bgm && !this._bgm.paused) {
+                    data = new Uint8Array(this._analyser.frequencyBinCount);
+                    this._analyser.getByteFrequencyData(data);
+                }
+                for (let i = 0; i < bars; i++) {
+                    const v = data ? (data[i + 2] || 0) / 255 : (0.08 + 0.04 * Math.sin(Date.now() / 500 + i));
+                    const barH = Math.max(3, v * (height - 4));
+                    const x = i * (barW + gap);
+                    const y = height - barH;
+                    const g = ctx.createLinearGradient(0, y, 0, height);
+                    g.addColorStop(0, 'rgba(216,168,107,0.95)');
+                    g.addColorStop(1, 'rgba(255,117,172,0.55)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(x, y, barW, barH);
+                }
+            };
+            draw();
+        },
+
+        formatChat(text) {
+            const esc = (s) => String(s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+            let out = esc(text);
+            out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            out = out.replace(/(^|\n)\*\s+/g, '$1• ');
+            out = out.replace(/(^|\n)-\s+/g, '$1• ');
+            out = out.replace(/\*(.+?)\*/g, '$1');
+            return out;
+        },
+
         async sendChat() {
             const text = (this.chatInput || '').trim();
             if (!text || this.chatLoading) return;
@@ -567,12 +716,15 @@ document.addEventListener('alpine:init', () => {
             this.chatInput = '';
             this.chatLoading = true;
             this.$nextTick(() => { const el = this.$refs.chatLog; if (el) el.scrollTop = el.scrollHeight; });
+
+            const history = this.chatMessages.slice(-16).map(m => ({ role: m.role, text: m.text }));
+
             try {
                 const token = document.querySelector('meta[name="csrf-token"]')?.content;
                 const res = await fetch('/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token, 'Accept': 'application/json' },
-                    body: JSON.stringify({ message: text })
+                    body: JSON.stringify({ message: text, history })
                 });
                 const data = await res.json();
                 this.chatMessages.push({ role: 'ai', text: data.reply || 'Maaf, tidak ada jawaban.' });
