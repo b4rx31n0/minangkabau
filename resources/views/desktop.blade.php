@@ -221,6 +221,17 @@
                     <input x-model="customWallpaper" type="url" placeholder="https://..." class="min-w-0 flex-1 rounded-[8px] border-2 border-[#555473] px-3 py-2 text-sm font-semibold outline-none" style="background:var(--c-surface);color:var(--c-ink)">
                     <button @click="setCustomWallpaper()" class="keycap-btn px-3 py-2 text-xs font-bold">Terapkan</button>
                 </div>
+                <div class="mt-3 border-t border-[var(--c-divider)] pt-3">
+                    <label class="mb-1 block text-xs font-extrabold">Upload wallpaper dari file</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="keycap-btn cursor-pointer px-3 py-2 text-xs font-bold">
+                            Pilih File Wallpaper
+                            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" @change="handleWallpaperUpload($event)">
+                        </label>
+                        <button @click="clearCustomWallpaperFile()" class="keycap-btn px-3 py-2 text-xs font-bold" x-show="wallpaperFileName">Hapus File</button>
+                        <span class="text-[11px] font-semibold" style="color:var(--c-ink-sub)" x-text="wallpaperFileName ? ('Aktif: ' + wallpaperFileName) : 'PNG/JPG/WEBP/GIF, maks. 5MB'"></span>
+                    </div>
+                </div>
             </div>
 
             <div class="rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
@@ -247,6 +258,13 @@
                             <span x-text="isExtracting ? 'Memproses...' : 'Buat Palet'"></span>
                         </button>
                     </div>
+                </div>
+
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[var(--c-divider)] p-3" style="background:var(--c-surface)">
+                    <p class="text-xs font-extrabold">Mode Transparan UI</p>
+                    <button @click="toggleUiTransparency()" class="keycap-btn px-3 py-2 text-xs font-bold">
+                        Status: <span x-text="uiTransparent ? 'Aktif' : 'Nonaktif'"></span>
+                    </button>
                 </div>
 
                 <div class="mt-3 flex flex-wrap gap-2" x-show="palette">

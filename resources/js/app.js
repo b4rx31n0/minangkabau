@@ -36,6 +36,8 @@ document.addEventListener('alpine:init', () => {
         wallpaperPosition: localStorage.getItem('protodev-wallpaper-position') || 'center center',
         palette: JSON.parse(localStorage.getItem('protodev-palette') || 'null'),
         paletteSource: localStorage.getItem('protodev-palette-source') || '',
+        uiTransparent: localStorage.getItem('protodev-ui-transparent') === '1',
+        wallpaperFileName: localStorage.getItem('protodev-wallpaper-filename') || '',
         isExtracting: false,
 
         // Infinity desktop (niri-style horizontal canvas)
@@ -97,6 +99,7 @@ document.addEventListener('alpine:init', () => {
             this.applyTheme();
             this.applyWallpaper(this.currentWallpaper, false);
             if (this.palette) this.applyPaletteVars(this.palette);
+            this.applyUiTransparency();
             this.tick();
             setInterval(() => this.tick(), 1000);
             try { this.initSound(); } catch (e) { console.warn('sound init failed', e); }
@@ -164,6 +167,7 @@ document.addEventListener('alpine:init', () => {
             if (this.themeMode === 'dark') root.classList.add('theme-dark');
             if (this.themeMode === 'darker') root.classList.add('theme-darker');
             localStorage.setItem('protodev-theme', this.themeMode);
+            if (typeof this.applyUiTransparency === 'function') this.applyUiTransparency();
         },
 
         toggleInfiniteDesktop() {
@@ -480,6 +484,7 @@ document.addEventListener('alpine:init', () => {
                 '--color-deep': p.deep,
             };
             Object.entries(map).forEach(([k,v]) => r.style.setProperty(k, v));
+            this.applyUiTransparency();
         },
 
         resetPalette() {
@@ -489,7 +494,108 @@ document.addEventListener('alpine:init', () => {
             localStorage.removeItem('protodev-palette-source');
             const r = document.documentElement;
             ['--c-border','--c-accent-a','--c-accent-b','--c-deep','--c-hover-tint','--c-divider','--c-chip-fill','--c-ink','--c-shadow','--color-border','--color-accent-a','--color-accent-b','--color-deep'].forEach(k => r.style.removeProperty(k));
+            this.applyUiTransparency();
             Alpine.store('toast').show('Palet dikembalikan ke default', 'info');
+        },
+
+        toggleUiTransparency() {
+            this.uiTransparent = !this.uiTransparent;
+            localStorage.setItem('protodev-ui-transparent', this.uiTransparent ? '1' : '0');
+            this.applyUiTransparency();
+            Alpine.store('toast').show(this.uiTransparent ? 'Mode transparan UI aktif' : 'Mode transparan UI nonaktif', 'info');
+        },
+
+        applyUiTransparency() {
+            const r = document.documentElement;
+            if (this.uiTransparent) {
+                r.setAttribute('data-ui-transparent', '1');
+                const isDark = r.classList.contains('theme-dark') || r.classList.contains('theme-darker');
+                // Tint mengikuti palet wallpaper (jika ada), fallback ke warna netral.
+                const base = (this.palette?.hoverTint) || (this.palette?.chipFill) || (isDark ? '#2d2c42' : '#ffffff');
+                const base2 = (this.palette?.accentA) || (isDark ? '#3a3954' : '#f7f8fa');
+                const rgb = this.hexToRgb(this.mix(base, '#ffffff', isDark ? 0.08 : 0.35));
+                const rgb2 = this.hexToRgb(this.mix(base2, '#ffffff', isDark ? 0.15 : 0.55));
+                const a1 = isDark ? 0.50 : 0.62;
+                const a2 = isDark ? 0.40 : 0.50;
+                r.style.setProperty('--c-surface', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${a1})`);
+                r.style.setProperty('--c-surface-hover', `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, ${a2})`);
+                r.style.setProperty('--c-hover-tint', this.palette?.hoverTint ? this.mix(this.palette.hoverTint, '#ffffff', isDark ? 0.05 : 0.2) : (isDark ? '#343352' : '#D9FFF6'));
+            } else {
+                r.removeAttribute('data-ui-transparent');
+                // kembalikan ke default / palet
+                if (this.palette) {
+                    // palet saat ini tidak set surface/ink-sub, jadi bersihkan override transparan
+                    r.style.removeProperty('--c-surface');
+                    r.style.removeProperty('--c-surface-hover');
+                    r.style.setProperty('--c-hover-tint', this.palette.hoverTint);
+                } else {
+                    r.style.removeProperty('--c-surface');
+                    r.style.removeProperty('--c-surface-hover');
+                    r.style.removeProperty('--c-hover-tint');
+                }
+            }
+        },
+
+        async handleWallpaperUpload(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                window.alert('File wallpaper harus berupa gambar.');
+                event.target.value = '';
+                return;
+            }
+            const maxBytes = 5 * 1024 * 1024; // 5MB
+            if (file.size > maxBytes) {
+                window.alert('Ukuran wallpaper maksimal 5MB.');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const result = String(reader.result || '');
+                if (!result.startsWith('data:image/')) {
+                    window.alert('Gagal membaca gambar.');
+                    event.target.value = '';
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const maxSide = 1920;
+                        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                        const w = Math.max(1, Math.round((img.width || 1) * scale));
+                        const h = Math.max(1, Math.round((img.height || 1) * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) throw new Error('no ctx');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        let dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                        if (!dataUrl.startsWith('data:image/')) dataUrl = canvas.toDataURL();
+                        localStorage.setItem('protodev-wallpaper-custom-file', dataUrl);
+                        localStorage.setItem('protodev-wallpaper-filename', file.name || 'wallpaper-upload');
+                        this.wallpaperFileName = file.name || 'wallpaper-upload';
+                        this.customWallpaper = '';
+                        localStorage.removeItem('protodev-wallpaper-custom');
+                        this.applyWallpaper(dataUrl);
+                    } catch (e) {
+                        window.alert('Gagal menyimpan wallpaper. Coba gambar yang lebih kecil.');
+                    }
+                };
+                img.onerror = () => window.alert('Gagal memproses gambar wallpaper.');
+                img.src = result;
+            };
+            reader.onerror = () => window.alert('Gagal membaca file wallpaper.');
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        },
+
+        clearCustomWallpaperFile() {
+            localStorage.removeItem('protodev-wallpaper-custom-file');
+            localStorage.removeItem('protodev-wallpaper-filename');
+            this.wallpaperFileName = '';
+            const fallback = this.wallpapers?.[0]?.url || '/images/wallpaper-default.png';
+            this.applyWallpaper(fallback);
         },
 
         async searchMapLocation(query) {

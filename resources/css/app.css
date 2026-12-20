@@ -265,3 +265,19 @@
   body { font-size: 19px; }
   .desktop-canvas .relative.mx-auto { max-width: 2000px; }
 }
+
+/* Transparent UI mode (follows wallpaper/palette) */
+[data-ui-transparent="1"] .desktop-window {
+  backdrop-filter: blur(12px) saturate(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(1.05);
+}
+[data-ui-transparent="1"] .window-titlebar {
+  backdrop-filter: blur(10px) saturate(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+}
+[data-ui-transparent="1"] .keycap,
+[data-ui-transparent="1"] .keycap-btn,
+[data-ui-transparent="1"] .keycap-flat {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
