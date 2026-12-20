@@ -30,3 +30,6 @@ Thumbs.db
 /*.zip
 /*.avif
 /fauzan291-house-4318739_1920.png
+
+# local source audio
+/*.wav
