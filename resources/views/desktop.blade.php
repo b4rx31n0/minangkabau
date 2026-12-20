@@ -264,18 +264,62 @@
 
     <x-window id="chat" title="Chat AI Budaya Minang" icon="smart_toy" :workspace="1" :x="1080" :y="24" :width="430" :height="640">
         <div class="flex h-full min-h-[320px] flex-col">
-            <div class="mb-3 rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
-                <div class="mb-3 flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-extrabold uppercase tracking-[0.14em]" style="color:var(--c-ink-sub)">Pilih Gender AI</p>
-                    <button @click="toggleAiGender()" class="keycap-btn px-3 py-1.5 text-[11px] font-bold">
-                        AI: <span x-text="aiGenderLabel()"></span>
-                    </button>
+            <div class="mb-3 rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)" x-data="{ showAvatarOptions: false }">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex min-w-0 items-center gap-3">
+                        <img :src="aiAvatar()" alt="Avatar AI" class="h-12 w-12 shrink-0 rounded-[12px] border-2 border-[#555473] bg-[#FBF1DF] shadow-[0_2px_0_0_#555473] object-cover">
+                        <div class="min-w-0">
+                            <p class="text-sm font-extrabold" style="color:var(--c-ink)">Asisten Budaya Minang</p>
+                            <p class="text-[11px] font-semibold" style="color:var(--c-ink-sub)">Tanya tentang adat, pepatah, sejarah, kuliner Minangkabau.</p>
+                        </div>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-2">
+                        <img :src="userAvatar()" alt="Avatar kamu" class="h-10 w-10 rounded-full border-2 border-[#555473] bg-[#F3EFE8] object-cover shadow-[0_2px_0_0_var(--c-shadow)]" title="Avatar kamu">
+                        <button type="button" @click="showAvatarOptions = !showAvatarOptions" class="keycap-btn grid h-9 w-9 place-items-center !p-0" :title="showAvatarOptions ? 'Sembunyikan opsi avatar' : 'Atur avatar'">
+                            <span class="icon text-[18px]" x-text="showAvatarOptions ? 'expand_less' : 'person'"></span>
+                        </button>
+                    </div>
                 </div>
-                <div class="flex items-center gap-3">
-                    <img :src="aiAvatar()" alt="Avatar AI" class="h-12 w-12 shrink-0 rounded-[12px] border-2 border-[#555473] bg-[#FBF1DF] shadow-[0_2px_0_0_#555473] object-cover">
-                    <div class="min-w-0">
-                        <p class="text-sm font-extrabold" style="color:var(--c-ink)">Asisten Budaya Minang</p>
-                        <p class="text-[11px] font-semibold" style="color:var(--c-ink-sub)">Tanya tentang adat, pepatah, sejarah, kuliner Minangkabau.</p>
+
+                <div x-show="showAvatarOptions" x-cloak class="mt-3 grid gap-2 sm:grid-cols-2">
+                    <div class="rounded-[8px] border border-[var(--c-divider)] p-2" style="background:var(--c-surface)">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.12em]" style="color:var(--c-ink-sub)">Avatar AI</p>
+                        <button @click="toggleAiGender()" class="keycap-btn mt-2 w-full px-2 py-1.5 text-[11px] font-bold">
+                            Gender: <span x-text="aiGenderLabel()"></span>
+                        </button>
+                    </div>
+                    <div class="rounded-[8px] border border-[var(--c-divider)] p-2" style="background:var(--c-surface)">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.12em]" style="color:var(--c-ink-sub)">Avatar Kamu</p>
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            <button type="button" @click="setUserAvatarChoice('')" class="rounded-[8px] border px-2 py-1 text-[10px] font-bold transition"
+                                :style="userAvatarChoice === '' ? 'background:var(--c-hover-tint);border-color:var(--c-accent-a);color:var(--c-ink)' : 'background:var(--c-surface-hover);border-color:var(--c-divider);color:var(--c-ink-sub)'">
+                                Default
+                            </button>
+                            <template x-for="opt in userAvatarOptions" :key="'chat-avatar-' + opt.key">
+                                <button type="button" @click="setUserAvatarChoice(opt.key)" class="rounded-[8px] border p-0.5 transition"
+                                    :title="opt.label"
+                                    :style="userAvatarChoice === opt.key ? 'background:var(--c-hover-tint);border-color:var(--c-accent-a)' : 'background:var(--c-surface-hover);border-color:var(--c-divider)'">
+                                    <img :src="opt.src" :alt="opt.label" class="h-7 w-7 rounded-[6px] object-cover">
+                                </button>
+                            </template>
+                            <button type="button" @click="if (userAvatarCustom) setUserAvatarChoice('custom')" class="rounded-[8px] border p-0.5 transition"
+                                title="Avatar upload"
+                                :style="userAvatarChoice === 'custom' ? 'background:var(--c-hover-tint);border-color:var(--c-accent-a)' : 'background:var(--c-surface-hover);border-color:var(--c-divider)'">
+                                <template x-if="userAvatarCustom">
+                                    <img :src="userAvatarCustom" alt="Upload" class="h-7 w-7 rounded-[6px] object-cover">
+                                </template>
+                                <template x-if="!userAvatarCustom">
+                                    <span class="grid h-7 w-7 place-items-center rounded-[6px] text-[9px] font-black" style="color:var(--c-ink-sub)">UP</span>
+                                </template>
+                            </button>
+                        </div>
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            <label class="keycap-btn cursor-pointer px-2 py-1 text-[10px] font-bold">
+                                Upload
+                                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" @change="handleUserAvatarUpload($event)">
+                            </label>
+                            <button type="button" x-show="userAvatarCustom" @click="clearCustomUserAvatar()" class="keycap-btn px-2 py-1 text-[10px] font-bold">Hapus</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -529,19 +573,27 @@
 
             <div class="rounded-[12px] border-2 border-[var(--c-divider)] p-4" style="background:var(--c-surface-hover)">
                 <p class="text-sm font-extrabold" style="color:var(--c-ink)">Avatar Chat</p>
-                <p class="mt-1 text-xs font-semibold" style="color:var(--c-ink-sub)">Ganti gender avatar AI. Avatar user otomatis kebalikannya.</p>
+                <p class="mt-1 text-xs font-semibold" style="color:var(--c-ink-sub)">Atur avatar AI dan avatar user. Avatar user bisa pakai default atau upload sendiri (juga bisa diatur langsung dari jendela Chat AI).</p>
                 <div class="mt-3 flex flex-wrap items-center gap-3">
                     <button @click="toggleAiGender()" class="keycap-btn px-4 py-2 text-sm font-bold">
                         Gender AI: <span x-text="aiGenderLabel()"></span>
                     </button>
                     <div class="flex items-center gap-2 text-xs font-semibold" style="color:var(--c-ink-sub)">
-                        <span class="inline-flex items-center gap-1"><img :src="aiAvatar()" class="h-7 w-7 rounded-full border border-[#555473] object-cover">AI</span>
-                        <span>↔</span>
-                        <span class="inline-flex items-center gap-1"><img :src="userAvatar()" class="h-7 w-7 rounded-full border border-[#555473] object-cover">Kamu</span>
+                        <span class="inline-flex items-center gap-1"><img :src="aiAvatar()" class="h-7 w-7 rounded-full border border-[#555473] object-cover" alt="Avatar AI">AI</span>
+                        <span>&harr;</span>
+                        <span class="inline-flex items-center gap-1"><img :src="userAvatar()" class="h-7 w-7 rounded-full border border-[#555473] object-cover" alt="Avatar kamu">Kamu</span>
                     </div>
                 </div>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <button @click="setUserAvatarChoice('')" class="keycap-btn px-3 py-2 text-xs font-bold">Avatar User: Default</button>
+                    <label class="keycap-btn cursor-pointer px-3 py-2 text-xs font-bold">
+                        Upload Avatar User
+                        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" @change="handleUserAvatarUpload()">
+                    </label>
+                    <button @click="clearCustomUserAvatar()" class="keycap-btn px-3 py-2 text-xs font-bold" x-show="userAvatarCustom">Hapus Upload</button>
+                </div>
+                <p class="mt-2 text-[11px] font-semibold" style="color:var(--c-ink-sub)">Pilihan default/upload lengkap ada di jendela <span class="font-bold">Chat AI</span>.</p>
             </div>
-
             <div class="rounded-[12px] border-2 border-[var(--c-divider)] p-4" style="background:var(--c-surface-hover)">
                 <p class="text-sm font-extrabold" style="color:var(--c-ink)">Infinity Desktop</p>
                 <p class="mt-1 text-xs font-semibold" style="color:var(--c-ink-sub)">Kanvas desktop melebar ke samping (gaya niri). Aktif di layar desktop (≥ 1024px).</p>

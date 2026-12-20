@@ -78,6 +78,15 @@ document.addEventListener('alpine:init', () => {
 
         // Avatar gender
         aiGender: localStorage.getItem('protodev-ai-gender') || 'cewe',
+        // Avatar user (default pilihan / upload sendiri)
+        userAvatarChoice: localStorage.getItem('protodev-user-avatar-choice') || '',
+        userAvatarCustom: localStorage.getItem('protodev-user-avatar-custom') || '',
+        userAvatarOptions: [
+            { key: 'cewe', label: 'Cewek', src: '/images/cewe.png' },
+            { key: 'cowo', label: 'Cowok', src: '/images/cowo.png' },
+            { key: 'mascot-user', label: 'Maskot', src: '/images/mascot-user.svg' },
+            { key: 'mascot-ai', label: 'Maskot 2', src: '/images/mascot-ai.svg' },
+        ],
 
         // Map
         mapQuery: '',
@@ -705,7 +714,82 @@ document.addEventListener('alpine:init', () => {
             return this.aiGender === 'cowo' ? '/images/cowo.png' : '/images/cewe.png';
         },
         userAvatar() {
+            if (this.userAvatarChoice === 'custom' && this.userAvatarCustom) {
+                return this.userAvatarCustom;
+            }
+            const picked = this.userAvatarOptions.find((o) => o.key === this.userAvatarChoice);
+            if (picked) return picked.src;
+            // default: kebalikan avatar AI
             return this.aiGender === 'cowo' ? '/images/cewe.png' : '/images/cowo.png';
+        },
+        userAvatarLabel() {
+            if (this.userAvatarChoice === 'custom' && this.userAvatarCustom) return 'Upload sendiri';
+            const picked = this.userAvatarOptions.find((o) => o.key === this.userAvatarChoice);
+            return picked ? picked.label : 'Default (otomatis)';
+        },
+        setUserAvatarChoice(key) {
+            this.userAvatarChoice = key || '';
+            localStorage.setItem('protodev-user-avatar-choice', this.userAvatarChoice);
+        },
+        clearCustomUserAvatar() {
+            this.userAvatarCustom = '';
+            localStorage.removeItem('protodev-user-avatar-custom');
+            if (this.userAvatarChoice === 'custom') this.setUserAvatarChoice('');
+        },
+        handleUserAvatarUpload(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                window.alert('File avatar harus berupa gambar.');
+                event.target.value = '';
+                return;
+            }
+            const maxBytes = 2 * 1024 * 1024; // 2MB
+            if (file.size > maxBytes) {
+                window.alert('Ukuran gambar maksimal 2MB. Pilih gambar yang lebih kecil.');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const result = String(reader.result || '');
+                if (!result.startsWith('data:image/')) {
+                    window.alert('Gagal membaca gambar.');
+                    event.target.value = '';
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const maxSide = 256;
+                        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                        const w = Math.max(1, Math.round((img.width || 1) * scale));
+                        const h = Math.max(1, Math.round((img.height || 1) * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) throw new Error('no ctx');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        // Simpan sebagai JPEG terkompresi agar aman untuk localStorage
+                        let dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+                        // fallback jika browser mengembalikan PNG/ukuran masih besar
+                        if (!dataUrl.startsWith('data:image/')) {
+                            dataUrl = canvas.toDataURL();
+                        }
+                        localStorage.setItem('protodev-user-avatar-custom', dataUrl);
+                        this.userAvatarCustom = dataUrl;
+                        this.setUserAvatarChoice('custom');
+                    } catch (e) {
+                        window.alert('Gagal menyimpan avatar. Coba gambar lain yang lebih kecil.');
+                    }
+                };
+                img.onerror = () => window.alert('Gagal memproses gambar.');
+                img.src = result;
+            };
+            reader.onerror = () => window.alert('Gagal membaca file gambar.');
+            reader.readAsDataURL(file);
+            event.target.value = '';
         },
         aiGenderLabel() {
             return this.aiGender === 'cowo' ? 'Cowok' : 'Cewek';
